@@ -740,6 +740,22 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
 #to-top:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #to-top svg{width:18px;height:18px}
 @media print{#to-top{display:none}}
+
+/* Worksheet downloads */
+.ws-packet{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--green-pale);border:1px solid rgba(45,107,60,.25);border-left:4px solid var(--green);border-radius:4px;padding:18px 22px;margin:22px 0}
+.ws-packet-title{font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--text-dark)}
+.ws-packet-sub{font-size:.85rem;color:var(--text-mid)}
+.ws-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ws-card{background:var(--white);border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:0 0 6px 6px;padding:20px;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.ws-card-cat{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:700}
+.ws-card-num{font-size:.75rem;color:var(--text-muted);margin:2px 0 6px}
+.ws-card-title{font-family:var(--font-serif);font-size:1.08rem;font-weight:700;color:var(--text-dark);line-height:1.3;margin-bottom:8px}
+.ws-card-desc{font-size:.86rem;color:var(--text-mid);line-height:1.6;flex:1;margin-bottom:16px}
+.ws-card-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84rem}
+.ws-view{font-size:.84rem;font-weight:600;color:var(--green)}
+.ws-view:hover{color:var(--gold)}
+.ws-pages{font-size:.75rem;color:var(--text-muted);margin-left:auto}
 </style>
 </head>
 <body>
@@ -856,7 +872,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
         <div class="hs-stat-div"></div>
         <div class="hs-stat"><div class="hs-stat-num">90</div><div class="hs-stat-label">Days<br><span>Practical action roadmap</span></div></div>
         <div class="hs-stat-div"></div>
-        <div class="hs-stat"><div class="hs-stat-num">14+</div><div class="hs-stat-label">Tools<br><span>Interactive planning resources</span></div></div>
+        <div class="hs-stat"><div class="hs-stat-num">7</div><div class="hs-stat-label">Tools<br><span>Printable planning worksheets</span></div></div>
       </div>
     </div>
     <div class="hero-split-photo">
@@ -1021,7 +1037,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
     <div class="hp-section-inner">
       <div class="hp-label">Community Planning Center</div>
       <h2 class="hp-heading">Community Planning Tools</h2>
-      <p class="hp-intro">Interactive worksheets and planning resources to support every stage of community work.</p>
+      <p class="hp-intro">Printable worksheets and planning resources to support every stage of community work.</p>
       <div class="tools-grid">
         <div class="tg-item"><div class="tg-cat">Assessment</div><div class="tg-name">Community needs and asset mapping</div></div>
         <div class="tg-item"><div class="tg-cat">Engagement</div><div class="tg-name">Listening sessions and meeting planning</div></div>
@@ -2265,175 +2281,96 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
 <div class="section" id="tools">
   <div class="section-header">
     <div class="section-tag">Tools &amp; Worksheets</div>
-    <h2 class="section-title">Planning Tools &amp; Interactive Worksheets</h2>
-    <p class="section-intro">Use these worksheets in your community meetings, planning sessions, and ongoing project management. All fields are interactive - you can type directly into this page. Print using your browser's print function (Ctrl+P or Cmd+P) to take paper copies to meetings.</p>
+    <h2 class="section-title">Planning Tools &amp; Printable Worksheets</h2>
+    <p class="section-intro">Use these worksheets in your community meetings, planning sessions, and ongoing project management. Each worksheet is a branded, print-ready PDF. Download the ones you need, print them, and bring paper copies to your meetings.</p>
   </div>
   <div class="callout" style="border-left-color:var(--gold);"><p><strong>A note on what counts as progress:</strong> These worksheets are designed to be practical - but they can only measure what you decide to measure. Alongside programs launched, people served, and dollars raised, consider also measuring: relationships built or restored, informal networks activated, community trust strengthened, elders honored and consulted, young people given real responsibility. These are not soft outcomes. They are the infrastructure everything else is built on.</p></div>
-  <div class="callout"><p><strong>Privacy note:</strong> Do not enter sensitive personal information (Social Security numbers, financial account details, medical information) into these fields. This page is for planning purposes. If you are collecting contact information for a community directory, obtain explicit permission from each person and store that information securely, not in a shared document.</p></div>
+  <div class="callout"><p><strong>Privacy note:</strong> Do not record sensitive personal information (Social Security numbers, financial account details, medical information) on these worksheets. They are for planning purposes. If you are collecting contact information for a community directory, obtain explicit permission from each person and store that information securely, not in a shared document.</p></div>
 
-  <!-- WORKSHEET 1: Listening Session Planner -->
-  <div class="worksheet">
-    <div class="ws-title">Worksheet 1: Listening Session Planner</div>
-    <div class="ws-sub">Use this before your listening session to ensure you are prepared.</div>
-    <div class="ws-g2">
-      <div class="ws-field-group"><label class="ws-fl">Session Date</label><input class="ws-inp" type="text" placeholder="e.g., Saturday, November 15"></div>
-      <div class="ws-field-group"><label class="ws-fl">Location</label><input class="ws-inp" type="text" placeholder="Address and room name"></div>
-      <div class="ws-field-group"><label class="ws-fl">Start Time</label><input class="ws-inp" type="text" placeholder="e.g., 2:00 PM"></div>
-      <div class="ws-field-group"><label class="ws-fl">Expected Attendance</label><input class="ws-inp" type="text" placeholder="e.g., 12-18 people"></div>
+  <div class="ws-packet">
+    <div><div class="ws-packet-title">Download the complete set</div><div class="ws-packet-sub">All 7 branded worksheets in one print-ready PDF (11 pages, letter size).</div></div>
+    <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-All-Worksheets.pdf" download>Download all 7 (PDF)</a>
+  </div>
+  <div class="ws-card-grid">
+    <div class="ws-card">
+      <div class="ws-card-cat">Assessment</div>
+      <div class="ws-card-num">Worksheet 1</div>
+      <h3 class="ws-card-title">Listening Session Planner</h3>
+      <p class="ws-card-desc">Prepare for a listening session: date, invitees, opening questions, facilitators, materials, and follow-up.</p>
+      <div class="ws-card-actions">
+        <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-Worksheet-1-Listening-Session-Planner.pdf" download aria-label="Download Worksheet 1, Listening Session Planner, as PDF">Download PDF</a>
+        <a class="ws-view" href="worksheets/Resilience-2035-Worksheet-1-Listening-Session-Planner.pdf" target="_blank" rel="noopener">View</a>
+        <span class="ws-pages">1 page</span>
+      </div>
     </div>
-    <label class="ws-fl">Who is invited (organizations, groups, individuals)</label>
-    <textarea class="ws-inp" rows="3" placeholder="List the types of people or specific people you plan to invite..."></textarea>
-    <label class="ws-fl">Three Opening Questions You Will Ask</label>
-    <textarea class="ws-inp" rows="4" placeholder="1. What do you think is the biggest challenge in our community right now?&#10;2. What do you wish existed that does not?&#10;3. What resources or strengths does our community already have?"></textarea>
-    <label class="ws-fl">Who Will Facilitate</label>
-    <input class="ws-inp" type="text" placeholder="Name and role">
-    <label class="ws-fl">Who Will Take Notes</label>
-    <input class="ws-inp" type="text" placeholder="Name and how notes will be shared afterward">
-    <label class="ws-fl">Materials Needed</label>
-    <textarea class="ws-inp" rows="2" placeholder="Chairs, flip chart, markers, sign-in sheet, refreshments..."></textarea>
-  </div>
-
-  <!-- WORKSHEET 2: Community Needs & Assets Assessment -->
-  <div class="worksheet">
-    <div class="ws-title">Worksheet 2: Community Needs &amp; Assets Assessment</div>
-    <div class="ws-sub">Complete this with your working group after your listening sessions.</div>
-    <label class="ws-fl">Top 3 Needs Identified by the Community</label>
-    <textarea class="ws-inp" rows="3" placeholder="1. &#10;2. &#10;3."></textarea>
-    <label class="ws-fl">Existing Assets: People with Relevant Skills, Knowledge, or Relationships</label>
-    <textarea class="ws-inp" rows="3" placeholder="Formal skills (nurse, teacher, lawyer) AND informal knowledge (elder who knows the history, person who knows everyone, family that helps neighbors in crisis)..."></textarea>
-    <label class="ws-fl">Existing Assets: Informal Networks and Mutual Aid Already Happening</label>
-    <textarea class="ws-inp" rows="3" placeholder="Group chats, resource sharing, caregiving networks, collective giving traditions, neighbor-to-neighbor support..."></textarea>
-    <label class="ws-fl">Existing Assets: Organizations Working on Related Issues</label>
-    <textarea class="ws-inp" rows="3" placeholder="List organizations, what they do, and contact info if known..."></textarea>
-    <label class="ws-fl">Existing Assets: Gathering Places (Formal and Informal)</label>
-    <textarea class="ws-inp" rows="2" placeholder="Church halls, barbershops, beauty salons, parks, porches, corner stores, school gyms, library rooms..."></textarea>
-    <label class="ws-fl">Gaps: What Is Needed But Does Not Exist Locally</label>
-    <textarea class="ws-inp" rows="3" placeholder="Be specific: 'No free tutoring for middle school students after 3pm'..."></textarea>
-    <label class="ws-fl">Priority Issue to Address First (and why)</label>
-    <textarea class="ws-inp" rows="2" placeholder="Based on frequency of mentions and available assets..."></textarea>
-  </div>
-
-  <!-- WORKSHEET 3: Working Group Roles & Responsibilities -->
-  <div class="worksheet">
-    <div class="ws-title">Worksheet 3: Team Roles &amp; Responsibilities</div>
-    <div class="ws-sub">Assign clear roles at your first working group meeting. Everyone should know what they own.</div>
-    <table class="ws-tbl">
-      <thead><tr><th>Name</th><th>Role/Title</th><th>Key Responsibilities</th><th>Best Contact</th></tr></thead>
-      <tbody>
-        <tr><td><input placeholder="Name"></td><td><input placeholder="Facilitator"></td><td><input placeholder="Runs meetings, keeps agenda"></td><td><input placeholder="Phone or email"></td></tr>
-        <tr><td><input placeholder="Name"></td><td><input placeholder="Note-Taker"></td><td><input placeholder="Documents decisions, shares notes"></td><td><input placeholder="Phone or email"></td></tr>
-        <tr><td><input placeholder="Name"></td><td><input placeholder="Communications"></td><td><input placeholder="Updates community, social media"></td><td><input placeholder="Phone or email"></td></tr>
-        <tr><td><input placeholder="Name"></td><td><input placeholder="Finance/Resources"></td><td><input placeholder="Tracks budget, grant research"></td><td><input placeholder="Phone or email"></td></tr>
-        <tr><td><input placeholder="Name"></td><td><input placeholder="Partner Outreach"></td><td><input placeholder="Contacts potential partners"></td><td><input placeholder="Phone or email"></td></tr>
-        <tr><td><input placeholder="Name"></td><td><input placeholder=""></td><td><input placeholder=""></td><td><input placeholder=""></td></tr>
-        <tr><td><input placeholder="Name"></td><td><input placeholder=""></td><td><input placeholder=""></td><td><input placeholder=""></td></tr>
-      </tbody>
-    </table>
-    <label class="ws-fl">Decision-Making Process (how will disagreements be resolved)</label>
-    <textarea class="ws-inp" rows="2" placeholder="e.g., consensus preferred; majority vote when consensus cannot be reached after two meetings..."></textarea>
-    <label class="ws-fl">How Often Will the Group Meet</label>
-    <input class="ws-inp" type="text" placeholder="e.g., First Saturday of every month, 10am-12pm">
-  </div>
-
-  <!-- WORKSHEET 4: Simple Project Plan -->
-  <div class="worksheet">
-    <div class="ws-title">Worksheet 4: Project Plan</div>
-    <div class="ws-sub">Use for any community initiative. Keep it simple - complexity creates confusion.</div>
-    <div class="ws-g2">
-      <div><label class="ws-fl">Project Name</label><input class="ws-inp" type="text" placeholder="Short name for the project"></div>
-      <div><label class="ws-fl">Goal / Purpose</label><input class="ws-inp" type="text" placeholder="What will this achieve?"></div>
+    <div class="ws-card">
+      <div class="ws-card-cat">Assessment</div>
+      <div class="ws-card-num">Worksheet 2</div>
+      <h3 class="ws-card-title">Community Needs &amp; Assets Assessment</h3>
+      <p class="ws-card-desc">Name top needs, map people, networks, organizations and gathering places, then choose a first priority.</p>
+      <div class="ws-card-actions">
+        <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-Worksheet-2-Needs-and-Assets-Assessment.pdf" download aria-label="Download Worksheet 2, Community Needs &amp; Assets Assessment, as PDF">Download PDF</a>
+        <a class="ws-view" href="worksheets/Resilience-2035-Worksheet-2-Needs-and-Assets-Assessment.pdf" target="_blank" rel="noopener">View</a>
+        <span class="ws-pages">1 page</span>
+      </div>
     </div>
-    <label class="ws-fl">Target Launch Date</label>
-    <input class="ws-inp" type="text" placeholder="Realistic target, with buffer time built in">
-    <label class="ws-fl">Who Will Be Served (and how many)</label>
-    <textarea class="ws-inp" rows="2" placeholder="Be specific: '30-40 children ages 6-12 from the neighborhood'..."></textarea>
-    <label class="ws-fl">Tasks, Owners, and Deadlines</label>
-    <table class="ws-tbl">
-      <thead><tr><th>Task</th><th>Who Owns It</th><th>Due Date</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td><input placeholder="Task description"></td><td><input placeholder="Name"></td><td><input placeholder="Date"></td><td><input placeholder="Not started"></td></tr>
-        <tr><td><input placeholder="Task description"></td><td><input placeholder="Name"></td><td><input placeholder="Date"></td><td><input placeholder="Not started"></td></tr>
-        <tr><td><input placeholder="Task description"></td><td><input placeholder="Name"></td><td><input placeholder="Date"></td><td><input placeholder="Not started"></td></tr>
-        <tr><td><input placeholder="Task description"></td><td><input placeholder="Name"></td><td><input placeholder="Date"></td><td><input placeholder="Not started"></td></tr>
-        <tr><td><input placeholder="Task description"></td><td><input placeholder="Name"></td><td><input placeholder="Date"></td><td><input placeholder="Not started"></td></tr>
-      </tbody>
-    </table>
-    <label class="ws-fl">Estimated Budget (or note if this is a no-cost project)</label>
-    <textarea class="ws-inp" rows="2" placeholder="List major expense categories and estimated amounts, or note 'no cost'..."></textarea>
-    <label class="ws-fl">How Will Success Be Measured</label>
-    <textarea class="ws-inp" rows="2" placeholder="What will you count, observe, or ask about to know if this worked?"></textarea>
+    <div class="ws-card">
+      <div class="ws-card-cat">Leadership</div>
+      <div class="ws-card-num">Worksheet 3</div>
+      <h3 class="ws-card-title">Team Roles &amp; Responsibilities</h3>
+      <p class="ws-card-desc">Assign clear roles at your first working group meeting and agree how decisions get made.</p>
+      <div class="ws-card-actions">
+        <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-Worksheet-3-Team-Roles-and-Responsibilities.pdf" download aria-label="Download Worksheet 3, Team Roles &amp; Responsibilities, as PDF">Download PDF</a>
+        <a class="ws-view" href="worksheets/Resilience-2035-Worksheet-3-Team-Roles-and-Responsibilities.pdf" target="_blank" rel="noopener">View</a>
+        <span class="ws-pages">1 page</span>
+      </div>
+    </div>
+    <div class="ws-card">
+      <div class="ws-card-cat">Strategy</div>
+      <div class="ws-card-num">Worksheet 4</div>
+      <h3 class="ws-card-title">Project Plan</h3>
+      <p class="ws-card-desc">A simple plan for any initiative: goal, launch date, who is served, tasks and owners, budget, and measures.</p>
+      <div class="ws-card-actions">
+        <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-Worksheet-4-Project-Plan.pdf" download aria-label="Download Worksheet 4, Project Plan, as PDF">Download PDF</a>
+        <a class="ws-view" href="worksheets/Resilience-2035-Worksheet-4-Project-Plan.pdf" target="_blank" rel="noopener">View</a>
+        <span class="ws-pages">1 page</span>
+      </div>
+    </div>
+    <div class="ws-card">
+      <div class="ws-card-cat">Partnerships</div>
+      <div class="ws-card-num">Worksheet 5</div>
+      <h3 class="ws-card-title">Partnership Outreach Tracker</h3>
+      <p class="ws-card-desc">Track every partner organization you contact, the response, and the next step.</p>
+      <div class="ws-card-actions">
+        <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-Worksheet-5-Partnership-Outreach-Tracker.pdf" download aria-label="Download Worksheet 5, Partnership Outreach Tracker, as PDF">Download PDF</a>
+        <a class="ws-view" href="worksheets/Resilience-2035-Worksheet-5-Partnership-Outreach-Tracker.pdf" target="_blank" rel="noopener">View</a>
+        <span class="ws-pages">1 page</span>
+      </div>
+    </div>
+    <div class="ws-card">
+      <div class="ws-card-cat">Implementation</div>
+      <div class="ws-card-num">Worksheet 6</div>
+      <h3 class="ws-card-title">90-Day Action Checklist</h3>
+      <p class="ws-card-desc">A checklist for Days 1-30, 31-60, and 61-90 to review at each monthly meeting.</p>
+      <div class="ws-card-actions">
+        <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-Worksheet-6-90-Day-Action-Checklist.pdf" download aria-label="Download Worksheet 6, 90-Day Action Checklist, as PDF">Download PDF</a>
+        <a class="ws-view" href="worksheets/Resilience-2035-Worksheet-6-90-Day-Action-Checklist.pdf" target="_blank" rel="noopener">View</a>
+        <span class="ws-pages">1 page</span>
+      </div>
+    </div>
+    <div class="ws-card">
+      <div class="ws-card-cat">Evaluation</div>
+      <div class="ws-card-num">Worksheet 7</div>
+      <h3 class="ws-card-title">Annual Community Progress Review</h3>
+      <p class="ws-card-desc">Review a full year of programs, people reached, partnerships, relationships, lessons, and next priorities.</p>
+      <div class="ws-card-actions">
+        <a class="hs-btn-primary ws-dl" href="worksheets/Resilience-2035-Worksheet-7-Annual-Progress-Review.pdf" download aria-label="Download Worksheet 7, Annual Community Progress Review, as PDF">Download PDF</a>
+        <a class="ws-view" href="worksheets/Resilience-2035-Worksheet-7-Annual-Progress-Review.pdf" target="_blank" rel="noopener">View</a>
+        <span class="ws-pages">2 pages</span>
+      </div>
+    </div>
   </div>
-
-  <!-- WORKSHEET 5: Partnership Tracker -->
-  <div class="worksheet">
-    <div class="ws-title">Worksheet 5: Partnership Outreach Tracker</div>
-    <div class="ws-sub">Track your outreach to potential partner organizations.</div>
-    <table class="ws-tbl">
-      <thead><tr><th>Organization</th><th>Contact Name</th><th>Date Contacted</th><th>Response</th><th>Next Step</th></tr></thead>
-      <tbody>
-        <tr><td><input placeholder="Org name"></td><td><input placeholder="Name &amp; title"></td><td><input placeholder="Date"></td><td><input placeholder="Awaiting response"></td><td><input placeholder="Follow up by..."></td></tr>
-        <tr><td><input placeholder="Org name"></td><td><input placeholder="Name &amp; title"></td><td><input placeholder="Date"></td><td><input placeholder="Awaiting response"></td><td><input placeholder="Follow up by..."></td></tr>
-        <tr><td><input placeholder="Org name"></td><td><input placeholder="Name &amp; title"></td><td><input placeholder="Date"></td><td><input placeholder="Awaiting response"></td><td><input placeholder="Follow up by..."></td></tr>
-        <tr><td><input placeholder="Org name"></td><td><input placeholder="Name &amp; title"></td><td><input placeholder="Date"></td><td><input placeholder="Awaiting response"></td><td><input placeholder="Follow up by..."></td></tr>
-        <tr><td><input placeholder="Org name"></td><td><input placeholder="Name &amp; title"></td><td><input placeholder="Date"></td><td><input placeholder="Awaiting response"></td><td><input placeholder="Follow up by..."></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- WORKSHEET 6: Community Action Checklist - 90 Days -->
-  <div class="worksheet">
-    <div class="ws-title">Worksheet 6: 90-Day Action Checklist</div>
-    <div class="ws-sub">Check off each item as your working group completes it. Revisit at each monthly meeting.</div>
-    <div style="font-size:.82rem;color:var(--gold);margin:10px 0 6px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">Days 1-30: Listen &amp; Connect</div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Held at least 10 individual community conversations</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Held at least one listening session with 8+ participants</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Identified existing informal networks, mutual aid practices, or trusted connectors</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Documented listening session findings and shared a summary</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Identified 2-3 organizations already addressing community needs</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Selected one priority issue for further exploration</span></div>
-    <div style="font-size:.82rem;color:var(--gold);margin:14px 0 6px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">Days 31-60: Organize &amp; Plan</div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Recognized and named informal community assets (relationships, knowledge, mutual aid)</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Formed a working group of 5-10 people with assigned roles</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Completed a community asset map</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Identified and contacted at least one potential partner</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Developed a basic project plan (or a no-cost plan)</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Agreed on how success will be measured</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Set a launch date for a small pilot</span></div>
-    <div style="font-size:.82rem;color:var(--gold);margin:14px 0 6px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">Days 61-90: Launch &amp; Learn</div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Launched the pilot project as planned</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Communicated the pilot clearly to the broader community</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Tracked participation and basic outcomes</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Gathered feedback from participants</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Held a reflection meeting to review results</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Shared results with the broader community</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Made a decision: continue, improve, expand, or stop</span></div>
-    <div class="ws-row"><input type="checkbox" class="ws-cb"><span class="ws-lbl">Identified stronger relationships or restored trust as an outcome worth naming</span></div>
-  </div>
-
-  <!-- WORKSHEET 7: Annual Progress Review -->
-  <div class="worksheet">
-    <div class="ws-title">Worksheet 7: Annual Community Progress Review</div>
-    <div class="ws-sub">Complete this review once per year with your working group or coalition.</div>
-    <label class="ws-fl">Review Period (e.g., January - December 2026)</label>
-    <input class="ws-inp" type="text" placeholder="Date range">
-    <label class="ws-fl">Programs and Initiatives Completed This Year</label>
-    <textarea class="ws-inp" rows="3" placeholder="List each initiative and a brief outcome description..."></textarea>
-    <label class="ws-fl">People Reached or Served</label>
-    <textarea class="ws-inp" rows="2" placeholder="How many individuals? What demographic groups? What outcomes did they report?"></textarea>
-    <label class="ws-fl">Partnerships Established or Strengthened</label>
-    <textarea class="ws-inp" rows="2" placeholder="List organizations you collaborated with this year..."></textarea>
-    <label class="ws-fl">What Worked Best (and why)</label>
-    <textarea class="ws-inp" rows="2" placeholder="Be specific about what made this successful..."></textarea>
-    <label class="ws-fl">What Did Not Work (and lessons learned)</label>
-    <textarea class="ws-inp" rows="2" placeholder="Honest reflection helps future planning..."></textarea>
-    <label class="ws-fl">Relationships Strengthened or Restored This Year</label>
-    <textarea class="ws-inp" rows="2" placeholder="Groups that are now working together that were not before, trust rebuilt, new voices included..."></textarea>
-    <label class="ws-fl">Informal Networks or Mutual Aid Activated</label>
-    <textarea class="ws-inp" rows="2" placeholder="Resource sharing, caregiving support, transportation help, collective giving, neighborhood coordination..."></textarea>
-    <label class="ws-fl">Top 2-3 Priorities for Next Year</label>
-    <textarea class="ws-inp" rows="3" placeholder="1. &#10;2. &#10;3."></textarea>
-    <div class="ws-note">Share this review with the broader community, not just the working group. Transparency builds trust and invites broader participation. Measuring relationships, reciprocity, and collective capacity is as important as measuring programs delivered.</div>
-  </div>
+  <p class="ws-note" style="margin-top:18px;">Print the worksheets and complete them by hand at your meetings. For a shared digital copy, store the finished pages securely rather than in a public folder.</p>
 </div>
 
 <!-- READING LIST -->

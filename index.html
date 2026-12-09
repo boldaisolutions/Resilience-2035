@@ -757,6 +757,15 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 .ws-view:hover{color:var(--gold)}
 .ws-pages{font-size:.75rem;color:var(--text-muted);margin-left:auto}
 
+.bs-controls{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:8px}
+@media(max-width:600px){.bs-controls{grid-template-columns:1fr}}
+.bs-count{font-size:.9rem;color:var(--text-muted);margin:6px 0 14px}
+.bs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bs-card{border:1px solid var(--border,#e3ddd0);border-left:3px solid var(--gold);border-radius:8px;padding:12px 14px;background:var(--white)}
+.bs-name{font-weight:600;color:var(--text-dark);margin-bottom:2px}
+.bs-meta{font-size:.85rem;color:var(--text-muted);margin-bottom:6px}
+.bs-card a{color:var(--green);font-size:.85rem;font-weight:600}
+.bs-feature{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .suggest-box{border-left:4px solid var(--gold)}
 .hp-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
 .req{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted)}
@@ -855,6 +864,8 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="nav-item">
       <button class="nav-top-btn solo" onclick="showSection('reading');closeAll()">Reading List</button>
+      <button class="nav-top-btn solo" onclick="showSection('bookstores');closeAll()">Black-Owned Bookstores</button>
+      <button class="nav-top-btn solo" onclick="showSection('contact');closeAll()">Contact</button>
     </div>
   </div>
 </nav>
@@ -1088,6 +1099,30 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <li>Faith communities and cultural connections</li>
           <li>People bringing their skills together to solve problems</li>
         </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ READING & CONTACT ═══ -->
+  <div class="hp-section">
+    <div class="hp-section-inner" style="max-width:900px;">
+      <h2 class="hp-heading" style="text-align:center;">Keep Learning. Stay Connected.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px;">
+        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
+          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Reading List</div>
+          <p style="margin:0 0 14px;font-size:.92rem;">Books on history, health, money, and education. Each one links to a Black-owned bookstore. You can also suggest a book.</p>
+          <button class="hs-btn-secondary" onclick="showSection('reading')">See the Reading List</button>
+        </div>
+        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
+          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Black-Owned Bookstores</div>
+          <p style="margin:0 0 14px;font-size:.92rem;">Find a Black-owned bookstore near you and keep your book money in our community.</p>
+          <button class="hs-btn-secondary" onclick="showSection('bookstores')">Find a Bookstore</button>
+        </div>
+        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
+          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Contact Us</div>
+          <p style="margin:0 0 14px;font-size:.92rem;">Have a question or an idea? Send us a message and we will write back.</p>
+          <button class="hs-btn-secondary" onclick="showSection('contact')">Send a Message</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2387,6 +2422,8 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <p class="section-intro">These books help us learn history, understand the systems that affect our communities, build skills, and make real progress together. Every book here is nonfiction and meant to teach or guide. Most are by Black authors. A few are by other authors whose research helps explain the systems that affect Black communities.</p>
   </div>
 
+  <p style="margin:0 0 20px;font-size:.92rem;color:var(--text-muted);">Each book links to <strong>44th &amp; 3rd Bookseller</strong>, a Black-owned bookstore in Atlanta. Want to shop somewhere closer to home? <button type="button" onclick="showSection('bookstores')" style="background:none;border:0;padding:0;color:var(--green);font-weight:600;text-decoration:underline;cursor:pointer;font:inherit;">Find a Black-owned bookstore near you</button>.</p>
+
   <!-- Category 1 -->
   <div class="content-block full" style="margin-bottom:24px;">
     <div class="block-title">1. Black History, Institutions &amp; Community Development</div>
@@ -2397,48 +2434,56 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Reconstruction in America</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. W. E. B. Du Bois</div>
           <p style="margin:0;"><strong>What you gain:</strong> Reconstruction, political power, labor, and institutions.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780684856575" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Reconstruction in America from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Destruction of Black Civilization</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Chancellor Williams</div>
           <p style="margin:0;"><strong>What you gain:</strong> African history and the development of societies.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780883780305" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Destruction of Black Civilization from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Before the Mayflower</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Lerone Bennett Jr.</div>
           <p style="margin:0;"><strong>What you gain:</strong> African American history.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780140178227" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Before the Mayflower from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Black Jacobins</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">C. L. R. James</div>
           <p style="margin:0;"><strong>What you gain:</strong> Revolution, political organization, and leadership.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780679724674" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Black Jacobins from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Warmth of Other Suns</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Isabel Wilkerson</div>
           <p style="margin:0;">The story of the Great Migration, told through three people who left the South to build new lives.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780679763888" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Warmth of Other Suns from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Black Atlantic</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Paul Gilroy</div>
           <p style="margin:0;"><strong>What you gain:</strong> African diaspora, identity, and cultural history.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781839766121" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Black Atlantic from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Four Hundred Souls: A Community History of African America, 1619-2019</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Edited by Dr. Ibram X. Kendi and Dr. Keisha N. Blain</div>
           <p style="margin:0;">Many writers each tell the story of a five-year period, together covering 400 years of Black history.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780593449349" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Four Hundred Souls: A Community History of African America, 1619-2019 from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Shelter in a Time of Storm</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Jelani M. Favors</div>
           <p style="margin:0;"><strong>What you gain:</strong> HBCUs and how institutions are built.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781469661445" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Shelter in a Time of Storm from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
 
@@ -2446,6 +2491,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Built: History and Architecture in the Black Community</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Paul Wellington</div>
           <p style="margin:0;"><strong>What you gain:</strong> A look at more than forty buildings by Black architects and how they affected Black communities.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781732965102" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Built: History and Architecture in the Black Community from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
       </div>
     </div>
@@ -2461,48 +2507,56 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Forward: Marching Orders for the Fight Against Jim Crow 2.0</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Roland Martin</div>
           <p style="margin:0;">A call to action to protect Black rights and political power, with steps readers can take.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781538782316" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Forward: Marching Orders for the Fight Against Jim Crow 2.0 from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Tears We Cannot Stop: A Sermon to White America</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Michael Eric Dyson</div>
           <p style="margin:0;">A strong, sermon-style book about race in America, written as a direct message to white readers.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781250776679" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Tears We Cannot Stop: A Sermon to White America from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The New Jim Crow: Mass Incarceration in the Age of Colorblindness</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Michelle Alexander</div>
           <p style="margin:0;">Explains how mass imprisonment works as a system that controls Black communities.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781620971932" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The New Jim Crow: Mass Incarceration in the Age of Colorblindness from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Black Presidency</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Michael Eric Dyson</div>
           <p style="margin:0;"><strong>What you gain:</strong> Political leadership and presidential influence.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780544811805" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Black Presidency from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Condemnation of Blackness</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Khalil Gibran Muhammad</div>
           <p style="margin:0;"><strong>What you gain:</strong> How racial policy developed over time.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780674238145" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Condemnation of Blackness from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Nobody</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Marc Lamont Hill</div>
           <p style="margin:0;"><strong>What you gain:</strong> Race, class, and public policy.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781501124969" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Nobody from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The 1619 Project: A New Origin Story</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Nikole Hannah-Jones and contributors</div>
           <p style="margin:0;">Essays, poems, and stories about how slavery and its effects shaped the United States.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780593230596" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The 1619 Project: A New Origin Story from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">From Here to Equality</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. William A. Darity Jr. and A. Kirsten Mullen</div>
           <p style="margin:0;"><strong>What you gain:</strong> Reparations, economic policy, and wealth inequality.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781469671208" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order From Here to Equality from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
 
@@ -2510,24 +2564,28 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">How to Be an Antiracist</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Ibram X. Kendi</div>
           <p style="margin:0;">Shows how to spot racist ideas and policies and how to work to change them.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780525509301" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order How to Be an Antiracist from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Caste: The Origins of Our Discontents</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Isabel Wilkerson</div>
           <p style="margin:0;">Shows how a hidden ranking of people by race shapes life in America.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780593230275" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Caste: The Origins of Our Discontents from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Just Mercy: A Story of Justice and Redemption</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Bryan Stevenson</div>
           <p style="margin:0;">A lawyer's work defending people who were wrongly convicted or unfairly sentenced.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780812984965" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Just Mercy: A Story of Justice and Redemption from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">When They Call You a Terrorist: A Black Lives Matter Memoir</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Patrisse Khan-Cullors and Asha Bandele</div>
           <p style="margin:0;">A co-founder of Black Lives Matter tells her story and why the movement began.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781250306906" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order When They Call You a Terrorist: A Black Lives Matter Memoir from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
 
@@ -2535,18 +2593,21 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">I've Got the Light of Freedom: The Organizing Tradition and the Mississippi Freedom Struggle</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Charles M. Payne</div>
           <p style="margin:0;"><strong>What you gain:</strong> How everyday people built a lasting tradition of community organizing in Mississippi.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780520251762" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order I&#x27;ve Got the Light of Freedom: The Organizing Tradition and the Mississippi Freedom Struggle from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Wake Up America: Black Women on the Future of Democracy</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Edited by Dr. Keisha N. Blain</div>
           <p style="margin:0;"><strong>What you gain:</strong> Essays by Black women leaders on how to build a fair democracy and take political action.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781324116844" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Wake Up America: Black Women on the Future of Democracy from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Black Reparations Project: A Handbook for Racial Justice</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Edited by Dr. William A. Darity Jr., A. Kirsten Mullen, and Lucas Hubbard</div>
           <p style="margin:0;"><strong>What you gain:</strong> A practical plan for reparations, from the reasons for it to how it could be carried out.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780520383814" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Black Reparations Project: A Handbook for Racial Justice from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
       </div>
     </div>
@@ -2562,72 +2623,84 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">PowerNomics: The National Plan to Empower Black America</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Claud Anderson</div>
           <p style="margin:0;">A blueprint for Black economic empowerment, collective resource development, and building Black economic power in America.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780966170221" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order PowerNomics: The National Plan to Empower Black America from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Labor, White Wealth</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Claud Anderson</div>
           <p style="margin:0;">Examines the history of Black economic exploitation and offers a framework for understanding and building Black wealth and economic power.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780966170214" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Labor, White Wealth from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Collective Courage</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Jessica Gordon Nembhard</div>
           <p style="margin:0;"><strong>What you gain:</strong> Cooperative economics and collective ownership.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780271097510" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Collective Courage from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Economics: Solutions for Economic and Community Empowerment</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Jawanza Kunjufu</div>
           <p style="margin:0;">Connects economic awareness with community empowerment, offering practical frameworks for building stronger Black communities.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780913543825" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Economics: Solutions for Economic and Community Empowerment from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Color of Money: Black Banks and the Racial Wealth Gap</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Mehrsa Baradaran</div>
           <p style="margin:0;">The story of Black-owned banks and why the wealth gap between Black and white families remains.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780674237476" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Color of Money: Black Banks and the Racial Wealth Gap from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Fortunes: The Story of the First Six African Americans Who Escaped Slavery and Became Millionaires</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Shomari Wills</div>
           <p style="margin:0;">The true stories of six Black Americans who were born into slavery and went on to build great wealth.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780062437600" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Fortunes: The Story of the First Six African Americans Who Escaped Slavery and Became Millionaires from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Our Black Year</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Maggie Anderson</div>
           <p style="margin:0;"><strong>What you gain:</strong> Supporting Black-owned businesses and where consumer money goes.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781610392280" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Our Black Year from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Believe-in-You Money</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Jessica Norwood</div>
           <p style="margin:0;"><strong>What you gain:</strong> How Black businesses can get capital and financing.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781523004638" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Believe-in-You Money from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Black Tax</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Shawn D. Rochester</div>
           <p style="margin:0;"><strong>What you gain:</strong> Economic gaps and ways to build wealth.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780999007204" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Black Tax from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Black Financial Literacy &amp; Wealth Building Bible</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">David W. Fontaine</div>
           <p style="margin:0;"><strong>What you gain:</strong> Financial literacy, family wealth, and community empowerment.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781081934859" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Black Financial Literacy &amp; Wealth Building Bible from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Sum of Us: What Racism Costs Everyone and How We Can Prosper Together</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Heather McGhee</div>
           <p style="margin:0;">Shows how racism hurts the whole economy, and how people can work together to build shared wealth.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780525509585" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Sum of Us: What Racism Costs Everyone and How We Can Prosper Together from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Wealth Accumulation and Communities of Color in the United States</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Jessica Gordon Nembhard and Dr. Ngina S. Chiteji, editors</div>
           <p style="margin:0;"><strong>What you gain:</strong> Research on wealth gaps and the economy.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780472069583" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Wealth Accumulation and Communities of Color in the United States from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
       </div>
@@ -2644,66 +2717,77 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Raising Black Boys</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Jawanza Kunjufu</div>
           <p style="margin:0;">A foundational resource on supporting the development, education, and well-being of Black boys within family and community.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781934155073" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Raising Black Boys from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Educating Black Girls</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Jawanza Kunjufu</div>
           <p style="margin:0;">Addresses the unique educational experiences and development needs of Black girls in schools and communities.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781934155707" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Educating Black Girls from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Mis-Education of the Negro</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Carter G. Woodson</div>
           <p style="margin:0;">A classic book on how schooling can fail Black students, and why education must serve our own community.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780143137467" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Mis-Education of the Negro from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Cultivating Genius</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Gholdy Muhammad</div>
           <p style="margin:0;"><strong>What you gain:</strong> Literacy, identity, and teaching that honors students' culture.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781338594898" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Cultivating Genius from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">We Want to Do More Than Survive</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Bettina L. Love</div>
           <p style="margin:0;"><strong>What you gain:</strong> Fairness in education and how to change schools.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780807028346" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order We Want to Do More Than Survive from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">For White Folks Who Teach in the Hood... and the Rest of Y'all Too</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Christopher Emdin</div>
           <p style="margin:0;"><strong>What you gain:</strong> Teaching strategies that engage students.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780807028025" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order For White Folks Who Teach in the Hood... and the Rest of Y&#x27;all Too from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Creating Educational Justice: Learning from Black Home Educators</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Cheryl Fields-Smith</div>
           <p style="margin:0;"><strong>What you gain:</strong> How Black homeschooling can show ways to improve education.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781682539682" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Creating Educational Justice: Learning from Black Home Educators from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Jim Crow's Pink Slip</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Leslie T. Fenwick</div>
           <p style="margin:0;"><strong>What you gain:</strong> Black educators and school leadership.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781682537190" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Jim Crow&#x27;s Pink Slip from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Making Black Girls Count in Math Education</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Nicole M. Joseph</div>
           <p style="margin:0;"><strong>What you gain:</strong> Math education and STEM participation.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781682537749" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Making Black Girls Count in Math Education from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Not Paved for Us</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Camika Royal</div>
           <p style="margin:0;"><strong>What you gain:</strong> Black educators and public school reform.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781682537350" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Not Paved for Us from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Big Lie About Race in America's Schools</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Edited by Dr. Royel M. Johnson and Dr. Shaun R. Harper</div>
           <p style="margin:0;"><strong>What you gain:</strong> Education policy and racial inequity.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781682539132" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Big Lie About Race in America&#x27;s Schools from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
       </div>
@@ -2720,81 +2804,91 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Unapologetic Guide to Black Mental Health</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Rheeda Walker</div>
           <p style="margin:0 0 6px;">Addresses Black mental health with cultural context, helping readers understand and navigate mental wellness within the realities of Black life.</p>
-          <a href="https://www.amazon.com/Unapologetic-Guide-Black-Mental-Health/dp/1684034140" target="_blank" rel="noopener" style="color:var(--gold);font-size:.85rem;">View on Amazon ↗</a>
+          <a href="https://44thand3rdbookseller.com/book/9781684034147" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Unapologetic Guide to Black Mental Health from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Health: Considered From A Holistic Perspective</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">D'Andrea M. Bolden, MA</div>
           <p style="margin:0 0 6px;">Explores holistic perspectives on Black health and well-being, addressing physical, mental, and community dimensions.</p>
-          <a href="https://www.amazon.com/Black-Health-Considered-Holistic-Perspective/dp/B0CWPV5XK5" target="_blank" rel="noopener" style="color:var(--gold);font-size:.85rem;">View on Amazon ↗</a>
+          <a href="https://44thand3rdbookseller.com/book/9798218037710" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Health: Considered From A Holistic Perspective from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Wellness Barriers: Understanding the Root Cause of Disease Vulnerabilities as a Pathway Towards Restoring Health</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Tawainna Houston, ND, MDiv</div>
           <p style="margin:0 0 6px;">Examines the root causes of health disparities in Black communities and offers a pathway toward restoring health through understanding systemic and cultural vulnerabilities.</p>
-          <a href="https://www.amazon.com/Black-Wellness-Barriers-Understanding-Vulnerabilities-ebook/dp/B0FK1DX68K" target="_blank" rel="noopener" style="color:var(--gold);font-size:.85rem;">View on Amazon ↗</a>
+          <a href="https://44thand3rdbookseller.com/book/9798999516503" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Wellness Barriers from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Legacy: A Black Physician Reckons with Racism in Medicine</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Uche Blackstock</div>
           <p style="margin:0;">A Black doctor shares what she saw and lived in the medical system, and how racism affects the health of Black patients and doctors.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780593491300" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Legacy: A Black Physician Reckons with Racism in Medicine from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Medical Apartheid</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Harriet A. Washington</div>
           <p style="margin:0;"><strong>What you gain:</strong> Medical history, research ethics, and trust in institutions.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780767915472" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Medical Apartheid from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Under the Skin</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Linda Villarosa</div>
           <p style="margin:0;"><strong>What you gain:</strong> Racial gaps in health outcomes.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780525566229" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Under the Skin from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Man in a White Coat</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Damon Tweedy</div>
           <p style="margin:0;"><strong>What you gain:</strong> Medicine, medical education, and racial bias.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781250105042" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Man in a White Coat from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Just Medicine</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dayna Bowen Matthew</div>
           <p style="margin:0;"><strong>What you gain:</strong> Healthcare policy and health equity.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781479851621" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Just Medicine from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">An American Health Dilemma</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. W. Michael Byrd and Dr. Linda A. Clayton</div>
           <p style="margin:0;"><strong>What you gain:</strong> Black healthcare history and health gaps.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780415924498" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order An American Health Dilemma from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Making a Place for Ourselves</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Vanessa Northington Gamble</div>
           <p style="margin:0;"><strong>What you gain:</strong> Black hospitals and healthcare institutions.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780195078893" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Making a Place for Ourselves from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Body and Soul</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Alondra Nelson</div>
           <p style="margin:0;"><strong>What you gain:</strong> Community healthcare activism and access to medicine.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780816676491" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Body and Soul from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Reproductive Injustice</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Dána-Ain Davis</div>
           <p style="margin:0;"><strong>What you gain:</strong> Maternal health and reproductive healthcare gaps.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781479853571" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Reproductive Injustice from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Skimmed</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Andrea Freeman</div>
           <p style="margin:0;"><strong>What you gain:</strong> Breastfeeding, healthcare, and racial inequity.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781503628960" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Skimmed from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
 
@@ -2802,12 +2896,14 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Health: The Social, Political, and Cultural Determinants of Black People's Health</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Keisha Ray</div>
           <p style="margin:0;"><strong>What you gain:</strong> How housing, schools, institutions, and everyday life shape Black health outcomes.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780197620274" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Health: The Social, Political, and Cultural Determinants of Black People&#x27;s Health from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Women and Public Health: Strategies to Name, Locate, and Change Systems of Power</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Edited by Dr. Stephanie Y. Evans and co-editors</div>
           <p style="margin:0;"><strong>What you gain:</strong> Black women's roles in public health and ways to change policies that cause health gaps.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781438487328" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Women and Public Health: Strategies to Name, Locate, and Change Systems of Power from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
       </div>
     </div>
@@ -2823,36 +2919,42 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Hood Feminism</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Mikki Kendall</div>
           <p style="margin:0;"><strong>What you gain:</strong> Basic needs, social policy, and community issues.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780525560562" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Hood Feminism from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">A Black Women's History of the United States</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Daina Ramey Berry and Dr. Kali Nicole Gross</div>
           <p style="margin:0;"><strong>What you gain:</strong> Black women's historical contributions.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780807001998" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order A Black Women&#x27;s History of the United States from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Thick: And Other Essays</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Tressie McMillan Cottom</div>
           <p style="margin:0;"><strong>What you gain:</strong> Social structures, education, and inequality.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781620975879" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Thick: And Other Essays from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Eloquent Rage</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Brittney Cooper</div>
           <p style="margin:0;"><strong>What you gain:</strong> Gender, leadership, and social analysis.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781250112880" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Eloquent Rage from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Killing the Black Body</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dorothy Roberts</div>
           <p style="margin:0;"><strong>What you gain:</strong> Reproductive policy and institutional inequality.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780679758693" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Killing the Black Body from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Undivided Rights</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Loretta Ross, Dr. Elena Gutiérrez, and contributors</div>
           <p style="margin:0;"><strong>What you gain:</strong> Reproductive justice and organizing.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781608466177" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Undivided Rights from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
 
@@ -2870,36 +2972,42 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Disordered Cosmos</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Chanda Prescod-Weinstein</div>
           <p style="margin:0;"><strong>What you gain:</strong> Physics and who gets represented in science.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781541724686" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Disordered Cosmos from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Black Pioneers of Science and Invention</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Louis Haber</div>
           <p style="margin:0;"><strong>What you gain:</strong> Black contributions to science and invention.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780152085667" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Black Pioneers of Science and Invention from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Hidden Figures</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Margot Lee Shetterly</div>
           <p style="margin:0;"><strong>What you gain:</strong> STEM history and the barriers Black women faced.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780062363602" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Hidden Figures from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Race After Technology</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Ruha Benjamin</div>
           <p style="margin:0;"><strong>What you gain:</strong> Technology, algorithms, and social inequality.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781509526390" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Race After Technology from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Algorithms of Oppression</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Dr. Safiya Umoja Noble</div>
           <p style="margin:0;"><strong>What you gain:</strong> Search engines, data, and bias in algorithms.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781479837243" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Algorithms of Oppression from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Artificial Unintelligence</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Meredith Broussard</div>
           <p style="margin:0;"><strong>What you gain:</strong> What AI can and cannot do, and technology policy.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780262537018" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Artificial Unintelligence from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
       </div>
@@ -2916,18 +3024,21 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Becoming</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Michelle Obama</div>
           <p style="margin:0;">Her life story, from the South Side of Chicago to the White House.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9781524763145" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Becoming from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">The Light We Carry: Overcoming in Uncertain Times</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Michelle Obama</div>
           <p style="margin:0;">Lessons and everyday tools for staying steady and hopeful when life feels uncertain.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780593237489" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order The Light We Carry: Overcoming in Uncertain Times from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
         <div style="border-left:3px solid var(--gold);padding-left:16px;">
           <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px;">Lovely One: A Memoir</div>
           <div style="color:var(--text-muted);font-size:.88rem;margin-bottom:6px;">Ketanji Brown Jackson</div>
           <p style="margin:0;">The story of her family and her path to becoming a Supreme Court justice.</p>
+          <p style="margin:6px 0 0;"><a href="https://44thand3rdbookseller.com/book/9780593729908" target="_blank" rel="noopener" style="color:var(--green);font-size:.85rem;font-weight:600;" aria-label="Order Lovely One: A Memoir from 44th &amp; 3rd Bookseller (opens in a new tab)">Order from 44th &amp; 3rd Bookseller ↗</a></p>
         </div>
 
       </div>
@@ -2973,10 +3084,64 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <div><label class="ws-fl" for="sg-email">Your email <span class="req">(required)</span></label><input class="ws-inp" id="sg-email" name="email" type="email" required autocomplete="email"></div>
       </div>
       <button class="hs-btn-primary" type="submit" id="sg-btn" style="margin-top:16px;">Send Suggestion</button>
-      <p id="sg-msg" role="status" aria-live="polite" class="sg-msg"></p>
+      <p role="status" aria-live="polite" class="sg-msg"></p>
     </form>
   </div>
 
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+  <div class="section-header">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-intro">Have a question, an idea, or want to work with us? Send us a message and we will get back to you.</p>
+  </div>
+  <div class="content-block full suggest-box">
+    <form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" class="ajax-form">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp-trap" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="ws-g2">
+        <div><label class="ws-fl" for="ct-name">Your name <span class="req">(required)</span></label><input class="ws-inp" id="ct-name" name="name" type="text" required autocomplete="name"></div>
+        <div><label class="ws-fl" for="ct-email">Your email <span class="req">(required)</span></label><input class="ws-inp" id="ct-email" name="email" type="email" required autocomplete="email"></div>
+      </div>
+      <label class="ws-fl" for="ct-subject">Subject</label>
+      <input class="ws-inp" id="ct-subject" name="subject" type="text">
+      <label class="ws-fl" for="ct-message">Your message <span class="req">(required)</span></label>
+      <textarea class="ws-inp" id="ct-message" name="message" rows="6" required></textarea>
+      <button class="hs-btn-primary" type="submit" style="margin-top:16px;">Send Message</button>
+      <p role="status" aria-live="polite" class="sg-msg"></p>
+    </form>
+  </div>
+</div>
+
+<!-- BLACK-OWNED BOOKSTORES -->
+<div class="section" id="bookstores">
+  <div class="section-header">
+    <div class="section-tag">Resources</div>
+    <h2 class="section-title">Black-Owned Bookstores</h2>
+    <p class="section-intro">Buying from a Black-owned bookstore keeps money in our community. Every book on our Reading List links to 44th &amp; 3rd Bookseller in Atlanta. Use this list to find a Black-owned bookstore near you or to shop with another store.</p>
+  </div>
+  <div class="content-block full suggest-box" style="margin-bottom:24px;">
+    <div class="bs-feature">
+      <div style="flex:1;min-width:220px;">
+        <div class="bs-name">Our featured bookstore: 44th &amp; 3rd Bookseller</div>
+        <div class="bs-meta">Atlanta, GA. All Reading List books are ordered here.</div>
+      </div>
+      <a class="hs-btn-primary" href="https://44thand3rdbookseller.com" target="_blank" rel="noopener" style="text-decoration:none;">Visit the store ↗</a>
+    </div>
+  </div>
+  <div class="content-block full">
+    <div class="block-body">
+      <div class="bs-controls">
+        <div><label class="ws-fl" for="bs-q">Search by store name or city</label><input class="ws-inp" id="bs-q" type="search" placeholder="Type a store or city" autocomplete="off"></div>
+        <div><label class="ws-fl" for="bs-st">State or country</label><select class="ws-inp" id="bs-st"><option value="">All</option></select></div>
+      </div>
+      <p class="bs-count" id="bs-count" role="status" aria-live="polite"></p>
+      <div class="bs-list" id="bs-list"></div>
+      <p style="margin-top:18px;font-size:.85rem;color:var(--text-muted);">List source: National Association of Black Bookstores directory (newbws.com). Stores open and close, so please check a store's website for current hours and shipping.</p>
+    </div>
+  </div>
 </div>
 
 </main>
@@ -3012,6 +3177,8 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <ul>
         <li><button onclick="showSection('tools')">Tools &amp; Worksheets</button></li>
         <li><button onclick="showSection('reading')">Reading List</button></li>
+        <li><button onclick="showSection('bookstores')">Black-Owned Bookstores</button></li>
+        <li><button onclick="showSection('contact')">Contact Us</button></li>
         <li><a href="https://resilience2035.netlify.app/" target="_blank" rel="noopener">resilience2035.netlify.app</a></li>
       </ul>
     </div>
@@ -3057,6 +3224,8 @@ const SECTION_META = {
   policy:       { label: 'Policy Advocacy', parent: 'F. Institutions & Partners' },
   tools:        { label: 'Tools & Worksheets', parent: null },
   reading:      { label: 'Reading List', parent: null },
+  bookstores:   { label: 'Black-Owned Bookstores', parent: null },
+  contact:      { label: 'Contact Us', parent: null },
 };
 
 function updateBreadcrumb(id) {
@@ -3163,8 +3332,36 @@ const searchIndex = [
   { id:'institutions', title:'Faith & Institutions', keys:'faith church institutions partners nonprofits HBCU hospitals schools' },
   { id:'policy', title:'Policy & Preparedness', keys:'policy advocacy sustainability funding government budget long term' },
   { id:'tools', title:'Tools & Worksheets', keys:'tools worksheets planning template checklist project listening assessment budget' },
+  { id:'bookstores', title:'Black-Owned Bookstores', keys:'bookstores bookstore black owned buy books shop local independent directory find near me 44th 3rd' },
+  { id:'contact', title:'Contact Us', keys:'contact email message question reach get in touch feedback' },
   { id:'reading', title:'Reading List & Thought Leaders', keys:'reading books scholars thought leaders health mental economics education family kunjufu anderson walker books memoir history antiracist baldwin coates wilkerson obama kendi stevenson' }
 ];
+
+
+// ======= BLACK-OWNED BOOKSTORES DIRECTORY =======
+const BOOKSTORES = [["113 Books & Info Shop","Whitesburg, TN","TN","Store","https://www.blackinappalachia.org/113books"],["18 August Ave","Brooklyn, NY","NY","Pop-up / mobile","https://www.18augustave.com/"],["1804 Books","New York, NY","NY","Store","https://1804books.com/"],["44th & 3rd Bookseller","Atlanta, GA","GA","Store","https://44thand3rdbookseller.com"],["A Better Life Bookstore","Daytona Beach, FL","FL","Store","https://www.abetterlifebookstore.org"],["A Better Today Books & Boutique","Marietta, GA","GA","Store","https://abettertodaybook.store/"],["A Different Booklist","Toronto, CA","CA","Store","https://adifferentbooklist.com/"],["A Small Place Bookshop","Avondale Estate, GA","GA","Store","https://www.asmallplacebooks.com/"],["Adanne Bookshop","Brooklyn, NY","NY","Store","https://bookshop.org/shop/adanne"],["Adze and Crown","Spotsylvania, VA","VA","Pop-up / mobile","https://adzeandcrown.com"],["Aframerican Book Store","Omaha, NE","NE","Store",""],["African American Images","Gilbert, AZ","AZ","Online","https://africanamericanimages.com/"],["African Bookstore","Plantation, FL","FL","Online","https://www.africanbookstore.net/"],["Afriware Books, Co","Oak Park, IL","IL","Store","https://afriwarebooks.com"],["AfroLit Alcove","Birmingham, AL","AL","Pop-up / mobile","https://www.afrolitalcove.com"],["Afrori Books","Brighton, GB","GB","Store","https://afroribooks.co.uk/"],["Again Vintage","Brooklyn, NY","NY","Store","http://www.againvintageny.com/"],["Akoma Books","Evansville, IN","IN","Store",""],["Akoma Coffee & Books","Stonecrest, GA","GA","Store","https://visitakoma.com/"],["Alkebu-Lan Images Bookstore & Gift Shop","Nashville, TN","TN","Store","https://alkebulanimages.com/"],["All Things Inspiration Giftique","Mableton, GA","GA","Store","https://www.allthingsinspirationgift.com/"],["Ambivert Books","Fayetteville, AR","AR","Pop-up / mobile","https://ambivertbooks.com/"],["Ashay by the Bay","Vallejo, CA","CA","Store","https://www.ashaybythebay.com"],["Atomic City Comics","Philadelphia, PA","PA","Store","https://atomic-city-comics.b12sites.com/"],["Audre's Den","Columbia, SC","SC","Pop-up / mobile","https://www.audresden.org"],["Austen’s Shelf","Bordentown, NJ","NJ","Pop-up / mobile","https://www.austensshelf.com"],["Authentic Books","Orlando, FL","FL","Store","https://www.authenticbooks.com/pages/bookstore"],["Avant-Garde Books","Mableton, GA","GA","Pop-up / mobile","https://avantgardebooks.net/"],["B & E's Literary Treasures","Alexandria, VA","VA","Pop-up / mobile",""],["B.A.L.L.S. Publishing LLC","Montgomery, AL","AL","Online","https://www.thoughtsforliving.com/"],["Babycake’s Book Stack","St. Paul, MN","MN","Pop-up / mobile","https://bookshop.org/shop/babycakesbookstack"],["Baldwin & Co.","New Orleans, LA","LA","Online","https://bookshop.org/shop/baldwinandcompany"],["Baltimore Read Aloud","Baltimore, MD","MD","Online","https://www.baltimorereadaloud.shop/"],["Bandung Books","Oakland, CA","CA","Store","https://www.eastsideartsalliance.org/bandung-books"],["BDS Books","Nste Bfargo, ND","ND","Store",""],["Bear & Duck Books LLC","Covington, KY","KY","Pop-up / mobile","https://badcommunity.org/"],["BEM Books & More","Brooklyn, NY","NY","Store","https://www.bembrooklyn.com/"],["BeMore Literate Children's Bookshop","Baltimore, MD","MD","Online","https://bemoreliterate.com/"],["Best Richardson African Diaspora Literature & Culture Museum","St. Augustine, FL","FL","Store","https://www.bradlcmuseum.com"],["Between The Covers Co.","Princeton, NJ","NJ","Pop-up / mobile","https://www.betweenthecovers.shop"],["Beyond Barcodes Bookstore","Indianapolis, IN","IN","Store","https://beyondbarcodesbookstore.square.site/"],["Beyond the Book","Homewood, IL","IL","Store","https://www.beyondthebook.online"],["Beyond This February","Spartansurg, SC","SC","Pop-up / mobile","https://www.beyondthisfebruary.com"],["Big Bad Bookstore","Bellingham, WA","WA","Pop-up / mobile","https://bigbadbookstore.com/"],["Big Fyne Writes Books & Custom Merchandise","College Station, AR","AR","Store","http://bigfynewrites.square.site"],["Big Mood Books","Portland, OR","OR","Pop-up / mobile","https://bookshop.org/shop/bigmoodbooks"],["Big Red Book Truck","Windsor, CT","CT","Pop-up / mobile","https://www.bigredbird.org"],["Bingham's Books & Culture","Hamden, CT","CT","Online","https://bookshop.org/shop/binghamsbooks"],["Black and Nobel","Philadelphia, PA","PA","Store","http://www.blackandnobel.com"],["Black Art Plus","Columbus, OH","OH","Store",""],["Black Cafe & Bookstore","Pensacola, FL","FL","Store","https://blackcafeandbooks.com/"],["Black Dot Cultural Center","Lithonia, GA","GA","Store","https://blackdotbooks.com"],["Black English Bookstore","Tampa, FL","FL","Store","https://hbculegacyproject.com/black-english-books"],["Black Food and Culture Shop","Nassau, BS","BS","Store","https://www.blackfoodshop.com/"],["Black Garnet Books","Saint Paul, MN","MN","Store","https://www.blackgarnetbooks.com/"],["Black Lantern Books","Inglewood, CA","CA","Store","http://blacklanternbooks.com/"],["Black Pearl Books","Austin, TX","TX","Store","https://blackpearlbookstore.com/"],["Black Stone Bookstore & Cultural Center","Ypsilanti, MI","MI","Store","https://www.blackstonebookstore.com"],["Black Tea Bookshop","Columbia, MO","MO","Pop-up / mobile","https://blackteabookshop.com/"],["Black Worldschoolers Mobile Bookstore","Indianapolis, IN","IN","Pop-up / mobile","https://www.blackworldschoolers.com/"],["Blacklit Bookstore","Farmers Branch, TX","TX","Online","https://bookshop.org/shop/iamblacklit"],["Blenheim Hill Books","Hobart, NY","NY","Store","https://www.hobartbookvillage.com/blenheim-hill-books.html"],["BLK+ BRWN.","Kansas City, MO","MO","Store","https://blkbrwn.com"],["Bo Society & Books","Clarksville, TN","TN","Pop-up / mobile","https://www.thebosociety.com/"],["Body and Soul NC","Winston-Salem, NC","NC","Store","https://bodyandsoulncstore.com"],["Book Larder","Seattle, WA","WA","Store","https://booklarder.com/"],["Book Nook LI","Baldwin, NY","NY","Store","https://www.booknookli.com/"],["Book Store On The Corner","Chickasha, OK","OK","Store",""],["BookNerdFam","Louisville, KY","KY","Pop-up / mobile","https://booknerdfam.com"],["Bookophilia","Kingston, JM","JM","Store",""],["Books & Bagels","Wilmington, DE","DE","Online","https://bookshop.org/shop/booksandbagels"],["Books & Brew","Tucker, GA","GA","Store","https://booksandbrew.net/"],["Books and Brown Sugar Co.","Dallas, TX","TX","Online","https://booksandbrownsugarco.com/"],["Books At a Fifth","Fargo, ND","ND","Store","http://www.booksatafifth.com"],["Bound & Vine","Fayetteville, NC","NC","Store","https://www.boundandvine.com"],["Brain Lair Bookstore","South Bend, IN","IN","Store","https://www.brainlairbooks.com"],["Brave + Kind Bookshop","Decatur, GA","GA","Store","https://bookshop.org/shop/braveandkindbooks"],["Bronx Bound Books","Bronx, NY","NY","Online","https://bronxboundbooks.indielite.org/"],["Brown Babies Books","Chicago, IL","IL","Online","https://brownbabiesbooks.com/"],["Brown Books & More","Decatur, AL","AL","Store","https://brownbooksandmore.com/about-us/"],["Brown Sugar Cafe and Books","Katy, TX","TX","Store",""],["Bub’s Bookstore","Carson City, NV","NV","Store","https://bubsbookstore.com"],["Build Coffee & Books","Chicago, IL","IL","Store","https://www.buildcoffeeandbooks.com"],["Burst Into Books","Chicago, IL","IL","Store","https://www.burstintobooks.org"],["By Book or By Hook","Houston, TX","TX","Pop-up / mobile","https://www.bybookorbyhook.com"],["Cafe con Libros","Brooklyn, NY","NY","Store","https://www.cafeconlibrosbk.com"],["Cafe Noir","Memphis, TN","TN","Online","https://bookshop.org/shop/cafenoirmemphis"],["Cafe Noir Bookshop","Rock Island, IL","IL","Pop-up / mobile","https://cafenoirbookshop.com"],["Café Resistance","Jacksonville, FL","FL","Store","https://caferesistance.com/"],["Call & Response Books","Chicago, IL","IL","Store","https://www.callandresponsechi.com"],["Candescent Books","Houston, TX","TX","Pop-up / mobile","https://candescentbooks.com/"],["CandleLit Books","Jacksonville, FL","FL","Store","https://www.shopcandlelitbooks.com/"],["Casita Books","Long Beach, CA","CA","Store","https://www.casitabooks.com/"],["Centre County Print Factory","Bellefonte, PA","PA","Store","https://www.printfactorybellefonte.org/"],["Cerridwen’s Hearth","Mount Holly, NJ","NJ","Store","https://www.cerridwenshearth.com/"],["Charnice Milton Community Bookstore","Washington, DC","DC","Store",""],["Chez Alpha Books","Dakar, SN","SN","Store","https://www.chezalphabks.com"],["Chukaruka","Fontana, CA","CA","Pop-up / mobile","https://chukaruka.com/"],["Cindelle’s Bookstore","Plainfield, NJ","NJ","Store","https://www.cindellesbookstore.com"],["Clarke’s Bookshop","Cape Town, ZA","ZA","Store","https://clarkesbooks.co.za"],["CLASS Bookstore","Houston, TX","TX","Store","https://bookshop.org/shop/classbookstore"],["Color and Spark","Brooklyn, NY","NY","Pop-up / mobile","http://www.colorandspark.org/"],["Colorful Chapters Bookstore","El Paso, TX","TX","Pop-up / mobile","https://colorfulchaptersbooks.com/"],["Comma Bookstore & Social Hub","Flint, MI","MI","Store","https://bookshop.org/shop/commabookstore"],["Community Book Center","New Orleans, LA","LA","Store","https://dunedinbagels.com/"],["ConversationStarters Bookstore","Locust Grove, GA","GA","Store","https://www.conversationstartersbookstore.com/"],["Core Collective Books","Binghamton, NY","NY","Online","https://www.etsy.com/shop/corecollectivebooks/"],["Creating Space Books & Publishing","Riverside, CA","CA","Online","https://bookshop.org/shop/creatingspacebooks"],["Cups and Books","Brooklyn, NY","NY","Online","https://bookshop.org/shop/cupsandbooks"],["Curiosity Cove BookMobile","Richmond, VA","VA","Pop-up / mobile","https://curiositycovebookmobile.square.site/"],["D3 Comic Book Spot","Richmond, CA","CA","Online","https://www.d3comicbookspot.com/"],["Da Book Joint","Chicago, IL","IL","Store","https://www.dabookjoint.com"],["Danu's Wardrobe LLC","Denver, CO","CO","Store","https://danuc.net/"],["DARE Books","Longwood, FL","FL","Store","https://www.Darebooks.com"],["Darkly Rooted Books","Atlanta, GA","GA","Store","https://darklyrooted.com"],["Demoir Books and Things","Memphis, TN","TN","Store","http://demoir-books.square.site"],["Desierto Books","Tucson, AZ","AZ","Store","https://www.desiertobooks.com"],["Detroit Book City","Southfield, MI","MI","Pop-up / mobile","https://detroitbookcity.store/"],["Distant Plant Comics & Collectibles LLC","Columbia, MO","MO","Store",""],["Each Other's Books","Fishers, IN","IN","Pop-up / mobile","https://bookshop.org/shop/eachothersbooks"],["Early Literacy Development Agency (ELDA)","Stonecrest, GA","GA","Store","https://eldareads.com/"],["Eclectuals","Los Angeles, CA","CA","Pop-up / mobile","https://www.eclectuals.com/"],["Eleanor's Norfolk","Norfolk, VA","VA","Store","https://www.eleanorsnfk.com/"],["Eliza's House","Hagerstown, MD","MD","Store","https://elizashouse.org/"],["Elizabeth's Bookshop & Writing Centre","Akron, OH","OH","Pop-up / mobile","https://www.elizabethsofakronshop.com/"],["Embargoed Editions","West Palm Beach, FL","FL","Pop-up / mobile","https://bookshop.org/shop/embargoededitions"],["Enda's Booktique","Grand Prairie, TX","TX","Online","https://endasbooktique.com/"],["Englishbook & Gift","Mobile, AL","AL","Store","https://www.englishbookministry.com"],["Ersula’s History Shop","Tampa, FL","FL","Store","https://www.ersulashistoryshop.com"],["Erudite Encounters","Pembroke Pines, FL","FL","Pop-up / mobile","https://www.eruditeencounters.com/"],["Essence of Knowledge Urban Bookstore","Cocoa, FL","FL","Store","https://www.essenceofknowledgebooks.com/"],["Essential Bookstore LLC","Humble, TX","TX","Online","https://trishaclerk1973.wixsite.com/my-site-3"],["Estelita’s Library","S Seattle, WA","WA","Store","https://estelitaslibrary.com/"],["EyeSeeMe","University City, MO","MO","Store","https://www.eyeseeme.com/"],["Ferguson Books & More","Roberts Aly Fargo, ND","ND","Store",""],["Finesse Fiction","Del Valle, TX","TX","Pop-up / mobile","https://www.finesse-fiction.com"],["Food Temptress Cookbook Store","Virginia Beach, VA","VA","Store","https://bookshop.org/shop/FoodTemptressCookbookStore"],["Footprints Bookshop","New Bedford, MA","MA","Online","https://bookshop.org/shop/footprintscafellc"],["For Keeps Books","Atlanta, GA","GA","Store","https://forkeepsbooks.com"],["Frugal Bookstore","Roxbury, MA","MA","Store","http://www.frugalbookstore.net"],["Full Circle Book","Sioux Falls, SD","SD","Store","https://www.fullcirclebookcoop.com"],["Fulton Street Books & Coffee","Tulsa, OK","OK","Online","https://bookshop.org/shop/fultonstreet"],["Genre: Urban Arts","Milwaukee, WI","WI","Online","https://genreurbanarts.com"],["Get Lit Books & Things","Moreno Valley, CA","CA","Store","https://www.getlitbooksandthings.com/"],["Gladys Books & Wine","Brooklyn, NY","NY","Store","https://www.gladysbooksandwine.com"],["Good Books","McDonough, GA","GA","Pop-up / mobile","https://www.goodbooksatl.com/"],["Grand Gesture Books","Portland, OR","OR","Store",""],["Grandma’s Place","Harlem, NY","NY","Store","https://www.grandmasplaceinharlem.com/collections/books"],["Grassrootz Bookstore","Phoenix, AZ","AZ","Store","https://grassrootzbookstore.com/"],["Griot Arts","Rochester, MN","MN","Store","https://www.griotartsmn.com"],["Grolier Poetry Book Shop","Cambridge, MA","MA","Store","https://www.grolierpoetrybookshop.org/"],["Gulf Coast Cosmos Comics","Houston, TX","TX","Store","https://gcccomicshtx.com"],["Gye Nyame Books & More","Louisville, KY","KY","Store",""],["Hakim’s Bookstore and Gift Shop","Philadelphia, PA","PA","Store","https://hakimsbookstore.com"],["Half Full Bookstore","Portsmouth, VA","VA","Store","https://www.halffullbookstore.com"],["Harambee Books and Artworks","Alexandria, VA","VA","Store","https://harambeebooks.org"],["Harriett’s Bookshop","Philadelphia, PA","PA","Store","https://bookshop.org/shop/harriettsbookshop"],["Hart's Haven Used Bookstore","Fresno, CA","CA","Store",""],["Healing While Black","Philadelphia, PA","PA","Store","https://healingwhileblack.me"],["Heart & Soul Books","Harrisburg, PA","PA","Store","https://heartandsoulbooks.com"],["Helping Kids Rise","Columbia, SC","SC","Pop-up / mobile","https://www.helpingkidsrise.org/"],["Hills & Hamlets Bookshop","Chattahoochee, GA","GA","Store","https://www.hillsandhamletsbookshop.com/"],["Homeward Books Collective","Tucson, AZ","AZ","Store",""],["Honey & Hue Bookstore","Chicago, IL","IL","Store","https://www.honeyandhuebookstore.com"],["House of Consciousness","Norfolk, VA","VA","Store",""],["Houston Book Warehouse","Houston, TX","TX","Store",""],["Howard Family Bookstore","Detroit, MI","MI","Store","https://howardfamilybookstore.myshopify.com/"],["Hueman Books","New York, NY","NY","Store","https://www.huemanbooks.com/"],["Ida’s Bookshop","Collingswood, NJ","NJ","Store",""],["Impossible Moon Bookshop","Hapeville, GA","GA","Store","https://www.impossiblemoonbookshop.com/"],["Ink & Origin Books","Daytona Beach, FL","FL","Online",""],["Ink Drinkers Anonymous","Muncie, IN","IN","Store","https://www.inkdrinkersanonymous.com/"],["Inspired by J","Huntsville, AL","AL","Store","https://beinspiredbyj.com"],["Jay's Conversations","Tempe, AZ","AZ","Store","https://www.jaysconversations.com/shop"],["Jay's House Books","Coral Springs, FL","FL","Pop-up / mobile","https://jayshousebooks.com/"],["Justbookish","Boston, MA","MA","Store","https://www.justbook-ish.com"],["Keep the Light On Bookstore","Spotsylvania, VA","VA","Pop-up / mobile","https://www.keepthelightonbookstore.com/"],["Kifani Press","Memphis, TN","TN","Pop-up / mobile","https://kifanipress.com/pages/about-us"],["Kinara Bookstore","Tulsa, OK","OK","Pop-up / mobile","https://bookshop.org/shop/Kinarabookstore"],["Kindred Bookshop","Prince George's County, MD","MD","Online","https://www.kindredbook.shop/team"],["Kindred Creatives","Lewisville, TX","TX","Store","https://kindred-creatives-art-and-literary-press.square.site/"],["Kindred Stories","Houston, TX","TX","Store","https://kindredstorieshtx.com"],["Kindred Thoughts Book Store","Bridgeport, CT","CT","Store","https://www.kindredthoughts.shop"],["Kizzy's Books & More","Winter Garden, FL","FL","Online","https://bookshop.org/shop/kizzysbooksandmore"],["Knowledge Bookstore","Brampton, CA","CA","Store","https://www.knowledgebookstore.com"],["Koba Café","Baltimore, MD","MD","Store","https://www.kobacafe.co/"],["L'ouverture Books","Pleasantville, NJ","NJ","Online","https://louverturebooks.com/about-me"],["L.E.M.S Life Enrichment","Seattle, WA","WA","Store","https://sites.google.com/keytechlabs.org/lemsbookstore/home"],["L.I.A Booktique","Lawnside, NJ","NJ","Pop-up / mobile","https://www.facebook.com/p/LIA-Booktique-61578054727662/"],["La Unique African American Books & Cultural Center","Camden, NJ","NJ","Store",""],["Lair of Dreams Bookshop by The Bronx is Reading","Bronx, NY","NY","Online","https://bookshop.org/shop/thebronxisreading"],["Lattes and Love Letters","Baton Rouge, LA","LA","Pop-up / mobile","https://www.lattesandloveletters.com"],["Lazy & Lit Bookstore","Harlem, NY","NY","Pop-up / mobile","https://lazyandlit.co/"],["Leaf and Lantern","Salem, NH","NH","Pop-up / mobile","https://www.leafandlanternbookshop.com/"],["Left on Read","Wichita, KS","KS","Store","https://leftonreadbooks.com"],["Legacy House Bookshop","Woodland Hills, CA","CA","Pop-up / mobile","https://legacyhousebookshop.com"],["Liberation is LIT","Columbia, SC","SC","Pop-up / mobile","https://liberationislit.com/"],["Liberation Station Bookstore","Raleigh, NC","NC","Online","https://liberationstationbookstore.com/"],["Listening Tree","Decatur, GA","GA","Store",""],["Lit Bae Bookshop","Richmond, VA","VA","Pop-up / mobile","https://bookshop.org/shop/Litbaepod"],["LIT Java Coffee and Books","Pearland, TX","TX","Store","https://litjava.net"],["Literacy Moments Traveling Book Shop","Philadelphia, PA","PA","Pop-up / mobile","https://www.literacymomentsmagazine.com"],["Little Readers","Saint Louis, MO","MO","Store","https://www.littlereaders-stl.com/"],["Little Visioneers","Los Angeles, CA","CA","Online","https://www.littlevisioneers.com"],["Live Talks Los Angeles","Los Angeles, CA","CA","Online","https://livetalksla.square.site/s/shop"],["Liz’s Book Bar","Brooklyn, NY","NY","Store","https://www.lizsbookbar.com"],["Loc'd and Lit","Bronx, NY","NY","Pop-up / mobile","https://locdandlit.com/"],["Looking Lion Books","Carson, CA","CA","Online","https://www.themthatarecalled.com/lookinglionbooks"],["Lore Bookstore","Los Angeles, CA","CA","Store",""],["Loudmouth Books","Indianapolis, IN","IN","Store","https://loudmouthindy.com/"],["Loving Room: Diaspora Books + Salon","Seattle, WA","WA","Online","https://www.lovingroombooks.community/"],["Loyalty Bookstore","Washington, DC","DC","Store","https://bookshop.org/shop/loyalty"],["Mahogany Gallery & Cultural Center","Rancine, WI","WI","Store","https://www.mahoganygallery.com/"],["MahoganyBooks (National Harbor)","National Harbor, MD","MD","Store","https://www.mahoganybooks.com/"],["MahoganyBooks (Reagan National Airport)","Arlington, VA","VA","Store","https://www.mahoganybooks.com/"],["Major Minor Books and Such","Cincinnati, OH","OH","Store",""],["Malcolm X Center for Self-Determination","Greenville, SC","SC","Store",""],["Malik Books (Crenshaw Mall)","Los Angeles, CA","CA","Store","https://bookshop.org/shop/malikbooks"],["Malik Books (Culver City Mall)","Culver City, CA","CA","Store","https://bookshop.org/shop/malikbooks"],["Marcus Books","Oakland, CA","CA","Store","https://www.marcusbooks.com"],["Marshall’s Bookstore","Jackson, MS","MS","Store",""],["Medu Bookstore","Atlanta, GA","GA","Store","https://medubooks.com"],["MeJah Books & Crafts","Claymont, DE","DE","Store","https://mejahbooks.com"],["Melberg Christian Book & Gift","Moorhead, MN","MN","Store","http://www.melbergs.biz"],["MiJa Books","Long Beach, CA","CA","Pop-up / mobile","https://mijabooks.com/"],["Monarch Books","Baton Rouge, LA","LA","Pop-up / mobile","https://bookshop.org/shop/monarchbooksbr"],["Moore Books","Rincon, GA","GA","Pop-up / mobile","https://www.moorebooksllc.com/"],["More Than Words Bookshop + More","Moorhead, MN","MN","Store","https://bookshop.org/shop/morethanwordsfm"],["Multicultural Bookstore and Gifts","Richmond, CA","CA","Store","https://bookshop.org/shop/multiculturalbookstore"],["Multicultural Bookstore Las Vegas","Las Vegas, NV","NV","Store","https://bookshop.org/shop/mcblasvegas"],["Multiverse Philly","Philadelphia, PA","PA","Store","https://www.multiversephilly.com/"],["My Reading Room Bookstore","Plano, TX","TX","Pop-up / mobile","https://bookshop.org/shop/Myreadingroombookstore"],["Naja's Little Bookshop","Buffalo, NY","NY","Online","https://najas-little-bookshop.square.site"],["Nefer Bookcafe","Bronx, NY","NY","Store","https://www.neferbookcafe.com/"],["Nefertiti Books and Gifts","Jacksonville, FL","FL","Store",""],["New Beacon Books","London, GB","GB","Store","https://www.newbeaconbooks.com/"],["New Millenium Books","Detroit, MI","MI","Pop-up / mobile","https://newmilleniumbooks.com"],["Next Chapter Books","Detroit, MI","MI","Store","https://www.nextchapterbkstore.com/"],["Next Chapter Bookstore and Gift Shop","Greensboro, NC","NC","Store","https://bensboyzfood.com/next-chapter-bookstore/"],["Niche Book Bar","Milwaukee, WI","WI","Store","https://www.findyournichemke.com/about-us"],["Nkiru books","Brooklyn, NY","NY","Online","https://kweliclub.com/collections/book-store"],["Noble Hungers Culinary Bookstore","South Orange, NJ","NJ","Store","https://noblehungers.com/home"],["Noir Books","Whitby, CA","CA","Online","https://shopnoirbooks.com"],["Noire Reading Room","Rochester, NY","NY","Pop-up / mobile","https://noirereadingroom.com/"],["Nook and Press","San Angelo, TX","TX","Store","https://www.nookandpress.com"],["Nubian Books","Morrow, GA","GA","Store",""],["Oasis Books","Powder Springs, GA","GA","Online","https://www.oasisbooksga.com/"],["Obodo Serendipity Books","Stratford, CT","CT","Store","https://www.obodoserendipitybooks.com/"],["Octavia’s Bookshelf","Pasadena, CA","CA","Store","https://bookshop.org/shop/octaviasbookshelf"],["Olive Tree Books-n-Voices","Springfield, MA","MA","Store","https://bookshop.org/shop/olivetreebooksonline"],["Oliver Books","Prineville, OR","OR","Store","https://www.oliverbooks.co"],["Only With Love Books","Lawrenceville, GA","GA","Store",""],["Onyx Bookstore Cafe","Covington, GA","GA","Online","https://bookshop.org/shop/onyxbookstorecafe"],["Onyx Gifts & Books","Melbourne, FL","FL","Store","https://onyxgiftsandbooks.com/"],["Onyx Oasis Bookstore","Phoenix, AZ","AZ","Pop-up / mobile","https://onyxoasisbookstore.com/"],["Our Kids Read","Baltimore, MD","MD","Store","https://www.ourkidsread.org/about/history"],["Overbooked","Fargo, ND","ND","Store","https://bookshop.org/shop/overbookedstore"],["Pages & Grapes","Wyoming, MI","MI","Store","https://www.pagesandgrapes.com/"],["Pages & Kin","New Rochelle, NY","NY","Online","https://bookshop.org/shop/pagesandkin"],["Pages & Volumes","Washington, DC","DC","Store","https://www.pagesandvolumes.com"],["Pages Bookshop","Detroit, MI","MI","Store","https://bookshop.org/shop/pagesbookshop"],["Pan-African Connection Bookstore and Resource Center","Dallas, TX","TX","Store","https://panafricanconnection.com/"],["Pandora's Bookstore and Coffee Bar","San Antonio, TX","TX","Store","https://www.pandorasbookcafe.com"],["Paperbacks Ink","Newport News, VA","VA","Store","https://www.paperbacksink.com/"],["Peabody Book Emporium","Suwanee, GA","GA","Online","https://peabodybookemporium.com"],["Periodicals","Detroit, MI","MI","Store","https://periodicals.store"],["Planting People Growing Justice Press and Bookstore","Minneapolis, MN","MN","Store","https://www.ppgjbooks.com"],["Positive Vibes","Virginia Beach, VA","VA","Store",""],["Prairie Pages Bookstore","Sun Prairie, WI","WI","Store","https://prairiepagesbooks.com"],["Prana Blessings Metaphysical Shop","Santa Fe, NM","NM","Store","https://pranablessings.com"],["Preppy Peacock LLC","Hertford, NC","NC","Store","https://preppypeacock.myshopify.com/"],["Progressive Emporium & Education Center","St. Louis, MO","MO","Store",""],["Protagonist Black","Pomona, CA","CA","Store","https://bookshop.org/shop/ProtagonistBlack"],["Présence Africaine","Paris, FR","FR","Store","https://www.presenceafricaine.com"],["Pyramid Art, Books & Custom Framing","Little Rock, AR","AR","Store","https://pyramid1988.com"],["Pyramid Books","Boynton, FL","FL","Online","https://pyramidbooks.com/"],["Queen of Sheeba Oasis","Wilmington, DE","DE","Store",""],["R&B and Books","Frederick, MD","MD","Pop-up / mobile","https://bookshop.org/shop/RBBookVibes"],["R.D. Talley Books","Las Vegas, NV","NV","Store","https://bookshop.org/shop/rdtalleybooks"],["Rainbow Reads LLC","Plymouth, MI","MI","Pop-up / mobile","https://www.rainbowreadsbookseller.com/about"],["Rainbow Shop","Sste Dfargo, ND","ND","Store",""],["Reader's Block","Stratford, CT","CT","Store","http://www.readersblockbookstore.com"],["Readers' Racks","Peachtree City, GA","GA","Online","https://readersracks.com/about-us"],["Red Emma's Bookstore","Baltimore, MD","MD","Store","https://redemmas.org/"],["Red Rice Books","Charlotte, NC","NC","Online","https://redricebooks.com/"],["Reid Wisely Books & Brew","Rockland County, NY","NY","Pop-up / mobile","https://reidwiselybooks.com"],["Rejoice Christian Books and Gift Shop","Snellville, GA","GA","Store","https://www.shoprejoice.com/"],["Reparations Club","Los Angeles, CA","CA","Store","https://rep.club"],["Resist Booksellers","Petersburg, VA","VA","Store","https://resistbooksellers.com"],["Revolution Books","New York, NY","NY","Store","https://www.revolutionbooksnyc.org"],["Riches In Reading","Abingdon, MD","MD","Online","https://www.richesinreading.com/"],["Rofhiwa Book Café","Durham, NC","NC","Store",""],["Rooted","Hazel Crest, IL","IL","Online","https://bookshop.org/shop/RootedBookstoreIL"],["Rooted Books","Columbus, OH","OH","Online","https://bookshop.org/shop/rootedbooks"],["Rooted MKE","Milwaukee, WI","WI","Store",""],["Roots Bookstore & Market","Miami, FL","FL","Store + online","https://bookshop.org/shop/rootsbooks"],["Round Table Books","London, GB","GB","Store","https://www.roundtablebooks.co.uk"],["Rozzie Bound Co-op","Roslindale, MA","MA","Store","https://rozziebound.com"],["RP Books (Revision Publishing LLC)","Pittsburg, CA","CA","Store","https://bookstore.revisionpub.com/"],["Sadie's Books & Beverages","Middletown, NY","NY","Pop-up / mobile","https://www.sadiesforthepeople.com/"],["Salty Boutique & Books","Texarkana, TX","TX","Store","https://www.saltytxk.com/"],["Sankofa Video Books & Cafe","Washington, DC","DC","Store","https://sankofa.com"],["Scribes & Vibes","Atlanta, GA","GA","Online","https://scribesandvibes.com/"],["Sea Shelves by the SeaShore","Port Aransas, TX","TX","Store","https://seashelvesbooks.com/"],["Second Chapter Bookstore","Buffalo, NY","NY","Pop-up / mobile","https://secondchapterbookstore.com"],["Semicolon Bookstore & Gallery","Chicago, IL","IL","Store","https://www.semicolonchi.org/"],["Shades of Afrika Bookstore (Corona)","Corona, CA","CA","Store","https://www.shadesofafrika.com/"],["Shades of Afrika Bookstore (Long Beach)","Long Beach, CA","CA","Store","https://www.shadesofafrika.com/"],["Shelves Bookstore","Charlotte, NC","NC","Online","https://shelvesbookstore.com"],["Shrine of the Black Madonna Cultural Center and Bookstore (Atlanta)","Atlanta, GA","GA","Store","https://www.shrineoftheblackmadonna9.org/bookstore/"],["Shrine of the Black Madonna Cultural Center and Bookstore (Detroit)","Detroit, MI","MI","Store","https://www.shrineoftheblackmadonna1.org/"],["Shrine of the Black Madonna Cultural Center and Bookstore (Houston)","Houston, TX","TX","Store","https://www.shrineoftheblackmadonna10.org/"],["Sip n’ Read","Indianapolis, IN","IN","Store","https://www.sipnread.com"],["Sistah Scifi","Oakland, CA","CA","Online","https://sistahscifi.com"],["Sistah Scifi Book Vending Machine (Chapter 510)","Oakland, CA","CA","Store","https://sistahscifi.com/pages/sistah-scifi-vending-machine"],["Sistah Scifi Book Vending Machine (Langston Hughes Performing Arts Center)","Seattle, WA","WA","Store","https://sistahscifi.com/pages/sistah-scifi-vending-machine"],["Sistah Scifi Book Vending Machine (NAAM)","Seattle, WA","WA","Store","https://sistahscifi.com/pages/sistah-scifi-vending-machine"],["Slow Burn Bookshop","Nashville, TN","TN","Store","https://www.slowburntn.com/"],["Soa Co. Books","Houston, TX","TX","Pop-up / mobile","https://www.soacobooks.com/"],["Socialight Society","Lansing, MI","MI","Pop-up / mobile","https://www.socialightsociety.com/"],["Solid State Books","Washington, DC","DC","Store","https://bookshop.org/shop/solidstate"],["Solid State Books (14th Street)","Washington, DC","DC","Store","https://bookshop.org/shop/solidstate"],["Soul Book Nook Book Store","Waterloo, IA","IA","Store",""],["Source of Knowledge","Newark, NJ","NJ","Store","https://sourceofknowledgebookstore.com"],["Southern Lore Books","Little Rock, AR","AR","Pop-up / mobile","https://bookshop.org/shop/Southernlorebooks"],["Sscarlet's Web Bookstore","Brooklyn, NY","NY","Pop-up / mobile","https://www.sscarletsweb.com/"],["Stop and Grow","Coronado, CA","CA","Store","https://stopandgrowbooks.com/"],["Story Light Books","Mobile, AL","AL","Pop-up / mobile","http://storylightbooks.com/"],["Strive Bookstore","Minneapolis, MN","MN","Store",""],["Sunrise Books","Portland, OR","OR","Store","https://www.sunrisebookstore.com"],["Susie’s Stories","Rockport, MA","MA","Store","https://susiesstories.com"],["Tastes & Tomes","Columbus, OH","OH","Pop-up / mobile","https://bookshop.org/shop/tastesandtomes"],["Taylor & Co. Books","Brooklyn, NY","NY","Store","https://www.taylorcobooks.com/"],["Temerity Books","Los Angeles, CA","CA","Pop-up / mobile","https://www.temeritybooks.com"],["The African Place","Memphis, TN","TN","Store",""],["The Analog Dope Store","Las Vegas, NV","NV","Store","https://bookshop.org/shop/analogdope"],["The BAAP Boutique","Los Angeles, CA","CA","Store","https://blackartandphilosophy.com"],["The Black Bookworm Bookstore","Englewood, FL","FL","Store","https://www.thebookworm.biz/"],["The Black Reserve Bookstore","Lansdale, PA","PA","Store","https://www.theblackreservebookstore.com"],["The Book Bar","Richmond, VA","VA","Store","https://bookshop.org/shop/rvabookbar"],["The Book Cellar","Conyers, GA","GA","Store","https://www.thebookcellar.shop/"],["The Book Lovers Era","Hill AFB, UT","UT","Pop-up / mobile","https://www.thebookloversera.com/"],["The Book Readers Venue","Humble, TX","TX","Store","https://bookshop.org/shop/thebookreadersvenue"],["The Book Worm Bookstore","Powder Springs, GA","GA","Store","https://bookshop.org/shop/shopthebookworm"],["The Bottom","Knoxville, TN","TN","Store",""],["The Cozy Bookshop on 8th","Ocala, FL","FL","Pop-up / mobile","https://www.chapter2ocala.com/faq"],["The Dawn Treader Bookshop","Ann Arbor, MI","MI","Store","https://shop.dawntreaderbooks.com"],["The Den","San Pedro, CA","CA","Store","http://TheDenSanPedro.com"],["The Dock Bookshop","Fort Worth, TX","TX","Store","https://www.thedockbookshop.com"],["The FIlling Station","Harlem/Brooklyn, NY","NY","Pop-up / mobile","https://bookshop.org/shop/thefillingstation"],["The Garden Abolitionist Bookstore & Commnunity Well","Brooklyn, NY","NY","Pop-up / mobile","https://bookshop.org/shop/thegardenbk"],["The Garden of Readin’ Book Closet","Indianapolis, IN","IN","Store","https://shopthegardenofreadin.com"],["The Goodlife Bookstore","Waldorf, MD","MD","Online","https://www.goodlifebookstore.com"],["The Humble Bumble","New Rochelle, NY","NY","Pop-up / mobile","https://humblebumble914.indielite.org/"],["The Intellectual BookShop","Tampa, FL","FL","Online","https://www.intellectualbookshop.com/"],["The Jazzhole","Lagos, NG","NG","Store","http://www.blackfabulousity.com/"],["The Journey Christian Bookstore And Gifts","Richmond, KY","KY","Store","https://www.journeychristianbookstoreandgifts.com/"],["The Key Bookstore","Hartford, CT","CT","Online","https://keybookstore.com/"],["The Last Chapter Book Shop","Chicago, IL","IL","Store","https://thelastchapterchicago.com/"],["The Lit Twis't Mobile Bookstore","Litchfield Park, AZ","AZ","Pop-up / mobile","https://www.thelittwist.com/"],["The Lit. Bar","Bronx, NY","NY","Store","https://www.thelitbar.com"],["The Literary Cafe","Philadelphia, PA","PA","Online","https://bookshop.org/shop/theliterarycafe"],["The Little Boho Bookstore","Bayonne, NJ","NJ","Store","https://www.thelittlebohobookshop.com/"],["The Little Bookshop","Brooklyn., NY","NY","Store","https://thelittlebookshopbk.com/"],["The Lost Shelf","Fayetteville, GA","GA","Online","https://thelostshelf.co/"],["The Million Year Picnic Comic Shop","Cambridge, MA","MA","Store","https://www.themillionyearpicnic.com"],["The New Wineskin Emporium","Chester, NJ","NJ","Store","https://www.newwineskinnj.com"],["The Noir Bookshop","St.Louis, MO","MO","Online","https://bookshop.org/shop/thenoirbookshop"],["The North Star Books + Bar","Brooklyn, NY","NY","Store","https://bookshop.org/shop/northstarbooks"],["The Obsidian Archive","Phoenix, AZ","AZ","Online","https://theobsidianarchive.org"],["The Pouring Pages","Jersey City, NJ","NJ","Pop-up / mobile","https://bookshop.org/shop/ThePouringPages"],["The Printed Word","Portsmouth, VA","VA","Store",""],["The Public Intellectual","Saint Louis, MO","MO","Pop-up / mobile","https://bookshop.org/shop/thepublicintellectual"],["The Reading Shack","Cedar Hill, TX","TX","Store",""],["The Recipe Co-Lab","Cleveland, OH","OH","Online","https://www.therecipecolab.com/"],["The Roasted Bookery","Wilmington, NC","NC","Store","https://www.theroastedbookery.com/"],["The Romance Era Bookshop","Vancouver, WA","WA","Pop-up / mobile","https://theromanceerabookshop.com/"],["The Schomburg Shop","New York, NY","NY","Store","https://schomburgshop.com/"],["The Secret Lantern Books & Games","Cedar Park, TX","TX","Store","https://www.thesecretlantern.com"],["The Story Room Collective","Orlando, FL","FL","Store","https://thestoryroomcollective.com/"],["The Tiny Bookstore","Pittsburgh, PA","PA","Store","https://tinybookspgh.com"],["The Underground Bookstore","Chicago, IL","IL","Store",""],["The Untitled Love","Los Angeles, CA","CA","Store",""],["The Vibrary","Stone Mountain, GA","GA","Store","https://www.thevibrary.co"],["The Wake Up Shop","Los Angeles, CA","CA","Store","https://thewakeupshop.square.site"],["The Wright Museum Shop","Detroit, MI","MI","Store","https://shop.thewright.org"],["The Young Dreamers' Bookstore","Pittsburgh, PA","PA","Pop-up / mobile","https://www.theyoungdreamersbookstore.com"],["Third Eye Books Accessories and Gifts","Portland, OR","OR","Store","https://www.thirdeyebag.com"],["ThirdSpace Reading Room","Cleveland, OH","OH","Store","https://thirdspacereadingroom.com/"],["Timbooktoo Bookshop","Banjul, GM","GM","Store",""],["Tome Books & Novelteas","Cincinnati, OH","OH","Store","https://www.tomebooksandnovelteas.com/"],["Top Shelf Bookstore","Lake Jackson, TX","TX","Pop-up / mobile","https://www.topshelfbookbar.com/"],["Tuma's Books","Mount Vernon, NY","NY","Pop-up / mobile","https://www.tumasbooks.com/"],["Turning Page Bookshop","Goose Creek, SC","SC","Store","https://turningpagebookshop.com/"],["Tyrannosaurus Tot","Bowling Green, VA","VA","Store","https://www.tyrannosaurustot.com/"],["Uhuru Bookstore","Brooklyn Center, MN","MN","Pop-up / mobile","https://www.uhurubookstore.com/shop"],["Ujamaa Bookstore","Columbus, OH","OH","Store","http://www.ujamaaone.com/"],["Ujamaa Community Bookstore","Indianapolis, IN","IN","Store",""],["Umoja Books and Products","Lafayette, LA","LA","Store","https://www.umojabookstore.net"],["Umoja House","Philadelphia, PA","PA","Store","https://www.umojabooks.com/"],["Undercover Books","Christiansted, VI","VI","Store","https://www.undercoverbooksstcroix.com/"],["Urban Reader Mobile Bookstore","Concord, NC","NC","Pop-up / mobile","https://bookshop.org/shop/urbanreaderbook"],["Urban Reads Bookstore","Baltimore, MD","MD","Store","https://www.urbanreadsbookstore.com"],["Venture 44 Books","Grand Prairie, TX","TX","Pop-up / mobile","https://www.venture44books.com/"],["Village Books","Atlanta, GA","GA","Store","https://www.thevillagebooks.shop"],["Vine Books and Vinyl","Shreveport, LA","LA","Store","https://www.vinebooksandvinyl.com/s/shop"],["Vinyl & Pages","Baltimore, MD","MD","Store","https://vinylandpages.com/"],["Vision Christian Bookstore","Clinton, MD","MD","Store","https://www.visionchristianstore.net"],["Wallflower Bookshop","Oakland, CA","CA","Pop-up / mobile","https://wallflowerbookshop.com/"],["Wanderlust Reads","Snellville, GA","GA","Pop-up / mobile","https://wanderlustreads.com/"],["Warm Pages","St. Louis, MO","MO","Online","https://warmpages.com"],["Watchung Booksellers","Montclair, NJ","NJ","Store","https://www.watchungbooksellers.com/"],["We Are LIT","Grand Rapids, MI","MI","Store","https://wearelitgr.com/"],["We Lit Reads","Amsterdam, NY","NY","Pop-up / mobile","https://www.welitacademy.com"],["Why Choose: A Romance Bookstore","Tucson, AZ","AZ","Pop-up / mobile","https://whychoosetucson.com"],["Willa’s Books & Vinyl","Kansas City, MO","MO","Store","https://www.willasbookskc.com/"],["Wisdom Book Center","Gwynn Oak, MD","MD","Store",""],["WitchWork","Bronx, NY","NY","Online","https://www.bronxwitch.com"],["Word is Bond Bookstore","Tampa, FL","FL","Pop-up / mobile",""],["Word of Life Christian Bookstores","Los Angeles, CA","CA","Store","https://shopwordoflife.com"],["Word Up Community Bookshop","New York, NY","NY","Store","https://wordupbooks.com/"],["WoW Book and Toy Store","Ocean Springs, MS","MS","Pop-up / mobile","https://wowbookandtoy.com/"],["Yes, Please","Scottdale, GA","GA","Store","https://www.yespleasebooks.com"],["Zawadi Books","Buffalo, NY","NY","Store",""],["Zawadi Books","Columbus, OH","OH","Store","https://www.zawadibooks.net/"],["Zora’s Place","Evanston, IL","IL","Store","https://bookshop.org/shop/zorasplace"],["Àbákẹ́","Jersey City, NJ","NJ","Store","https://www.abakebooks.com/"]];
+(function(){
+  var q=document.getElementById('bs-q'),sel=document.getElementById('bs-st'),list=document.getElementById('bs-list'),cnt=document.getElementById('bs-count');
+  if(!q||!sel||!list) return;
+  var states=[];BOOKSTORES.forEach(function(b){if(b[2]&&states.indexOf(b[2])<0)states.push(b[2]);});
+  states.sort().forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;sel.appendChild(o);});
+  function render(){
+    var t=q.value.trim().toLowerCase(),st=sel.value,n=0;
+    list.textContent='';
+    BOOKSTORES.forEach(function(b){
+      if(st&&b[2]!==st) return;
+      if(t&&(b[0]+' '+b[1]).toLowerCase().indexOf(t)<0) return;
+      n++;
+      var c=document.createElement('div');c.className='bs-card';
+      var a=document.createElement('div');a.className='bs-name';a.textContent=b[0];c.appendChild(a);
+      var m=document.createElement('div');m.className='bs-meta';m.textContent=b[1]+' · '+b[3];c.appendChild(m);
+      if(b[4]){var l=document.createElement('a');l.href=b[4];l.target='_blank';l.rel='noopener';l.textContent='Visit website \u2197';l.setAttribute('aria-label','Visit '+b[0]+' website (opens in a new tab)');c.appendChild(l);}
+      list.appendChild(c);
+    });
+    cnt.textContent=n+' of '+BOOKSTORES.length+' bookstores shown';
+  }
+  q.addEventListener('input',render);sel.addEventListener('change',render);render();
+})();
 
 const sinput = document.getElementById('search-input');
 const sresults = document.getElementById('search-results');
@@ -3187,15 +3384,17 @@ function t(){b.classList.toggle('show',(window.pageYOffset||document.documentEle
 window.addEventListener('scroll',t,{passive:true});t();
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
 
-(function(){var f=document.getElementById('suggest-form');if(!f)return;
-f.addEventListener('submit',function(e){e.preventDefault();
-var m=document.getElementById('sg-msg'),b=document.getElementById('sg-btn');
+(function(){
+function wire(f,ok){f.addEventListener('submit',function(e){e.preventDefault();
+var m=f.querySelector('.sg-msg'),b=f.querySelector('button[type=submit]');
 b.disabled=true;m.className='sg-msg';m.textContent='Sending...';
-var body=new URLSearchParams(new FormData(f)).toString();
-fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
-.then(function(r){if(!r.ok)throw 0;f.reset();m.className='sg-msg ok';m.textContent='Thank you! Your suggestion was sent.';})
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='sg-msg ok';m.textContent=ok;})
 .catch(function(){m.className='sg-msg err';m.textContent='Sorry, that did not send. Please try again.';})
-.then(function(){b.disabled=false;});});})();
+.then(function(){b.disabled=false;});});}
+var s=document.getElementById('suggest-form');if(s)wire(s,'Thank you! Your suggestion was sent.');
+var c=document.getElementById('contact-form');if(c)wire(c,'Thank you! Your message was sent. We will reply soon.');
+})();
 </script>
 </body>
 </html>

@@ -756,6 +756,12 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 .ws-view{font-size:.84rem;font-weight:600;color:var(--green)}
 .ws-view:hover{color:var(--gold)}
 .ws-pages{font-size:.75rem;color:var(--text-muted);margin-left:auto}
+
+.suggest-box{border-left:4px solid var(--gold)}
+.hp-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
+.req{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted)}
+.sg-msg{margin-top:12px;font-size:.9rem;font-weight:600}
+.sg-msg.ok{color:var(--green)} .sg-msg.err{color:var(--red)}
 </style>
 </head>
 <body>
@@ -2480,6 +2486,26 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
   </div>
 
+  <!-- Suggest a title -->
+  <div class="content-block full suggest-box" style="margin-top:24px;">
+    <div class="block-title">Suggest a Book or Resource</div>
+    <div class="block-body"><p>Know a book or resource that belongs on this list? Tell us about it.</p></div>
+    <form name="suggest-title" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="suggest-form">
+      <input type="hidden" name="form-name" value="suggest-title">
+      <p class="hp-trap" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="ws-g2">
+        <div><label class="ws-fl" for="sg-title">Title <span class="req">(required)</span></label><input class="ws-inp" id="sg-title" name="title" type="text" required></div>
+        <div><label class="ws-fl" for="sg-author">Author or creator</label><input class="ws-inp" id="sg-author" name="author" type="text"></div>
+      </div>
+      <label class="ws-fl" for="sg-why">Why should it be added?</label>
+      <textarea class="ws-inp" id="sg-why" name="why" rows="3"></textarea>
+      <label class="ws-fl" for="sg-email">Your email (only if you want us to reply)</label>
+      <input class="ws-inp" id="sg-email" name="email" type="email">
+      <button class="hs-btn-primary" type="submit" id="sg-btn" style="margin-top:16px;">Send Suggestion</button>
+      <p id="sg-msg" role="status" aria-live="polite" class="sg-msg"></p>
+    </form>
+  </div>
+
 </div>
 
 </main>
@@ -2689,6 +2715,16 @@ document.addEventListener('click', function(e) {
 function t(){b.classList.toggle('show',(window.pageYOffset||document.documentElement.scrollTop)>400)}
 window.addEventListener('scroll',t,{passive:true});t();
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+
+(function(){var f=document.getElementById('suggest-form');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+var m=document.getElementById('sg-msg'),b=document.getElementById('sg-btn');
+b.disabled=true;m.className='sg-msg';m.textContent='Sending...';
+var body=new URLSearchParams(new FormData(f)).toString();
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='sg-msg ok';m.textContent='Thank you! Your suggestion was sent.';})
+.catch(function(){m.className='sg-msg err';m.textContent='Sorry, that did not send. Please try again.';})
+.then(function(){b.disabled=false;});});})();
 </script>
 </body>
 </html>

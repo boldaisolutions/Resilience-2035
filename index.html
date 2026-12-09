@@ -2499,8 +2499,12 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
       <label class="ws-fl" for="sg-why">Why should it be added?</label>
       <textarea class="ws-inp" id="sg-why" name="why" rows="3"></textarea>
-      <label class="ws-fl" for="sg-email">Your email (only if you want us to reply)</label>
-      <input class="ws-inp" id="sg-email" name="email" type="email">
+      <label class="ws-fl" for="sg-link">Link to buy it <span class="req">(optional)</span></label>
+      <input class="ws-inp" id="sg-link" name="purchase_link" type="url" placeholder="https://">
+      <div class="ws-g2">
+        <div><label class="ws-fl" for="sg-name">Your name <span class="req">(required)</span></label><input class="ws-inp" id="sg-name" name="name" type="text" required autocomplete="name"></div>
+        <div><label class="ws-fl" for="sg-email">Your email <span class="req">(required)</span></label><input class="ws-inp" id="sg-email" name="email" type="email" required autocomplete="email"></div>
+      </div>
       <button class="hs-btn-primary" type="submit" id="sg-btn" style="margin-top:16px;">Send Suggestion</button>
       <p id="sg-msg" role="status" aria-live="polite" class="sg-msg"></p>
     </form>

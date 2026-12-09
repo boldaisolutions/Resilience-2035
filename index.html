@@ -496,6 +496,248 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
   .hero { min-height: 360px; }
   .hero-content { padding: 36px 0 32px; }
 }
+
+/* ═══════════════════════════════════════════════════════
+   HOMEPAGE — bright editorial redesign
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Hero split layout ────────────────────────────────── */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+  min-height: 520px;
+  background: var(--white);
+  border-bottom: 3px solid var(--border);
+  margin: 0 -24px 0;
+  overflow: hidden;
+}
+@media(max-width:900px){
+  .hero-split { grid-template-columns: 1fr; min-height: auto; }
+}
+.hero-split-text {
+  padding: 56px 48px 48px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--white);
+}
+@media(max-width:640px){ .hero-split-text { padding: 36px 24px 32px; } }
+.hs-eyebrow {
+  font-family: var(--font-mono); font-size: .72rem;
+  color: var(--gold); letter-spacing: .14em; text-transform: uppercase;
+  margin-bottom: 14px;
+  display: inline-block;
+  background: var(--gold-tint); padding: 3px 10px; border-radius: 2px;
+}
+.hs-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 700; line-height: 1.15;
+  color: var(--text-dark); margin-bottom: 18px;
+}
+.hs-title em { font-style: italic; color: var(--green); }
+.hs-body {
+  font-size: 1rem; color: var(--text-mid);
+  line-height: 1.8; max-width: 480px; margin-bottom: 28px;
+}
+.hs-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+.hs-btn-primary {
+  background: var(--green); color: #fff;
+  border: 2px solid var(--green);
+  font-family: var(--font-sans); font-size: .9rem; font-weight: 600;
+  padding: 12px 26px; cursor: pointer; border-radius: 3px;
+  transition: background .15s, transform .1s;
+}
+.hs-btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+.hs-btn-secondary {
+  background: transparent; color: var(--green);
+  border: 2px solid var(--green);
+  font-family: var(--font-sans); font-size: .9rem; font-weight: 600;
+  padding: 12px 26px; cursor: pointer; border-radius: 3px;
+  transition: background .15s, color .15s;
+}
+.hs-btn-secondary:hover { background: var(--green-pale); }
+.hs-btn-outline {
+  background: transparent; color: #fff;
+  border: 2px solid rgba(255,255,255,.6);
+  font-family: var(--font-sans); font-size: .9rem; font-weight: 600;
+  padding: 12px 26px; cursor: pointer; border-radius: 3px;
+  transition: background .15s;
+}
+.hs-btn-outline:hover { background: rgba(255,255,255,.12); }
+.hs-stats {
+  display: flex; align-items: center; gap: 0;
+  padding-top: 24px; border-top: 1px solid var(--border);
+  flex-wrap: wrap; gap: 0;
+}
+.hs-stat { display: flex; align-items: center; gap: 10px; padding: 0 20px 0 0; }
+.hs-stat:first-child { padding-left: 0; }
+.hs-stat-num {
+  font-family: var(--font-serif); font-size: 2.2rem;
+  font-weight: 700; color: var(--gold); line-height: 1;
+}
+.hs-stat-label { font-size: .8rem; font-weight: 600; color: var(--text-dark); line-height: 1.4; }
+.hs-stat-label span { font-weight: 400; color: var(--text-muted); font-size: .74rem; }
+.hs-stat-div { width: 1px; height: 36px; background: var(--border); margin: 0 20px 0 0; flex-shrink: 0; }
+.hero-split-photo {
+  overflow: hidden; position: relative;
+  min-height: 420px;
+}
+@media(max-width:900px){
+  .hero-split-photo { min-height: 320px; order: -1; }
+}
+.hs-photo {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
+  display: block;
+}
+
+/* ── Homepage sections ────────────────────────────────── */
+.hp-section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border);
+}
+.hp-section:last-child { border-bottom: none; }
+.hp-section.hp-tinted { background: var(--bg-alt); margin: 0 -24px; padding: 64px 24px; }
+.hp-section.hp-cta-section {
+  background: var(--green); margin: 0 -24px;
+  padding: 72px 24px; border-bottom: none;
+}
+.hp-section-inner { max-width: 1100px; margin: 0 auto; }
+.hp-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+@media(max-width:768px){ .hp-two-col { grid-template-columns: 1fr; gap: 32px; } }
+.hp-label {
+  font-family: var(--font-mono); font-size: .68rem;
+  color: var(--gold); letter-spacing: .12em; text-transform: uppercase;
+  margin-bottom: 10px;
+  display: inline-block; background: var(--gold-tint); padding: 3px 8px; border-radius: 2px;
+}
+.hp-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 700; color: var(--text-dark);
+  line-height: 1.2; margin-bottom: 14px;
+}
+.hp-intro { font-size: .975rem; color: var(--text-mid); line-height: 1.8; max-width: 680px; margin-bottom: 32px; }
+.hp-cta-line { font-size: .95rem; color: var(--text); line-height: 1.8; margin-top: 20px; }
+.hp-list { padding-left: 0; list-style: none; margin: 14px 0; }
+.hp-list li { padding: 7px 0 7px 18px; position: relative; font-size: .9rem; color: var(--text); border-bottom: 1px solid var(--border); line-height: 1.55; }
+.hp-list li:last-child { border-bottom: none; }
+.hp-list li::before { content: "›"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+.hp-list strong { color: var(--text-dark); }
+
+/* ── Community 12-pillar grid ─────────────────────────── */
+.community-pillars-grid {
+  display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+  gap: 10px; margin-bottom: 20px;
+}
+.cp-item {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 4px; padding: 12px 14px;
+}
+.cp-icon { font-size: 1.2rem; margin-bottom: 4px; }
+.cp-item strong { font-size: .84rem; color: var(--text-dark); display: block; }
+.cp-item span { font-size: .77rem; color: var(--text-muted); }
+
+/* ── Six pillar cards ─────────────────────────────────── */
+.six-pillars-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+@media(max-width:900px){ .six-pillars-grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:540px){ .six-pillars-grid { grid-template-columns: 1fr; } }
+.sp-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-top: 4px solid var(--green);
+  border-radius: 0 0 6px 6px; padding: 22px 20px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: box-shadow .15s, transform .12s, border-top-color .15s;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.sp-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.1); transform: translateY(-3px); border-top-color: var(--gold); }
+.sp-letter {
+  position: absolute; top: 14px; right: 16px;
+  font-family: var(--font-serif); font-size: 2.4rem;
+  font-weight: 700; color: var(--green); opacity: .08; line-height: 1;
+}
+.sp-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+.sp-name { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+.sp-desc { font-size: .84rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 14px; }
+.sp-link { font-size: .82rem; font-weight: 700; color: var(--green); letter-spacing: .03em; }
+.sp-card:hover .sp-link { color: var(--gold); }
+
+/* ── Five questions ───────────────────────────────────── */
+.five-qs { display: flex; flex-direction: column; gap: 0; }
+.fq-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.fq-item:last-child { border-bottom: none; }
+.fq-num {
+  font-family: var(--font-serif); font-size: 1.4rem;
+  font-weight: 700; color: var(--gold); opacity: .6;
+  line-height: 1; flex-shrink: 0; min-width: 32px;
+}
+.fq-item p { font-size: .95rem; color: var(--text-dark); line-height: 1.6; font-weight: 500; margin: 0; }
+
+/* ── 9-step row ───────────────────────────────────────── */
+.nine-steps-row {
+  display: flex; align-items: flex-start; gap: 0;
+  overflow-x: auto; padding-bottom: 8px;
+}
+.ns-step {
+  flex: 1 0 90px; min-width: 80px;
+  text-align: center; padding: 16px 8px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ns-step:hover { border-color: var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.ns-num { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+.ns-name { font-size: .82rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+.ns-desc { font-size: .72rem; color: var(--text-muted); line-height: 1.4; }
+.ns-arrow { font-size: 1.2rem; color: var(--border-dark); align-self: center; padding: 0 2px; flex-shrink: 0; }
+
+/* ── Roadmap phases ───────────────────────────────────── */
+.roadmap-phases { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+@media(max-width:680px){ .roadmap-phases { grid-template-columns: 1fr; } }
+.rp-phase {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 4px; padding: 24px 20px;
+}
+.rp-1 { border-top: 4px solid var(--gold); }
+.rp-2 { border-top: 4px solid var(--green); }
+.rp-3 { border-top: 4px solid var(--red); }
+.rp-days { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rp-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+.rp-desc { font-size: .88rem; color: var(--text-mid); line-height: 1.65; }
+
+/* ── Tools grid ───────────────────────────────────────── */
+.tools-grid {
+  display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+  gap: 10px;
+}
+.tg-item {
+  background: var(--white); border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: 0 4px 4px 0; padding: 14px 16px;
+}
+.tg-cat { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.tg-name { font-size: .88rem; color: var(--text-dark); line-height: 1.4; font-weight: 500; }
+
+
+/* ── Back to top ──────────────────────────────────────── */
+.back-to-top {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 1px solid var(--border);
+  color: var(--text-muted); font-family: var(--font-sans); font-size: .78rem;
+  padding: 7px 14px; cursor: pointer; border-radius: 3px;
+  margin-top: 32px; transition: color .15s, border-color .15s;
+}
+.back-to-top:hover { color: var(--green); border-color: var(--green); }
+.section-footer { text-align: right; margin-top: 32px; }
+
 </style>
 </head>
 <body>
@@ -596,92 +838,224 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
 <main class="site-main" id="site-main">
 <!-- OVERVIEW -->
 <div class="section active" id="overview">
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">Resilience 2035 / Community Guide</div>
-      <h1 class="hero-title">Building stronger communities<br>starts with <em>people, not programs.</em></h1>
-      <div class="hero-divider" style="width:48px;height:2px;background:var(--gold);margin-bottom:18px;"></div>
-      <p class="hero-body">This is a practical guide for ordinary people who want to make a real difference in their communities. You do not need an established organization, a large budget, or professional connections to begin. You need neighbors willing to listen, learn, and work together.</p>
-      <div class="hero-stats">
-        <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Step community-building framework for every topic</div></div>
-        <div class="stat-item"><div class="stat-num">90</div><div class="stat-label">Day roadmap from first conversation to first project</div></div>
-        <div class="stat-item"><div class="stat-num">14+</div><div class="stat-label">Interactive worksheets and planning tools</div></div>
+
+  <!-- ═══ HERO: bright split layout ═══ -->
+  <div class="hero-split">
+    <div class="hero-split-text">
+      <div class="hs-eyebrow">Resilience 2035 &nbsp;·&nbsp; Community Guide</div>
+      <h1 class="hs-title">Building stronger communities starts with <em>people, not programs.</em></h1>
+      <p class="hs-body">This is a practical guide for members of the Black community who want to strengthen connections, build on existing resources, create opportunities, and shape a stronger future for generations to come.</p>
+      <div class="hs-btns">
+        <button class="hs-btn-primary" onclick="showSection('starthere')">Explore the Guide</button>
+        <button class="hs-btn-secondary" onclick="showSection('starthere')">Start Here</button>
+      </div>
+      <div class="hs-stats">
+        <div class="hs-stat"><div class="hs-stat-num">09</div><div class="hs-stat-label">Steps<br><span>Community-building framework</span></div></div>
+        <div class="hs-stat-div"></div>
+        <div class="hs-stat"><div class="hs-stat-num">90</div><div class="hs-stat-label">Days<br><span>Practical action roadmap</span></div></div>
+        <div class="hs-stat-div"></div>
+        <div class="hs-stat"><div class="hs-stat-num">14+</div><div class="hs-stat-label">Tools<br><span>Interactive planning resources</span></div></div>
+      </div>
+    </div>
+    <div class="hero-split-photo">
+      <img src="hero.png" alt="Multigenerational Black family and community members collaborating around a table, planning together with maps and documents, smiling and engaged." class="hs-photo">
+    </div>
+  </div>
+
+  <!-- ═══ OUR COMMUNITY section ═══ -->
+  <div class="hp-section hp-community">
+    <div class="hp-section-inner">
+      <div class="hp-label">Our Vision</div>
+      <h2 class="hp-heading">Our Community. Our Connections. Our Future.</h2>
+      <p class="hp-intro">Strong Black communities grow through the connections we build, the care we share, and the ways we invest in one another. Our strength is rooted in our people, our culture, our collective knowledge, and our commitment to future generations.</p>
+      <div class="community-pillars-grid">
+        <div class="cp-item"><span class="cp-icon">👨‍👩‍👧‍👦</span><strong>Family &amp; Kinship</strong><span>Strengthening family ties and support networks</span></div>
+        <div class="cp-item"><span class="cp-icon">🤝</span><strong>Mutual Care</strong><span>Showing up for one another and sharing resources</span></div>
+        <div class="cp-item"><span class="cp-icon">💰</span><strong>Economic Empowerment</strong><span>Supporting Black-owned businesses and collective wealth</span></div>
+        <div class="cp-item"><span class="cp-icon">🏘️</span><strong>Community Ownership</strong><span>Investing in neighborhoods, institutions, and shared assets</span></div>
+        <div class="cp-item"><span class="cp-icon">📚</span><strong>Cultural Preservation</strong><span>Passing down history, traditions, and knowledge</span></div>
+        <div class="cp-item"><span class="cp-icon">🎓</span><strong>Education &amp; Opportunity</strong><span>Pathways for learning, careers, and entrepreneurship</span></div>
+        <div class="cp-item"><span class="cp-icon">✊</span><strong>Collective Action</strong><span>Bringing skills, ideas, and resources together</span></div>
+        <div class="cp-item"><span class="cp-icon">💚</span><strong>Health &amp; Wellness</strong><span>Strengthening the well-being of families and communities</span></div>
+        <div class="cp-item"><span class="cp-icon">🛡️</span><strong>Safety &amp; Protection</strong><span>Building networks that help our people feel secure</span></div>
+        <div class="cp-item"><span class="cp-icon">🕊️</span><strong>Faith &amp; Spiritual Connection</strong><span>Nurturing bonds that unite and sustain us</span></div>
+        <div class="cp-item"><span class="cp-icon">🌱</span><strong>Intergenerational Connection</strong><span>Learning from elders, investing in youth</span></div>
+        <div class="cp-item"><span class="cp-icon">🌟</span><strong>Future Generations</strong><span>Building a legacy our children can carry forward</span></div>
+      </div>
+      <p class="hp-cta-line"><strong>Our purpose is simple: build on what we have, strengthen our connections, create what we need, and move forward together.</strong></p>
+    </div>
+  </div>
+
+  <!-- ═══ SIX PILLARS directory ═══ -->
+  <div class="hp-section">
+    <div class="hp-section-inner">
+      <div class="hp-label">Navigate the Guide</div>
+      <h2 class="hp-heading">Explore the Six Pillars</h2>
+      <p class="hp-intro">Six interconnected areas for strengthening Black communities.</p>
+      <div class="six-pillars-grid">
+        <div class="sp-card" onclick="showSection('organizing')">
+          <div class="sp-letter">A</div>
+          <div class="sp-icon">✊</div>
+          <div class="sp-name">Organize &amp; Lead</div>
+          <div class="sp-desc">Community organization, civic participation, advocacy, legal education, and information networks.</div>
+          <div class="sp-link">Explore →</div>
+        </div>
+        <div class="sp-card" onclick="showSection('economic')">
+          <div class="sp-letter">B</div>
+          <div class="sp-icon">💰</div>
+          <div class="sp-name">Economic Power</div>
+          <div class="sp-desc">Economic development, wealth building, financial literacy, land, and property.</div>
+          <div class="sp-link">Explore →</div>
+        </div>
+        <div class="sp-card" onclick="showSection('food')">
+          <div class="sp-letter">C</div>
+          <div class="sp-icon">🏠</div>
+          <div class="sp-name">Essential Needs</div>
+          <div class="sp-desc">Food security, housing, healthcare, mental health, preparedness, and safety.</div>
+          <div class="sp-link">Explore →</div>
+        </div>
+        <div class="sp-card" onclick="showSection('education')">
+          <div class="sp-letter">D</div>
+          <div class="sp-icon">🎓</div>
+          <div class="sp-name">Education &amp; Future</div>
+          <div class="sp-desc">Education, technology, AI, careers, nursing and health careers, and youth development.</div>
+          <div class="sp-link">Explore →</div>
+        </div>
+        <div class="sp-card" onclick="showSection('family')">
+          <div class="sp-letter">E</div>
+          <div class="sp-icon">💚</div>
+          <div class="sp-name">Family &amp; Wellness</div>
+          <div class="sp-desc">Family relationships, health, wellness, and essential protections.</div>
+          <div class="sp-link">Explore →</div>
+        </div>
+        <div class="sp-card" onclick="showSection('institutions')">
+          <div class="sp-letter">F</div>
+          <div class="sp-icon">🏛️</div>
+          <div class="sp-name">Institutions &amp; Partners</div>
+          <div class="sp-desc">Faith communities, institutions, policy, and preparedness.</div>
+          <div class="sp-link">Explore →</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="callout">
-    <p><strong>How to use this guide:</strong> Start with <strong>Getting Started</strong> in the top menu — especially <em>Start Here</em> and <em>The Framework</em>. Then explore any topic using the dropdown menus. If your community already has strong relationships and informal networks in place, you are further along than you think. This guide will help you build on what you already have.</p>
-  </div>
-
-  <div class="content-grid">
-    <div class="content-block full highlight">
-      <div class="block-title">Five Questions This Guide Answers</div>
-      <div class="block-body"><ol>
-        <li><strong>How do we bring people together around shared community needs?</strong></li>
-        <li><strong>How do we identify our community's strengths, challenges, and existing resources?</strong></li>
-        <li><strong>How do we organize people and institutions to work together?</strong></li>
-        <li><strong>How do we turn shared priorities into practical, achievable initiatives?</strong></li>
-        <li><strong>How do we sustain, measure, and expand our progress through 2035?</strong></li>
-      </ol></div>
+  <!-- ═══ FIVE QUESTIONS ═══ -->
+  <div class="hp-section hp-tinted">
+    <div class="hp-section-inner">
+      <div class="hp-label">Why This Guide</div>
+      <h2 class="hp-heading">Five Questions This Guide Answers</h2>
+      <div class="five-qs">
+        <div class="fq-item"><span class="fq-num">01</span><p>How do we bring people together around shared community needs?</p></div>
+        <div class="fq-item"><span class="fq-num">02</span><p>How do we identify our community's strengths, challenges, and existing resources?</p></div>
+        <div class="fq-item"><span class="fq-num">03</span><p>How do we organize people and institutions to work together?</p></div>
+        <div class="fq-item"><span class="fq-num">04</span><p>How do we turn shared priorities into practical, achievable initiatives?</p></div>
+        <div class="fq-item"><span class="fq-num">05</span><p>How do we sustain, measure, and expand our progress through 2035?</p></div>
+      </div>
     </div>
   </div>
 
-  <div class="content-grid" style="margin-bottom:0;">
-    <div class="content-block full" style="background:var(--surface-2);border-left:3px solid var(--gold);padding:28px 28px;">
-      <div class="block-title" style="font-size:1rem;">Our Community. Our Connections. Our Future.</div>
-      <div class="block-body">
-        <p>Strong Black communities grow through the connections we build, the care we share, and the ways we invest in one another. Our strength is rooted in our people, our culture, our collective knowledge, and our commitment to future generations.</p>
-        <p>Resilience 2035 is a guide for members of the Black community committed to building stronger, more connected communities through:</p>
-        <ul>
-          <li><strong>Family and Kinship:</strong> Strengthening family ties and support networks.</li>
-          <li><strong>Intergenerational Connection:</strong> Learning from our elders and investing in our youth.</li>
-          <li><strong>Mutual Care:</strong> Showing up for one another and sharing resources.</li>
-          <li><strong>Economic Empowerment:</strong> Supporting Black-owned businesses and building collective wealth.</li>
-          <li><strong>Community Ownership:</strong> Investing in our neighborhoods, institutions, and shared assets.</li>
-          <li><strong>Cultural Preservation:</strong> Passing down our history, traditions, and knowledge.</li>
-          <li><strong>Education and Opportunity:</strong> Creating pathways for learning, career growth, and entrepreneurship.</li>
-          <li><strong>Collective Action:</strong> Bringing our skills, ideas, and resources together to address shared needs.</li>
-          <li><strong>Health and Wellness:</strong> Strengthening the well-being of our families and communities.</li>
-          <li><strong>Safety and Protection:</strong> Building networks that help our people feel supported and secure.</li>
-          <li><strong>Faith and Spiritual Connection:</strong> Nurturing the bonds that unite and sustain us.</li>
-          <li><strong>Future Generations:</strong> Building a legacy our children and grandchildren can carry forward.</li>
+  <!-- ═══ 9-STEP FRAMEWORK preview ═══ -->
+  <div class="hp-section">
+    <div class="hp-section-inner">
+      <div class="hp-label">The Process</div>
+      <h2 class="hp-heading">The 9-Step Community-Building Framework</h2>
+      <p class="hp-intro">A repeatable process for community action — applicable to every topic in this guide.</p>
+      <div class="nine-steps-row">
+        <div class="ns-step"><div class="ns-num">01</div><div class="ns-name">Listen</div><div class="ns-desc">Understand community priorities</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">02</div><div class="ns-name">Connect</div><div class="ns-desc">Bring people together</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">03</div><div class="ns-name">Assess</div><div class="ns-desc">Identify assets and gaps</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">04</div><div class="ns-name">Prioritize</div><div class="ns-desc">Select shared goals</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">05</div><div class="ns-name">Organize</div><div class="ns-desc">Build teams</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">06</div><div class="ns-name">Act</div><div class="ns-desc">Launch an initiative</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">07</div><div class="ns-name">Measure</div><div class="ns-desc">Evaluate progress</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">08</div><div class="ns-name">Sustain</div><div class="ns-desc">Build long-term capacity</div></div>
+        <div class="ns-arrow">›</div>
+        <div class="ns-step"><div class="ns-num">09</div><div class="ns-name">Share</div><div class="ns-desc">Communicate results</div></div>
+      </div>
+      <div style="margin-top:24px;text-align:center;">
+        <button class="hs-btn-primary" onclick="showSection('framework')">See the Full Framework →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 90-DAY ROADMAP preview ═══ -->
+  <div class="hp-section hp-tinted">
+    <div class="hp-section-inner">
+      <div class="hp-label">Get Moving</div>
+      <h2 class="hp-heading">Your First 90 Days</h2>
+      <p class="hp-intro">From your first conversation to your first community launch.</p>
+      <div class="roadmap-phases">
+        <div class="rp-phase rp-1">
+          <div class="rp-days">Days 1–30</div>
+          <div class="rp-title">Listen &amp; Connect</div>
+          <div class="rp-desc">Start conversations. Build relationships. Identify what matters most to the people around you.</div>
+        </div>
+        <div class="rp-phase rp-2">
+          <div class="rp-days">Days 31–60</div>
+          <div class="rp-title">Organize &amp; Plan</div>
+          <div class="rp-desc">Form a core team. Set priorities. Map resources. Create a simple, shared action plan.</div>
+        </div>
+        <div class="rp-phase rp-3">
+          <div class="rp-days">Days 61–90</div>
+          <div class="rp-title">Launch &amp; Learn</div>
+          <div class="rp-desc">Take your first action. Measure what happened. Share what you learned with your community.</div>
+        </div>
+      </div>
+      <div style="margin-top:24px;text-align:center;">
+        <button class="hs-btn-primary" onclick="showSection('roadmap')">See the Full Roadmap →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PLANNING TOOLS highlight ═══ -->
+  <div class="hp-section">
+    <div class="hp-section-inner">
+      <div class="hp-label">Community Planning Center</div>
+      <h2 class="hp-heading">Community Planning Tools</h2>
+      <p class="hp-intro">Interactive worksheets and planning resources to support every stage of community work.</p>
+      <div class="tools-grid">
+        <div class="tg-item"><div class="tg-cat">Assessment</div><div class="tg-name">Community needs and asset mapping</div></div>
+        <div class="tg-item"><div class="tg-cat">Engagement</div><div class="tg-name">Listening sessions and meeting planning</div></div>
+        <div class="tg-item"><div class="tg-cat">Leadership</div><div class="tg-name">Team development and responsibilities</div></div>
+        <div class="tg-item"><div class="tg-cat">Strategy</div><div class="tg-name">Project planning and goal setting</div></div>
+        <div class="tg-item"><div class="tg-cat">Partnerships</div><div class="tg-name">Partner mapping and collaboration</div></div>
+        <div class="tg-item"><div class="tg-cat">Implementation</div><div class="tg-name">90-day action tracking</div></div>
+        <div class="tg-item"><div class="tg-cat">Evaluation</div><div class="tg-name">Progress reviews and outcomes</div></div>
+      </div>
+      <div style="margin-top:24px;text-align:center;">
+        <button class="hs-btn-primary" onclick="showSection('tools')">Open Planning Center →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ WHO IT'S FOR ═══ -->
+  <div class="hp-section hp-tinted">
+    <div class="hp-section-inner hp-two-col">
+      <div>
+        <div class="hp-label">Who This Guide Is For</div>
+        <h2 class="hp-heading">Built for Our Community</h2>
+        <p>Resilience 2035 is for members of the Black community committed to building stronger communities through connection, collective action, and economic empowerment.</p>
+        <ul class="hp-list">
+          <li><strong>Connection:</strong> Strengthening relationships and community networks</li>
+          <li><strong>Collective Action:</strong> Working together to meet shared needs</li>
+          <li><strong>Economic Empowerment:</strong> Supporting Black businesses and shared wealth</li>
+          <li><strong>Cultural Legacy:</strong> Preserving our knowledge, traditions, and history</li>
+          <li><strong>Youth and Family:</strong> Investing in our families and future generations</li>
+          <li><strong>Community Ownership:</strong> Building and sustaining resources within our communities</li>
         </ul>
-        <p><strong>Our purpose is simple: build on what we have, strengthen our connections, create what we need, and move forward together.</strong></p>
       </div>
-    </div>
-  </div>
-  <div class="pillar-grid">
-    <div class="pillar-card" onclick="showSection('starthere')"><div class="pillar-num">1</div><div class="pillar-name">Start Here</div><div class="pillar-desc">Bring people together before launching anything. Relationships come first.</div></div>
-    <div class="pillar-card" onclick="showSection('framework')"><div class="pillar-num">2</div><div class="pillar-name">The Framework</div><div class="pillar-desc">A repeatable 9-step process applicable to every topic in this guide.</div></div>
-    <div class="pillar-card" onclick="showSection('roadmap')"><div class="pillar-num">3</div><div class="pillar-name">90-Day Roadmap</div><div class="pillar-desc">From your first conversation to your first community launch.</div></div>
-    <div class="pillar-card" onclick="showSection('tools')"><div class="pillar-num">4</div><div class="pillar-name">Tools &amp; Worksheets</div><div class="pillar-desc">14 interactive planning documents, meeting templates, and project trackers.</div></div>
-    <div class="pillar-card" onclick="showSection('organizing')"><div class="pillar-num">5</div><div class="pillar-name">All Topics</div><div class="pillar-desc">Economic development, food, healthcare, education, technology, housing, safety, and more.</div></div>
-  </div>
-
-  <div class="content-grid">
-    <div class="content-block">
-      <div class="block-title">Who This Guide Is For</div>
-      <div class="block-body">
-        <p>Resilience 2035 is for members of the Black community committed to building stronger communities through:</p>
-        <ul>
-          <li><strong>Connection:</strong> Strengthening relationships and community networks.</li>
-          <li><strong>Collective Action:</strong> Working together to meet shared needs.</li>
-          <li><strong>Economic Empowerment:</strong> Supporting Black businesses and shared wealth.</li>
-          <li><strong>Cultural Legacy:</strong> Preserving our knowledge, traditions, and history.</li>
-          <li><strong>Youth and Family:</strong> Investing in our families and future generations.</li>
-          <li><strong>Community Ownership:</strong> Building and sustaining resources within our communities.</li>
-        </ul>
-        <p><strong>Our goal: Build on our strengths, create new opportunities, and leave a lasting legacy.</strong></p>
-      </div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Rooted in Our Strengths, Connected Through Community</div>
-      <div class="block-body">
-        <p>Black communities have always found ways to connect, care for one another, share resources, and pass knowledge between generations.</p>
-        <p>Resilience 2035 builds on these traditions. Community building can start with what we already have:</p>
-        <ul>
+      <div>
+        <div class="hp-label">Our Foundation</div>
+        <h2 class="hp-heading">Rooted in Our Strengths</h2>
+        <p>Black communities have always found ways to connect, care for one another, share resources, and pass knowledge between generations. Resilience 2035 builds on these traditions.</p>
+        <ul class="hp-list">
           <li>Family and kinship networks</li>
           <li>Elders sharing wisdom and mentorship</li>
           <li>Neighbors helping neighbors</li>
@@ -690,11 +1064,25 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
           <li>Faith communities and cultural connections</li>
           <li>People bringing their skills together to solve problems</li>
         </ul>
-        <p>We do not have to start from scratch or follow someone else's model. We can build on our own strengths, work together to meet our needs, and create opportunities for generations to come.</p>
       </div>
     </div>
   </div>
+
+  <!-- ═══ FINAL CTA ═══ -->
+  <div class="hp-section hp-cta-section">
+    <div class="hp-section-inner" style="text-align:center;max-width:680px;">
+      <h2 class="hp-heading" style="color:#fff;">Our strength is in our people.<br>Our future is in our hands.<br>Our legacy is what we build together.</h2>
+      <p style="color:rgba(255,255,255,.8);margin:16px 0 28px;">Start exploring the guide. Find the section that speaks to your community's most urgent needs. Use the tools. Share what you learn.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <button class="hs-btn-primary" onclick="showSection('starthere')">Start Here</button>
+        <button class="hs-btn-outline" onclick="showSection('tools')">Planning Tools</button>
+      </div>
+    </div>
+  </div>
+
 </div>
+
+<div class="section-footer"><button class="back-to-top" onclick="showSection('overview')">↑ Back to Top</button></div>
 <!-- START HERE -->
 <div class="section" id="starthere">
   <div class="section-header">
@@ -903,6 +1291,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
     </div>
   </div>
 </div>
+
+<div class="section-footer"><button class="back-to-top" onclick="showSection('overview')">↑ Back to Top</button></div>
 <!-- ORGANIZING -->
 <div class="section" id="organizing">
   <div class="section-header">
@@ -1111,6 +1501,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
     </div>
   </div>
 </div>
+
+<div class="section-footer"><button class="back-to-top" onclick="showSection('overview')">↑ Back to Top</button></div>
 <!-- FOOD SECURITY -->
 <div class="section" id="food">
   <div class="section-header">
@@ -1320,6 +1712,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
     </div>
   </div>
 </div>
+
+<div class="section-footer"><button class="back-to-top" onclick="showSection('overview')">↑ Back to Top</button></div>
 <!-- EMERGENCY PREP -->
 <div class="section" id="emergency">
   <div class="section-header">
@@ -1480,6 +1874,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
     </div>
   </div>
 </div>
+
+<div class="section-footer"><button class="back-to-top" onclick="showSection('overview')">↑ Back to Top</button></div>
 <!-- CAREERS -->
 <div class="section" id="careers">
   <div class="section-header">
@@ -1787,6 +2183,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
     </div>
   </div>
 </div>
+
+<div class="section-footer"><button class="back-to-top" onclick="showSection('overview')">↑ Back to Top</button></div>
 <!-- INSTITUTIONS -->
 <div class="section" id="institutions">
   <div class="section-header">

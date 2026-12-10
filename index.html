@@ -771,6 +771,27 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 .dr-cat:hover,.dr-cat[aria-expanded="true"]{background:var(--green-pale)}
 .dr-item{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:3px solid var(--gold);padding:8px 0 8px 16px;margin-bottom:12px}
 .dr-item .bs-name{margin-bottom:2px}
+.qf-wrap{padding:36px 0 8px}
+.qf-title{font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:var(--text-dark);margin-bottom:14px;text-align:center}
+.qf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:1100px;margin:0 auto}
+.qf-tile{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;font:inherit;cursor:pointer;background:var(--white);border:1px solid var(--border);border-bottom:3px solid var(--gold);border-radius:10px;padding:18px 10px;color:var(--text-dark);font-weight:600;font-size:.92rem;transition:transform .15s,box-shadow .15s}
+.qf-tile:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.qf-ico{font-size:1.7rem;line-height:1}
+.qf-sub{font-weight:400;font-size:.78rem;color:var(--text-muted)}
+.hp-section.ark-band{background:linear-gradient(135deg,#1f4d2b 0%,#2D6B3C 60%,#3D8B52 100%);margin:0 -24px;padding:64px 24px;border-bottom:none;color:#fff}
+.ark-band .hp-label{background:rgba(255,255,255,.15);color:#F3D58A}
+.ark-band .hp-heading{color:#fff}
+.ark-inner{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+@media(max-width:768px){.ark-inner{grid-template-columns:1fr}}
+.ark-band p{color:rgba(255,255,255,.88);line-height:1.8;margin:0 0 18px}
+.ark-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ark-list li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:12px 14px;color:#fff;font-size:.92rem}
+.ark-list strong{display:block;color:#F3D58A}
+.ark-btn{display:inline-block;background:var(--gold);color:#1A1612;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:6px}
+.ark-btn:hover{background:var(--gold-light)}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+.chip{font:inherit;cursor:pointer;background:var(--white);border:1px solid var(--border-dark);border-radius:999px;padding:9px 16px;color:var(--text-dark);font-size:.88rem;font-weight:600}
+.chip:hover{background:var(--green-pale);border-color:var(--green)}
 .suggest-box{border-left:4px solid var(--gold)}
 .hp-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
 .req{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted)}
@@ -903,6 +924,19 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
   </div>
 
+  <!-- ═══ QUICK FIND ═══ -->
+  <div class="qf-wrap">
+    <div class="qf-title">Where do you want to start?</div>
+    <div class="qf-grid">
+      <button class="qf-tile" onclick="showSection('starthere')"><span class="qf-ico">🧭</span>Start Here<span class="qf-sub">New to the guide</span></button>
+      <button class="qf-tile" onclick="showSection('directory')"><span class="qf-ico">📒</span>Resource Directory<span class="qf-sub">Find Black professionals</span></button>
+      <button class="qf-tile" onclick="openDirectory('farmers')"><span class="qf-ico">🌾</span>Black Farmers<span class="qf-sub">Buy from growers</span></button>
+      <a class="qf-tile" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get Prepared: Build Your Ark (opens in a new tab)"><span class="qf-ico">🛟</span>Get Prepared<span class="qf-sub">Build Your Ark ↗</span></a>
+      <button class="qf-tile" onclick="showSection('tools')"><span class="qf-ico">🧰</span>Planning Tools<span class="qf-sub">Printable worksheets</span></button>
+      <button class="qf-tile" onclick="showSection('reading')"><span class="qf-ico">📚</span>Reading List<span class="qf-sub">Books and authors</span></button>
+    </div>
+  </div>
+
   <!-- ═══ OUR COMMUNITY section ═══ -->
   <div class="hp-section hp-community">
     <div class="hp-section-inner">
@@ -980,18 +1014,20 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
   </div>
 
-  <!-- ═══ FIVE QUESTIONS ═══ -->
-  <div class="hp-section hp-tinted">
-    <div class="hp-section-inner">
-      <div class="hp-label">Why This Guide</div>
-      <h2 class="hp-heading">Five Questions This Guide Answers</h2>
-      <div class="five-qs">
-        <div class="fq-item"><span class="fq-num">01</span><p>How do we bring people together around shared community needs?</p></div>
-        <div class="fq-item"><span class="fq-num">02</span><p>How do we identify our community's strengths, challenges, and existing resources?</p></div>
-        <div class="fq-item"><span class="fq-num">03</span><p>How do we organize people and institutions to work together?</p></div>
-        <div class="fq-item"><span class="fq-num">04</span><p>How do we turn shared priorities into practical, achievable initiatives?</p></div>
-        <div class="fq-item"><span class="fq-num">05</span><p>How do we sustain, measure, and expand our progress through 2035?</p></div>
+  <!-- ═══ BE READY: BUILD YOUR ARK ═══ -->
+  <div class="hp-section ark-band">
+    <div class="hp-section-inner ark-inner">
+      <div>
+        <div class="hp-label">Be Ready</div>
+        <h2 class="hp-heading">Prepared Families Make Strong Communities</h2>
+        <p>When storms, outages, or hard times come, the families who planned ahead help everyone else. Build Your Ark is a preparedness hub with practical and spiritual guidance for the days ahead. It has free checklists, a readiness assessment, and a full preparedness manual.</p>
+        <a class="ark-btn" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Build Your Ark (opens in a new tab)">Visit Build Your Ark ↗</a>
       </div>
+      <ul class="ark-list">
+        <li><strong>Free checklists</strong>Simple lists to get your household ready.</li>
+        <li><strong>Readiness assessment</strong>See where you are and what to do next.</li>
+        <li><strong>Pair it with our guide</strong><a href="#" onclick="showSection('emergency');return false;" style="color:#fff;text-decoration:underline;">Read about neighborhood emergency planning</a></li>
+      </ul>
     </div>
   </div>
 
@@ -1076,8 +1112,29 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
   </div>
 
-  <!-- ═══ WHO IT'S FOR ═══ -->
+  <!-- ═══ DIRECTORY SPOTLIGHT ═══ -->
   <div class="hp-section hp-tinted">
+    <div class="hp-section-inner">
+      <div class="hp-label">Find Our People</div>
+      <h2 class="hp-heading">Support Black-Owned and Black-Led</h2>
+      <p class="hp-intro">Looking for a Black lawyer, doctor, farmer, or bank? Pick a category and we will point you to trusted directories.</p>
+      <div class="chip-row">
+        <button class="chip" onclick="openDirectory('lawyers')">⚖️ Lawyers</button>
+        <button class="chip" onclick="openDirectory('doctors')">🩺 Doctors</button>
+        <button class="chip" onclick="openDirectory('banks')">🏦 Banks & Credit Unions</button>
+        <button class="chip" onclick="openDirectory('farmers')">🌾 Farmers</button>
+        <button class="chip" onclick="openDirectory('grocery')">🛒 Grocery Stores</button>
+        <button class="chip" onclick="openDirectory('hotels')">🏨 Hotels</button>
+        <button class="chip" onclick="openDirectory('hbcu')">🎓 HBCUs</button>
+        <button class="chip" onclick="openDirectory('construction')">🏗️ Contractors</button>
+        <button class="chip" onclick="openDirectory('mental')">🧠 Mental Health</button>
+      </div>
+      <button class="hs-btn-primary" onclick="showSection('directory')">See the Full Directory →</button>
+    </div>
+  </div>
+
+  <!-- ═══ WHO IT'S FOR ═══ -->
+  <div class="hp-section">
     <div class="hp-section-inner hp-two-col">
       <div>
         <div class="hp-label">Who This Guide Is For</div>
@@ -1105,6 +1162,21 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
           <li>Faith communities and cultural connections</li>
           <li>People bringing their skills together to solve problems</li>
         </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FIVE QUESTIONS ═══ -->
+  <div class="hp-section hp-tinted">
+    <div class="hp-section-inner">
+      <div class="hp-label">Why This Guide</div>
+      <h2 class="hp-heading">Five Questions This Guide Answers</h2>
+      <div class="five-qs">
+        <div class="fq-item"><span class="fq-num">01</span><p>How do we bring people together around shared community needs?</p></div>
+        <div class="fq-item"><span class="fq-num">02</span><p>How do we identify our community's strengths, challenges, and existing resources?</p></div>
+        <div class="fq-item"><span class="fq-num">03</span><p>How do we organize people and institutions to work together?</p></div>
+        <div class="fq-item"><span class="fq-num">04</span><p>How do we turn shared priorities into practical, achievable initiatives?</p></div>
+        <div class="fq-item"><span class="fq-num">05</span><p>How do we sustain, measure, and expand our progress through 2035?</p></div>
       </div>
     </div>
   </div>
@@ -1781,6 +1853,15 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="section-tag">Section C / Essential Needs</div>
     <h2 class="section-title">Emergency Preparedness &amp; Mutual Aid</h2>
     <p class="section-intro">Natural disasters, power outages, and public health emergencies disproportionately affect communities with fewer institutional resources. Community-level preparedness - built on existing relationships - saves lives and accelerates recovery.</p>
+  </div>
+  <div class="content-block full suggest-box" style="margin-bottom:24px;">
+    <div class="bs-feature">
+      <div style="flex:1;min-width:220px;">
+        <div class="bs-name">Get your household ready: Build Your Ark</div>
+        <div class="bs-meta">Free checklists, a readiness assessment, and a preparedness manual.</div>
+      </div>
+      <a class="hs-btn-primary" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" aria-label="Visit Build Your Ark (opens in a new tab)">Visit Build Your Ark ↗</a>
+    </div>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -3341,7 +3422,7 @@ const searchIndex = [
   { id:'housing', title:'Housing', keys:'housing eviction tenant rent homelessness affordable homeownership repair' },
   { id:'healthcare', title:'Healthcare Access', keys:'healthcare doctor health clinic insurance preventive care provider Black doctor' },
   { id:'mental', title:'Mental Health', keys:'mental health therapy counseling stigma wellness crisis support 988' },
-  { id:'emergency', title:'Emergency Preparedness', keys:'emergency preparedness disaster mutual aid CERT safety supplies' },
+  { id:'emergency', title:'Emergency Preparedness', keys:'emergency preparedness prepared disaster mutual aid CERT safety supplies build your ark checklist readiness' },
   { id:'safety', title:'Community Safety', keys:'safety violence crime neighborhood watch prevention community' },
   { id:'education', title:'Education', keys:'education tutoring school mentoring HBCU college scholarship literacy youth' },
   { id:'technology', title:'Technology & AI', keys:'technology digital AI internet broadband access literacy devices coding' },
@@ -3492,6 +3573,11 @@ const DIRECTORY = {
    "HRSA Find a Health Center",
    "Federal tool to find health centers near you.",
    "https://findahealthcenter.hrsa.gov/"
+  ],
+  "bfi": [
+   "Black Farmers Index",
+   "Find Black farmers and growers by choosing a U.S. region and state.",
+   "https://blackfarmersindex.com/the-index"
   ]
  },
  "cats": [
@@ -3531,7 +3617,16 @@ const DIRECTORY = {
    "Black Grocery Stores",
    [
     "groceries",
+    "bfi",
     "waba"
+   ],
+   ""
+  ],
+  [
+   "farmers",
+   "Black Farmers & Growers",
+   [
+    "bfi"
    ],
    ""
   ],
@@ -3611,7 +3706,7 @@ const DIRECTORY = {
   var title=document.getElementById('dr-title'),items=document.getElementById('dr-items'),note=document.getElementById('dr-note');
   var btns=[];
   DIRECTORY.cats.forEach(function(c){
-    var b=document.createElement('button');b.type='button';b.className='dr-cat';b.textContent=c[1];b.setAttribute('aria-expanded','false');
+    var b=document.createElement('button');b.type='button';b.className='dr-cat';b.setAttribute('data-cat',c[0]);b.textContent=c[1];b.setAttribute('aria-expanded','false');
     b.addEventListener('click',function(){
       btns.forEach(function(x){x.setAttribute('aria-expanded','false');});
       b.setAttribute('aria-expanded','true');
@@ -3634,6 +3729,11 @@ const DIRECTORY = {
     });
     btns.push(b);grid.appendChild(b);
   });
+  window.openDirectory=function(id){
+    showSection('directory');
+    var t=grid.querySelector('[data-cat="'+id+'"]');
+    if(t) t.click();
+  };
 })();
 
 const sinput = document.getElementById('search-input');

@@ -486,7 +486,11 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
   .nav-dropdown { position: static; border: none; border-top: none; box-shadow: none;
                   background: rgba(0,0,0,.2); border-radius: 0; }
   .nav-dd-item { padding: 10px 20px 10px 32px; border-bottom: 1px solid rgba(255,255,255,.05); }
-  .nav-dd-item:hover { padding-left: 38px; }
+  .nav-dd-item { color: #f4efe3; }
+  .nav-dd-item:hover, .nav-dd-item:focus-visible { padding-left: 38px; background: rgba(201,148,42,.22); color: #fff; }
+  .nav-dd-item.active { color: var(--gold-light); }
+  .nav-dropdown, .nav-dropdown.nav-mega { background: rgba(0,0,0,.28); width: 100%; }
+  .nav-mega .nav-dd-item { padding: 10px 20px 10px 32px; }
   .search-wrap { flex: 1 1 160px; }
 }
 @media(max-width:640px) {
@@ -799,6 +803,169 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 .hp-section.hp-greenpale{background:var(--green-pale);border-top:4px solid var(--green)}
 .hp-section.hp-tinted{border-top:4px solid var(--border-dark);border-bottom:none}
 .qf-band{background:var(--gold-pale);margin:0 -24px;padding:40px 24px 44px;border-bottom:4px solid var(--gold)}
+
+/* ═══ Photography + editorial refinements ═══ */
+.hero-photo{position:relative;margin:0 -24px;background:#1d4127;min-height:640px;display:flex;align-items:center;overflow:hidden;border-bottom:4px solid var(--gold)}
+.hero-photo .hp-img{position:absolute;top:0;right:0;height:100%;width:76%;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+.hero-photo .hp-content{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:72px 48px}
+.hero-photo .hp-copy{max-width:580px}
+.hero-photo .hs-stats{flex-wrap:nowrap}
+.hero-photo .hs-stat{padding-right:14px}
+.hero-photo .hs-stat-div{margin-right:14px}
+.hero-photo .hs-stat-label span{font-size:.7rem}
+.hero-photo .hs-eyebrow{background:rgba(201,148,42,.18);color:#EBC878}
+.hero-photo .hs-title{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hero-photo .hs-title em{color:#EBC878}
+.hero-photo .hs-body{color:rgba(255,255,255,.88);max-width:480px}
+.hero-photo .hs-btn-primary{background:var(--gold);border-color:var(--gold);color:#1A1612}
+.hero-photo .hs-btn-primary:hover{background:#DDAA3B}
+.hero-photo .hs-stats{border-top:1px solid rgba(255,255,255,.22)}
+.hero-photo .hs-stat-num{color:#EBC878}
+.hero-photo .hs-stat-label{color:#fff}
+.hero-photo .hs-stat-label span{color:rgba(255,255,255,.7)}
+.hero-photo .hs-stat-div{background:rgba(255,255,255,.22)}
+@media(max-width:1100px){
+  .hero-photo{flex-direction:column;align-items:stretch;min-height:0}
+  .hero-photo .hp-img{position:static;width:100%;height:340px;-webkit-mask-image:none;mask-image:none;object-position:center 30%}
+  .hero-photo .hp-content{padding:36px 28px 44px}
+  .hero-photo .hp-copy{max-width:640px}
+}
+@media(max-width:640px){.hero-photo .hs-stat-div{display:none}.hero-photo .hs-stats{flex-wrap:wrap;row-gap:14px}.hero-photo .hp-img{height:240px}.hero-photo .hp-content{padding:30px 20px 36px}}
+
+/* six pillars as chapters */
+.hp-pillars{border-bottom:none}
+.ch-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+.ch{display:grid;grid-template-columns:1.15fr 1fr;min-height:380px;overflow:hidden;border-bottom:1px solid var(--border)}
+.ch:nth-child(even){grid-template-columns:1fr 1.15fr}
+.ch:nth-child(even) .ch-photo{order:2}
+.ch-photo{display:block;border:0;padding:0;margin:0;cursor:pointer;background:#222;overflow:hidden;position:relative;min-height:300px}
+.ch-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ch-photo:hover img,.ch-photo:focus-visible img{transform:scale(1.04)}
+.ch-text{position:relative;padding:48px 48px 44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.ch-letter{position:absolute;right:22px;top:-18px;font-family:var(--font-serif);font-weight:700;font-size:11rem;line-height:1;color:currentColor;opacity:.09;pointer-events:none}
+.ch-kicker{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;opacity:.85}
+.ch-title{font-family:var(--font-serif);font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:700;line-height:1.15;margin-bottom:14px;position:relative}
+.ch-intro{font-size:1.02rem;line-height:1.7;margin-bottom:12px;max-width:44ch;position:relative}
+.ch-topics{font-size:.8rem;line-height:1.6;opacity:.8;margin-bottom:24px;position:relative}
+.ch-link{align-self:flex-start;font-family:var(--font-sans);font-size:.88rem;font-weight:700;letter-spacing:.02em;padding:12px 24px;border-radius:3px;cursor:pointer;border:2px solid currentColor;background:transparent;color:inherit;position:relative;transition:background .15s,color .15s,border-color .15s}
+.ch-a .ch-text,.ch-f .ch-text{background:#1d4127;color:#fff}
+.ch-a .ch-kicker,.ch-f .ch-kicker{color:#EBC878}
+.ch-a .ch-link,.ch-f .ch-link{border-color:#EBC878;color:#EBC878}
+.ch-a .ch-link:hover,.ch-f .ch-link:hover{background:#EBC878;color:#1A1612}
+.ch-b .ch-text{background:#FBF7EE;color:var(--text-dark)}
+.ch-e .ch-text{background:#FBF7EE;color:var(--text-dark)}
+.ch-b .ch-kicker,.ch-e .ch-kicker{color:#9A6F14}
+.ch-b .ch-link,.ch-e .ch-link{border-color:var(--green);color:var(--green)}
+.ch-b .ch-link:hover,.ch-e .ch-link:hover{background:var(--green);color:#fff}
+.ch-c .ch-text{background:#DDE8DC;color:#1d2b20}
+.ch-c .ch-kicker{color:#2D6B3C}
+.ch-c .ch-link{border-color:#1d4127;color:#1d4127}
+.ch-c .ch-link:hover{background:#1d4127;color:#fff}
+.ch-d .ch-text{background:#2B2B2B;color:#fff}
+.ch-d .ch-kicker{color:#EBC878}
+.ch-d .ch-link{border-color:#EBC878;color:#EBC878}
+.ch-d .ch-link:hover{background:#EBC878;color:#1A1612}
+.ch-f .ch-photo img{object-position:center}
+@media(max-width:860px){
+  .ch,.ch:nth-child(even){grid-template-columns:1fr;min-height:0}
+  .ch:nth-child(even) .ch-photo{order:0}
+  .ch-photo{min-height:0;aspect-ratio:3/2}
+  .ch-text{padding:30px 24px 32px}
+  .ch-letter{font-size:8rem;top:-8px}
+}
+
+/* nine-step signature band */
+.hp-section.hp-framework{background:#1d4127;margin:0 -24px;padding:72px 24px;border-bottom:none}
+.hp-framework .hp-label{background:rgba(201,148,42,.18);color:#EBC878}
+.hp-framework .hp-heading{color:#fff}
+.hp-framework .hp-intro{color:rgba(255,255,255,.82)}
+.hp-framework .ns-step{background:rgba(255,255,255,.07);border:1px solid rgba(235,200,120,.35);border-top:3px solid var(--gold)}
+.hp-framework .ns-step:hover{background:rgba(255,255,255,.12);border-color:#EBC878}
+.hp-framework .ns-num{color:#EBC878}
+.hp-framework .ns-name{color:#fff}
+.hp-framework .ns-desc{color:rgba(255,255,255,.75)}
+.hp-framework .ns-arrow{font-size:0;flex:0 0 12px;height:2px;background:var(--gold);align-self:center;padding:0}
+.hp-framework .hs-btn-secondary,.hp-framework .hs-btn-primary{background:var(--gold);border-color:var(--gold);color:#1A1612}
+
+/* planning center stages */
+.tg-item{position:relative}
+.tg-step{position:absolute;top:10px;right:12px;font-family:var(--font-serif);font-size:1.6rem;font-weight:700;color:var(--gold);opacity:.35;line-height:1}
+
+/* nav: pillar mega menu + groups */
+.nav-dropdown.nav-mega{min-width:0;width:min(820px,92vw)}
+.nav-dropdown.nav-mega.open{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;padding:14px 10px 10px}
+.nav-dropdown.nav-right{left:auto;right:0}
+.nav-dd-group{padding:4px 6px 10px}
+.nav-dd-head{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:6px 12px;border-bottom:2px solid var(--gold);margin-bottom:2px}
+.nav-mega .nav-dd-item{border-bottom:none;padding:8px 12px}
+@media(max-width:768px){
+  .nav-dropdown.nav-mega.open{display:block;padding:0}
+  .nav-dd-head{color:var(--gold-light);padding:10px 20px 4px;border-bottom:none}
+  .nav-dd-group{padding:0}
+  .nav-dropdown.nav-mega{width:100%}
+  .nav-mega .nav-dd-item{padding:10px 20px 10px 32px;color:#f4efe3}
+  .nav-mega .nav-dd-item:hover{padding-left:38px;color:#fff}
+}
+
+/* reading experience */
+#read-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:2000;transition:width .08s linear}
+.section-title{font-size:clamp(1.9rem,3vw,2.5rem)}
+.section-intro{max-width:72ch}
+.toc{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--gold);padding:14px 18px;margin:0 0 22px;border-radius:0 4px 4px 0}
+.toc-title{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.toc a{font-size:.84rem;color:var(--green);text-decoration:none;font-weight:600;cursor:pointer}
+.toc a:hover{color:var(--gold);text-decoration:underline}
+.end-top{margin:36px 0 0;text-align:center}
+.end-top button{background:transparent;border:2px solid var(--green);color:var(--green);font-family:var(--font-sans);font-weight:700;font-size:.85rem;padding:10px 22px;border-radius:3px;cursor:pointer}
+.end-top button:hover{background:var(--green);color:#fff}
+.content-block{scroll-margin-top:70px}
+
+/* homepage: closing banner sits flush on the footer, no duplicate closing line */
+body:has(#overview.active) .site-main{padding-bottom:0}
+body:has(#overview.active) .footer-closing{display:none}
+body:has(#overview.active) .site-footer{margin-top:0}
+.hp-cta-section .hs-btn-primary{background:var(--gold);border-color:var(--gold);color:#1A1612}
+.hp-cta-section .hs-btn-primary:hover{background:#DDAA3B}
+body:has(#overview.active) .hp-section.hp-cta-section{margin-bottom:0}
+/* footer closing */
+.footer-closing{max-width:1280px;margin:0 auto;padding:44px 24px 34px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-closing p{font-family:var(--font-serif);font-size:clamp(1.15rem,2vw,1.6rem);color:#EBC878;line-height:1.5;max-width:760px;margin:0 auto 18px}
+.footer-closing button{background:var(--gold);color:#1A1612;border:2px solid var(--gold);font-family:var(--font-sans);font-weight:700;font-size:.88rem;padding:11px 26px;border-radius:3px;cursor:pointer}
+.footer-closing button:hover{background:#DDAA3B}
+
+@media(max-width:768px){
+  .hero-photo,.hero-split,.hp-section.hp-tinted,.hp-section.hp-gold,.hp-section.hp-greenpale,.hp-section.hp-framework,.hp-section.hp-cta-section,.hp-section.ark-band,.qf-band{margin-left:-16px;margin-right:-16px}
+  .hp-section.hp-tinted,.hp-section.hp-gold,.hp-section.hp-greenpale,.hp-section.hp-framework,.hp-section.hp-cta-section,.hp-section.ark-band,.qf-band{padding-left:16px;padding-right:16px}
+}
+
+/* alternating homepage color pattern: white, green tint, dark green, gold tint */
+.hp-section.hp-white{background:#fff;margin:0 -24px;padding:64px 24px;border-top:4px solid var(--border-dark);border-bottom:none}
+.hp-section.hp-pillars.hp-white{padding-bottom:72px}
+.hp-section.hp-cta-section{border-top:4px solid var(--gold)}
+@media(max-width:768px){.hp-section.hp-white{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+.inline-link{background:none;border:none;padding:0;font:inherit;font-weight:600;color:var(--green);text-decoration:underline;cursor:pointer}
+.inline-link:hover{color:var(--gold)}
+
+/* independent black media */
+.bm-featured{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#1d4127;color:#fff;border-radius:6px;padding:24px 28px;margin:0 0 28px;border-left:6px solid var(--gold)}
+.bm-feat-label{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#EBC878;margin-bottom:6px}
+.bm-feat-title{font-family:var(--font-serif);font-size:1.5rem;color:#fff;margin:0 0 6px}
+.bm-feat-text{margin:0;color:rgba(255,255,255,.85);font-size:.95rem}
+.bm-featured .hs-btn-primary{background:var(--gold);border-color:var(--gold);color:#1A1612}
+.bm-filter-title{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.bm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bm-chip{background:var(--white);border:1px solid var(--border-dark);color:var(--text-dark);font-family:var(--font-sans);font-size:.84rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
+.bm-chip:hover{border-color:var(--gold)}
+.bm-chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.bm-count{font-size:.82rem;color:var(--text-muted);margin-bottom:14px}
+.bm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.bm-card{background:var(--white);border:1px solid var(--border);border-top:4px solid var(--green);border-radius:0 0 6px 6px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.bm-name{font-family:var(--font-serif);font-size:1.05rem;color:var(--text-dark);margin:0 0 4px}
+.bm-meta{font-size:.74rem;color:var(--gold);font-weight:700;letter-spacing:.03em;margin-bottom:8px}
+.bm-cov{font-size:.86rem;color:var(--text-mid);line-height:1.6;margin:0 0 12px;flex:1}
+.bm-link{color:var(--green);font-weight:700;font-size:.85rem;text-decoration:none}
+.bm-link:hover{color:var(--gold);text-decoration:underline}
 .suggest-box{border-left:4px solid var(--gold)}
 .hp-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
 .req{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted)}
@@ -810,7 +977,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 <header class="site-header">
   <div class="header-inner">
     <div class="logo-wrap">
-      <img src="logo.png" alt="Resilience 2035 - A Practical Guide to Building Stronger Black Communities">
+      <img src="logo.png" alt="Resilience 2035: A Practical Guide to Building Stronger Black Communities">
     </div>
     <div class="search-wrap">
       <span class="search-icon">&#9906;</span>
@@ -829,105 +996,108 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 <nav class="site-nav" aria-label="Main navigation">
   <div class="nav-inner" id="nav-inner">
     <div class="nav-item">
-      <button class="nav-top-btn solo" onclick="showSection('overview');closeAll()">Overview</button>
+      <button class="nav-top-btn solo" onclick="showSection('overview');closeAll()">Home</button>
     </div>
-    <div class="nav-item" id="mi-start">
-      <button class="nav-top-btn" onclick="toggleMenu('mi-start')">Getting Started <span class="arr">&#9660;</span></button>
-      <div class="nav-dropdown" id="md-start">
-        <button class="nav-dd-item" onclick="showSection('starthere');closeAll()">Start Here: Bring People Together</button>
-        <button class="nav-dd-item" onclick="showSection('framework');closeAll()">The 9-Step Framework</button>
-        <button class="nav-dd-item" onclick="showSection('roadmap');closeAll()">90-Day Roadmap</button>
-      </div>
-    </div>
-    <div class="nav-item" id="mi-a">
-      <button class="nav-top-btn" onclick="toggleMenu('mi-a')">A. Organize &amp; Lead <span class="arr">&#9660;</span></button>
-      <div class="nav-dropdown" id="md-a">
+    <div class="nav-item" id="mi-pillars">
+      <button class="nav-top-btn" onclick="toggleMenu('mi-pillars')">Explore the Six Pillars <span class="arr">&#9660;</span></button>
+      <div class="nav-dropdown nav-mega" id="md-pillars">
+        <div class="nav-dd-group"><div class="nav-dd-head">A. Organize &amp; Lead</div>
         <button class="nav-dd-item" onclick="showSection('organizing');closeAll()">Community Organization</button>
         <button class="nav-dd-item" onclick="showSection('civic');closeAll()">Civic Participation &amp; Advocacy</button>
         <button class="nav-dd-item" onclick="showSection('legal');closeAll()">Legal Education</button>
         <button class="nav-dd-item" onclick="showSection('information');closeAll()">Information Networks</button>
-      </div>
-    </div>
-    <div class="nav-item" id="mi-b">
-      <button class="nav-top-btn" onclick="toggleMenu('mi-b')">B. Economic Power <span class="arr">&#9660;</span></button>
-      <div class="nav-dropdown" id="md-b">
+        </div>
+        <div class="nav-dd-group"><div class="nav-dd-head">B. Economic Power</div>
         <button class="nav-dd-item" onclick="showSection('economic');closeAll()">Economic Development</button>
         <button class="nav-dd-item" onclick="showSection('wealth');closeAll()">Wealth Building &amp; Finance</button>
         <button class="nav-dd-item" onclick="showSection('land');closeAll()">Land &amp; Property</button>
-      </div>
-    </div>
-    <div class="nav-item" id="mi-c">
-      <button class="nav-top-btn" onclick="toggleMenu('mi-c')">C. Essential Needs <span class="arr">&#9660;</span></button>
-      <div class="nav-dropdown" id="md-c">
+        </div>
+        <div class="nav-dd-group"><div class="nav-dd-head">C. Essential Needs</div>
         <button class="nav-dd-item" onclick="showSection('food');closeAll()">Food Security</button>
         <button class="nav-dd-item" onclick="showSection('housing');closeAll()">Housing</button>
         <button class="nav-dd-item" onclick="showSection('healthcare');closeAll()">Healthcare Access</button>
         <button class="nav-dd-item" onclick="showSection('mental');closeAll()">Mental Health</button>
         <button class="nav-dd-item" onclick="showSection('emergency');closeAll()">Emergency Preparedness</button>
         <button class="nav-dd-item" onclick="showSection('safety');closeAll()">Community Safety</button>
-      </div>
-    </div>
-    <div class="nav-item" id="mi-d">
-      <button class="nav-top-btn" onclick="toggleMenu('mi-d')">D. Education &amp; Future <span class="arr">&#9660;</span></button>
-      <div class="nav-dropdown" id="md-d">
+        </div>
+        <div class="nav-dd-group"><div class="nav-dd-head">D. Education &amp; Future</div>
         <button class="nav-dd-item" onclick="showSection('education');closeAll()">Education</button>
         <button class="nav-dd-item" onclick="showSection('technology');closeAll()">Technology &amp; AI</button>
         <button class="nav-dd-item" onclick="showSection('careers');closeAll()">Careers &amp; Workforce</button>
         <button class="nav-dd-item" onclick="showSection('nursing');closeAll()">Nursing &amp; Health Careers</button>
         <button class="nav-dd-item" onclick="showSection('youth');closeAll()">Youth Development</button>
-      </div>
-    </div>
-    <div class="nav-item" id="mi-e">
-      <button class="nav-top-btn" onclick="toggleMenu('mi-e')">E. Family &amp; Wellness <span class="arr">&#9660;</span></button>
-      <div class="nav-dropdown" id="md-e">
+        </div>
+        <div class="nav-dd-group"><div class="nav-dd-head">E. Family &amp; Wellness</div>
         <button class="nav-dd-item" onclick="showSection('family');closeAll()">Family &amp; Relationships</button>
         <button class="nav-dd-item" onclick="showSection('health2');closeAll()">Health &amp; Wellness</button>
         <button class="nav-dd-item" onclick="showSection('protections');closeAll()">Essential Protections</button>
+        </div>
+        <div class="nav-dd-group"><div class="nav-dd-head">F. Institutions &amp; Partners</div>
+        <button class="nav-dd-item" onclick="showSection('institutions');closeAll()">Faith &amp; Institutions</button>
+        <button class="nav-dd-item" onclick="showSection('infrastructure');closeAll()">Infrastructure &amp; Institution Building</button>
+        <button class="nav-dd-item" onclick="showSection('blackmedia');closeAll()">Independent Black News &amp; Media</button>
+        <button class="nav-dd-item" onclick="showSection('policy');closeAll()">Policy &amp; Preparedness</button>
+        </div>
       </div>
     </div>
-    <div class="nav-item" id="mi-f">
-      <button class="nav-top-btn" onclick="toggleMenu('mi-f')">F. Institutions &amp; Partners <span class="arr">&#9660;</span></button>
-      <div class="nav-dropdown" id="md-f">
-        <button class="nav-dd-item" onclick="showSection('institutions');closeAll()">Faith &amp; Institutions</button>
-        <button class="nav-dd-item" onclick="showSection('policy');closeAll()">Policy &amp; Preparedness</button>
+    <div class="nav-item" id="mi-start">
+      <button class="nav-top-btn" onclick="toggleMenu('mi-start')">Framework <span class="arr">&#9660;</span></button>
+      <div class="nav-dropdown" id="md-start">
+        <button class="nav-dd-item" onclick="showSection('starthere');closeAll()">Start Here: Bring People Together</button>
+        <button class="nav-dd-item" onclick="showSection('framework');closeAll()">The 9-Step Framework</button>
+        <button class="nav-dd-item" onclick="showSection('roadmap');closeAll()">90-Day Roadmap</button>
       </div>
     </div>
     <div class="nav-item">
-      <button class="nav-top-btn solo" onclick="showSection('tools');closeAll()">Tools &amp; Worksheets</button>
+      <button class="nav-top-btn solo" onclick="showSection('tools');closeAll()">Planning Center</button>
     </div>
-    <div class="nav-item nav-solos">
+    <div class="nav-item" id="mi-resources">
+      <button class="nav-top-btn" onclick="toggleMenu('mi-resources')">Resources <span class="arr">&#9660;</span></button>
+      <div class="nav-dropdown" id="md-resources">
+        <button class="nav-dd-item" onclick="showSection('directory');closeAll()">Resource Directory</button>
+        <button class="nav-dd-item" onclick="showSection('bookstores');closeAll()">Black-Owned Bookstores</button>
+        <button class="nav-dd-item" onclick="showSection('blackmedia');closeAll()">Independent Black News &amp; Media</button>
+        <button class="nav-dd-item" onclick="showSection('tools');closeAll()">Tools &amp; Worksheets</button>
+      </div>
+    </div>
+    <div class="nav-item">
       <button class="nav-top-btn solo" onclick="showSection('reading');closeAll()">Reading List</button>
-      <button class="nav-top-btn solo" onclick="showSection('directory');closeAll()">Directory</button>
-      <button class="nav-top-btn solo" onclick="showSection('bookstores');closeAll()">Bookstores</button>
-      <button class="nav-top-btn solo" onclick="showSection('contact');closeAll()">Contact</button>
+    </div>
+    <div class="nav-item" id="mi-about">
+      <button class="nav-top-btn" onclick="toggleMenu('mi-about')">About <span class="arr">&#9660;</span></button>
+      <div class="nav-dropdown nav-right" id="md-about">
+        <button class="nav-dd-item" onclick="goHome('about-resilience');closeAll()">About Resilience 2035</button>
+        <button class="nav-dd-item" onclick="showSection('contact');closeAll()">Contact Us</button>
+      </div>
     </div>
   </div>
 </nav>
 
+<div id="read-progress" aria-hidden="true"></div>
 <main class="site-main" id="site-main">
 <!-- OVERVIEW -->
 <div class="section active" id="overview">
 
-  <!-- ═══ HERO: bright split layout ═══ -->
-  <div class="hero-split">
-    <div class="hero-split-text">
-      <div class="hs-eyebrow">Resilience 2035 &nbsp;·&nbsp; Community Guide</div>
-      <h1 class="hs-title">Building stronger communities starts with <em>people, not programs.</em></h1>
-      <p class="hs-body">This is a practical guide for members of the Black community who want to strengthen connections, build on existing resources, create opportunities, and shape a stronger future for generations to come.</p>
-      <div class="hs-btns">
-        <button class="hs-btn-primary" onclick="showSection('starthere')">Explore the Guide</button>
-        <button class="hs-btn-secondary" onclick="showSection('starthere')">Start Here</button>
+  <!-- ═══ HERO: community photograph ═══ -->
+  <div class="hero-photo">
+    <img class="hp-img" src="images/hero-community.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="Black neighbors of every age gather around an outdoor table with a laptop and notebooks, talking and smiling together on a tree-lined brick street.">
+    <div class="hp-content">
+      <div class="hp-copy">
+        <div class="hs-eyebrow">Resilience 2035 &nbsp;·&nbsp; Community Guide</div>
+        <h1 class="hs-title">Building stronger communities starts with <em>people, not programs.</em></h1>
+        <p class="hs-body">This is a practical guide for members of the Black community who want to strengthen connections, build on existing resources, create opportunities, and shape a stronger future for generations to come.</p>
+        <div class="hs-btns">
+          <button class="hs-btn-primary" onclick="showSection('starthere')">Explore the Guide</button>
+          <button class="hs-btn-outline" onclick="showSection('starthere')">Start Here</button>
+        </div>
+        <div class="hs-stats">
+          <div class="hs-stat"><div class="hs-stat-num">09</div><div class="hs-stat-label">Steps<br><span>Community-building framework</span></div></div>
+          <div class="hs-stat-div"></div>
+          <div class="hs-stat"><div class="hs-stat-num">90</div><div class="hs-stat-label">Days<br><span>Practical action roadmap</span></div></div>
+          <div class="hs-stat-div"></div>
+          <div class="hs-stat"><div class="hs-stat-num">7</div><div class="hs-stat-label">Tools<br><span>Printable planning worksheets</span></div></div>
+        </div>
       </div>
-      <div class="hs-stats">
-        <div class="hs-stat"><div class="hs-stat-num">09</div><div class="hs-stat-label">Steps<br><span>Community-building framework</span></div></div>
-        <div class="hs-stat-div"></div>
-        <div class="hs-stat"><div class="hs-stat-num">90</div><div class="hs-stat-label">Days<br><span>Practical action roadmap</span></div></div>
-        <div class="hs-stat-div"></div>
-        <div class="hs-stat"><div class="hs-stat-num">7</div><div class="hs-stat-label">Tools<br><span>Printable planning worksheets</span></div></div>
-      </div>
-    </div>
-    <div class="hero-split-photo">
-      <img src="hero.png" alt="Multigenerational Black family and community members collaborating around a table, planning together with maps and documents, smiling and engaged." class="hs-photo">
     </div>
   </div>
 
@@ -935,12 +1105,101 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="qf-wrap qf-band">
     <div class="qf-title">Where do you want to start?</div>
     <div class="qf-grid">
-      <button class="qf-tile" onclick="showSection('starthere')"><span class="qf-ico">🧭</span>Start Here<span class="qf-sub">Begin with the basics</span></button>
-      <button class="qf-tile" onclick="showSection('framework')"><span class="qf-ico">🪜</span>The 9 Steps<span class="qf-sub">How to build together</span></button>
-      <button class="qf-tile" onclick="showSection('tools')"><span class="qf-ico">🧰</span>Planning Tools<span class="qf-sub">Printable worksheets</span></button>
-      <button class="qf-tile" onclick="showSection('directory')"><span class="qf-ico">📒</span>Resource Directory<span class="qf-sub">Find Black professionals</span></button>
-      <button class="qf-tile" onclick="showSection('reading')"><span class="qf-ico">📚</span>Reading List<span class="qf-sub">Books and authors</span></button>
-      <a class="qf-tile" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get Prepared: free worksheets (opens in a new tab)"><span class="qf-ico">🛟</span>Get Prepared<span class="qf-sub">Free worksheets ↗</span></a>
+      <button class="qf-tile" onclick="showSection('starthere')">Start Here<span class="qf-sub">Begin with the basics</span></button>
+      <button class="qf-tile" onclick="showSection('framework')">The 9 Steps<span class="qf-sub">How to build together</span></button>
+      <button class="qf-tile" onclick="showSection('tools')">Planning Tools<span class="qf-sub">Printable worksheets</span></button>
+      <button class="qf-tile" onclick="showSection('directory')">Resource Directory<span class="qf-sub">Find Black professionals</span></button>
+      <button class="qf-tile" onclick="showSection('reading')">Reading List<span class="qf-sub">Books and authors</span></button>
+      <a class="qf-tile" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get Prepared: free worksheets (opens in a new tab)">Get Prepared<span class="qf-sub">Free worksheets ↗</span></a>
+    </div>
+  </div>
+
+  <!-- ═══ SIX PILLARS: editorial chapters ═══ -->
+  <div class="hp-section hp-white hp-pillars" id="six-pillars">
+    <div class="hp-section-inner">
+      <div class="hp-label">The Guide in Six Chapters</div>
+      <h2 class="hp-heading">Explore the Six Pillars</h2>
+      <p class="hp-intro">Six connected areas for strengthening Black communities. Start with the one that speaks to your community's most urgent need.</p>
+      <div class="ch-list">
+        <article class="ch ch-a">
+          <button type="button" class="ch-photo" onclick="showSection('organizing')" aria-label="Explore Pillar A: Organize &amp; Lead">
+            <img src="images/pillar-a-organize.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Neighbors of several generations study a large aerial map together at a table, pointing and taking notes.">
+          </button>
+          <div class="ch-text">
+            <div class="ch-letter" aria-hidden="true">A</div>
+            <div class="ch-kicker">Pillar A</div>
+            <h3 class="ch-title">Organize &amp; Lead</h3>
+            <p class="ch-intro">Strong communities begin with people who organize. Build the structure, the voice, and the know-how to act together.</p>
+            <p class="ch-topics">Community organization · Civic participation · Legal education · Information networks</p>
+            <button type="button" class="ch-link" onclick="showSection('organizing')">Explore This Pillar <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="ch ch-b">
+          <button type="button" class="ch-photo" onclick="showSection('economic')" aria-label="Explore Pillar B: Economic Power">
+            <img src="images/pillar-b-economic.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Black business owners in aprons and neighbors meet around a laptop at a shop table stocked with local honey and preserves.">
+          </button>
+          <div class="ch-text">
+            <div class="ch-letter" aria-hidden="true">B</div>
+            <div class="ch-kicker">Pillar B</div>
+            <h3 class="ch-title">Economic Power</h3>
+            <p class="ch-intro">Keep our dollars circulating and build wealth that lasts across generations.</p>
+            <p class="ch-topics">Economic development · Wealth building · Financial literacy · Land and property</p>
+            <button type="button" class="ch-link" onclick="showSection('economic')">Explore This Pillar <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="ch ch-c">
+          <button type="button" class="ch-photo" onclick="showSection('food')" aria-label="Explore Pillar C: Essential Needs">
+            <img src="images/pillar-c-essential.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Three generations of a Black family choose fresh kale, tomatoes, and peppers together at a neighborhood market.">
+          </button>
+          <div class="ch-text">
+            <div class="ch-letter" aria-hidden="true">C</div>
+            <div class="ch-kicker">Pillar C</div>
+            <h3 class="ch-title">Essential Needs</h3>
+            <p class="ch-intro">Food, housing, health, and safety come first. Make sure every family has what it needs to thrive.</p>
+            <p class="ch-topics">Food security · Housing · Healthcare · Mental health · Preparedness · Safety</p>
+            <button type="button" class="ch-link" onclick="showSection('food')">Explore This Pillar <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="ch ch-d">
+          <button type="button" class="ch-photo" onclick="showSection('education')" aria-label="Explore Pillar D: Education &amp; Future">
+            <img src="images/pillar-d-education.webp" width="1000" height="750" loading="lazy" decoding="async" alt="A mentor and students work together on a small robotics build with a laptop in a bright lab.">
+          </button>
+          <div class="ch-text">
+            <div class="ch-letter" aria-hidden="true">D</div>
+            <div class="ch-kicker">Pillar D</div>
+            <h3 class="ch-title">Education &amp; Future</h3>
+            <p class="ch-intro">Prepare the next generation, and every generation, for what comes next.</p>
+            <p class="ch-topics">Education · Technology and AI · Careers · Nursing and health careers · Youth</p>
+            <button type="button" class="ch-link" onclick="showSection('education')">Explore This Pillar <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="ch ch-e">
+          <button type="button" class="ch-photo" onclick="showSection('family')" aria-label="Explore Pillar E: Family &amp; Wellness">
+            <img src="images/pillar-e-wellness.webp" width="1000" height="750" loading="lazy" decoding="async" alt="A Black doctor checks the blood pressure of an older neighbor at an outdoor community health fair while her family looks on and smiles.">
+          </button>
+          <div class="ch-text">
+            <div class="ch-letter" aria-hidden="true">E</div>
+            <div class="ch-kicker">Pillar E</div>
+            <h3 class="ch-title">Family &amp; Wellness</h3>
+            <p class="ch-intro">Healthy families are the foundation of healthy communities. Care for the whole person and the whole household.</p>
+            <p class="ch-topics">Family relationships · Health and wellness · Essential protections</p>
+            <button type="button" class="ch-link" onclick="showSection('family')">Explore This Pillar <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="ch ch-f">
+          <button type="button" class="ch-photo" onclick="showSection('institutions')" aria-label="Explore Pillar F: Institutions &amp; Partners">
+            <img src="images/pillar-f-institutions.webp" width="544" height="248" loading="lazy" decoding="async" alt="A historic red brick church with a tall bell tower and arched windows stands under green trees.">
+          </button>
+          <div class="ch-text">
+            <div class="ch-letter" aria-hidden="true">F</div>
+            <div class="ch-kicker">Pillar F</div>
+            <h3 class="ch-title">Institutions &amp; Partners</h3>
+            <p class="ch-intro">Churches, schools, and civic groups have carried us before. Work with them to carry us forward.</p>
+            <p class="ch-topics">Faith communities · Community infrastructure · Institutions · Policy and preparedness</p>
+            <button type="button" class="ch-link" onclick="showSection('institutions')">Explore This Pillar <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 
@@ -951,92 +1210,29 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <h2 class="hp-heading">Our Community. Our Connections. Our Future.</h2>
       <p class="hp-intro">Strong Black communities grow through the connections we build, the care we share, and the ways we invest in one another. Our strength is rooted in our people, our culture, our collective knowledge, and our commitment to future generations.</p>
       <div class="community-pillars-grid">
-        <div class="cp-item"><span class="cp-icon">👨‍👩‍👧‍👦</span><strong>Family &amp; Kinship</strong><span>Strengthening family ties and support networks</span></div>
-        <div class="cp-item"><span class="cp-icon">🤝</span><strong>Mutual Care</strong><span>Showing up for one another and sharing resources</span></div>
-        <div class="cp-item"><span class="cp-icon">💰</span><strong>Economic Empowerment</strong><span>Supporting Black-owned businesses and collective wealth</span></div>
-        <div class="cp-item"><span class="cp-icon">🏘️</span><strong>Community Ownership</strong><span>Investing in neighborhoods, institutions, and shared assets</span></div>
-        <div class="cp-item"><span class="cp-icon">📚</span><strong>Cultural Preservation</strong><span>Passing down history, traditions, and knowledge</span></div>
-        <div class="cp-item"><span class="cp-icon">🎓</span><strong>Education &amp; Opportunity</strong><span>Pathways for learning, careers, and entrepreneurship</span></div>
-        <div class="cp-item"><span class="cp-icon">✊</span><strong>Collective Action</strong><span>Bringing skills, ideas, and resources together</span></div>
-        <div class="cp-item"><span class="cp-icon">💚</span><strong>Health &amp; Wellness</strong><span>Strengthening the well-being of families and communities</span></div>
-        <div class="cp-item"><span class="cp-icon">🛡️</span><strong>Safety &amp; Protection</strong><span>Building networks that help our people feel secure</span></div>
-        <div class="cp-item"><span class="cp-icon">🕊️</span><strong>Faith &amp; Spiritual Connection</strong><span>Nurturing bonds that unite and sustain us</span></div>
-        <div class="cp-item"><span class="cp-icon">🌱</span><strong>Intergenerational Connection</strong><span>Learning from elders, investing in youth</span></div>
-        <div class="cp-item"><span class="cp-icon">🌟</span><strong>Future Generations</strong><span>Building a legacy our children can carry forward</span></div>
+        <div class="cp-item"><strong>Family &amp; Kinship</strong><span>Strengthening family ties and support networks</span></div>
+        <div class="cp-item"><strong>Mutual Care</strong><span>Showing up for one another and sharing resources</span></div>
+        <div class="cp-item"><strong>Economic Empowerment</strong><span>Supporting Black-owned businesses and collective wealth</span></div>
+        <div class="cp-item"><strong>Community Ownership</strong><span>Investing in neighborhoods, institutions, and shared assets</span></div>
+        <div class="cp-item"><strong>Cultural Preservation</strong><span>Passing down history, traditions, and knowledge</span></div>
+        <div class="cp-item"><strong>Education &amp; Opportunity</strong><span>Pathways for learning, careers, and entrepreneurship</span></div>
+        <div class="cp-item"><strong>Collective Action</strong><span>Bringing skills, ideas, and resources together</span></div>
+        <div class="cp-item"><strong>Health &amp; Wellness</strong><span>Strengthening the well-being of families and communities</span></div>
+        <div class="cp-item"><strong>Safety &amp; Protection</strong><span>Building networks that help our people feel secure</span></div>
+        <div class="cp-item"><strong>Faith &amp; Spiritual Connection</strong><span>Nurturing bonds that unite and sustain us</span></div>
+        <div class="cp-item"><strong>Intergenerational Connection</strong><span>Learning from elders, investing in youth</span></div>
+        <div class="cp-item"><strong>Future Generations</strong><span>Building a legacy our children can carry forward</span></div>
       </div>
       <p class="hp-cta-line"><strong>Our purpose is simple: build on what we have, strengthen our connections, create what we need, and move forward together.</strong></p>
     </div>
   </div>
 
-  <!-- ═══ SIX PILLARS directory ═══ -->
-  <div class="hp-section">
-    <div class="hp-section-inner">
-      <div class="hp-label">Navigate the Guide</div>
-      <h2 class="hp-heading">Explore the Six Pillars</h2>
-      <p class="hp-intro">Six interconnected areas for strengthening Black communities.</p>
-      <div class="six-pillars-grid">
-        <div class="sp-card" onclick="showSection('organizing')">
-          <div class="sp-letter">A</div>
-          <div class="sp-icon">✊</div>
-          <div class="sp-name">Organize &amp; Lead</div>
-          <div class="sp-desc">Community organization, civic participation, advocacy, legal education, and information networks.</div>
-          <div class="sp-link">Explore →</div>
-        </div>
-        <div class="sp-card" onclick="showSection('economic')">
-          <div class="sp-letter">B</div>
-          <div class="sp-icon">💰</div>
-          <div class="sp-name">Economic Power</div>
-          <div class="sp-desc">Economic development, wealth building, financial literacy, land, and property.</div>
-          <div class="sp-link">Explore →</div>
-        </div>
-        <div class="sp-card" onclick="showSection('food')">
-          <div class="sp-letter">C</div>
-          <div class="sp-icon">🏠</div>
-          <div class="sp-name">Essential Needs</div>
-          <div class="sp-desc">Food security, housing, healthcare, mental health, preparedness, and safety.</div>
-          <div class="sp-link">Explore →</div>
-        </div>
-        <div class="sp-card" onclick="showSection('education')">
-          <div class="sp-letter">D</div>
-          <div class="sp-icon">🎓</div>
-          <div class="sp-name">Education &amp; Future</div>
-          <div class="sp-desc">Education, technology, AI, careers, nursing and health careers, and youth development.</div>
-          <div class="sp-link">Explore →</div>
-        </div>
-        <div class="sp-card" onclick="showSection('family')">
-          <div class="sp-letter">E</div>
-          <div class="sp-icon">💚</div>
-          <div class="sp-name">Family &amp; Wellness</div>
-          <div class="sp-desc">Family relationships, health, wellness, and essential protections.</div>
-          <div class="sp-link">Explore →</div>
-        </div>
-        <div class="sp-card" onclick="showSection('institutions')">
-          <div class="sp-letter">F</div>
-          <div class="sp-icon">🏛️</div>
-          <div class="sp-name">Institutions &amp; Partners</div>
-          <div class="sp-desc">Faith communities, institutions, policy, and preparedness.</div>
-          <div class="sp-link">Explore →</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ BE READY ═══ -->
-  <div class="hp-section ark-band">
-    <div class="hp-section-inner" style="text-align:center;max-width:720px;">
-      <div class="hp-label">Be Ready</div>
-      <h2 class="hp-heading">Prepared Families Make Strong Communities</h2>
-      <p>Getting ready before an emergency protects your family and helps your neighbors.</p>
-      <a class="ark-btn" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get free preparedness worksheets at Build Your Ark (opens in a new tab)">Get Free Worksheets ↗</a>
-    </div>
-  </div>
-
   <!-- ═══ 9-STEP FRAMEWORK preview ═══ -->
-  <div class="hp-section">
+  <div class="hp-section hp-framework">
     <div class="hp-section-inner">
       <div class="hp-label">The Process</div>
       <h2 class="hp-heading">The 9-Step Community-Building Framework</h2>
-      <p class="hp-intro">A repeatable process for community action - applicable to every topic in this guide.</p>
+      <p class="hp-intro">A repeatable process for community action: applicable to every topic in this guide.</p>
       <div class="nine-steps-row">
         <div class="ns-step"><div class="ns-num">01</div><div class="ns-name">Listen</div><div class="ns-desc">Understand community priorities</div></div>
         <div class="ns-arrow">›</div>
@@ -1092,19 +1288,25 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
 
   <!-- ═══ PLANNING TOOLS highlight ═══ -->
-  <div class="hp-section">
+  <div class="hp-section hp-white">
     <div class="hp-section-inner">
       <div class="hp-label">Community Planning Center</div>
       <h2 class="hp-heading">Community Planning Tools</h2>
       <p class="hp-intro">Printable worksheets and planning resources to support every stage of community work.</p>
       <div class="tools-grid">
-        <div class="tg-item"><div class="tg-cat">Assessment</div><div class="tg-name">Community needs and asset mapping</div></div>
-        <div class="tg-item"><div class="tg-cat">Engagement</div><div class="tg-name">Listening sessions and meeting planning</div></div>
-        <div class="tg-item"><div class="tg-cat">Leadership</div><div class="tg-name">Team development and responsibilities</div></div>
-        <div class="tg-item"><div class="tg-cat">Strategy</div><div class="tg-name">Project planning and goal setting</div></div>
-        <div class="tg-item"><div class="tg-cat">Partnerships</div><div class="tg-name">Partner mapping and collaboration</div></div>
-        <div class="tg-item"><div class="tg-cat">Implementation</div><div class="tg-name">90-day action tracking</div></div>
-        <div class="tg-item"><div class="tg-cat">Evaluation</div><div class="tg-name">Progress reviews and outcomes</div></div>
+        <div class="tg-item"><div class="tg-step">1</div><div class="tg-cat">Assess</div><div class="tg-name">Community needs and asset mapping</div></div>
+        <div class="tg-item"><div class="tg-step">2</div><div class="tg-cat">Engage</div><div class="tg-name">Listening sessions and meeting planning</div></div>
+        <div class="tg-item"><div class="tg-step">3</div><div class="tg-cat">Organize</div><div class="tg-name">Leadership and responsibilities</div></div>
+        <div class="tg-item"><div class="tg-step">4</div><div class="tg-cat">Plan</div><div class="tg-name">Goals and project development</div></div>
+        <div class="tg-item"><div class="tg-step">5</div><div class="tg-cat">Partner</div><div class="tg-name">Partnership mapping</div></div>
+        <div class="tg-item"><div class="tg-step">6</div><div class="tg-cat">Implement</div><div class="tg-name">90-day action tracking</div></div>
+        <div class="tg-item"><div class="tg-step">7</div><div class="tg-cat">Evaluate</div><div class="tg-name">Progress and outcomes</div></div>
+        
+        
+        
+        
+        
+        
       </div>
       <div style="margin-top:24px;text-align:center;">
         <button class="hs-btn-primary" onclick="showSection('tools')">Open Planning Center →</button>
@@ -1119,22 +1321,61 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <h2 class="hp-heading">Support Black-Owned and Black-Led</h2>
       <p class="hp-intro">Looking for a Black lawyer, doctor, farmer, or bank? Pick a category and we will point you to trusted directories.</p>
       <div class="chip-row">
-        <button class="chip" onclick="openDirectory('lawyers')">⚖️ Lawyers</button>
-        <button class="chip" onclick="openDirectory('doctors')">🩺 Doctors</button>
-        <button class="chip" onclick="openDirectory('banks')">🏦 Banks & Credit Unions</button>
-        <button class="chip" onclick="openDirectory('farmers')">🌾 Farmers</button>
-        <button class="chip" onclick="openDirectory('grocery')">🛒 Grocery Stores</button>
-        <button class="chip" onclick="openDirectory('hotels')">🏨 Hotels</button>
-        <button class="chip" onclick="openDirectory('hbcu')">🎓 HBCUs</button>
-        <button class="chip" onclick="openDirectory('construction')">🏗️ Contractors</button>
-        <button class="chip" onclick="openDirectory('mental')">🧠 Mental Health</button>
+        <button class="chip" onclick="openDirectory('lawyers')">Lawyers</button>
+        <button class="chip" onclick="openDirectory('doctors')">Doctors</button>
+        <button class="chip" onclick="openDirectory('banks')">Banks & Credit Unions</button>
+        <button class="chip" onclick="openDirectory('farmers')">Farmers</button>
+        <button class="chip" onclick="openDirectory('grocery')">Grocery Stores</button>
+        <button class="chip" onclick="openDirectory('hotels')">Hotels</button>
+        <button class="chip" onclick="openDirectory('hbcu')">HBCUs</button>
+        <button class="chip" onclick="openDirectory('construction')">Contractors</button>
+        <button class="chip" onclick="openDirectory('mental')">Mental Health</button>
       </div>
       <button class="hs-btn-primary" onclick="showSection('directory')">See the Full Directory →</button>
     </div>
   </div>
 
-  <!-- ═══ WHO IT'S FOR ═══ -->
+  <!-- ═══ BE READY ═══ -->
+  <div class="hp-section ark-band">
+    <div class="hp-section-inner" style="text-align:center;max-width:720px;">
+      <div class="hp-label">Be Ready</div>
+      <h2 class="hp-heading">Prepared Families Make Strong Communities</h2>
+      <p>Getting ready before an emergency protects your family and helps your neighbors.</p>
+      <a class="ark-btn" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get free preparedness worksheets at Build Your Ark (opens in a new tab)">Get Free Worksheets ↗</a>
+    </div>
+  </div>
+
+  <!-- ═══ READING & CONTACT ═══ -->
   <div class="hp-section hp-gold">
+    <div class="hp-section-inner" style="max-width:900px;">
+      <h2 class="hp-heading" style="text-align:center;">Keep Learning. Stay Connected.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px;">
+        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
+          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Reading List</div>
+          <p style="margin:0 0 14px;font-size:.92rem;">Books on history, health, money, and education. Each one links to a Black-owned bookstore. You can also suggest a book.</p>
+          <button class="hs-btn-secondary" onclick="showSection('reading')">See the Reading List</button>
+        </div>
+        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
+          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Black-Owned Bookstores</div>
+          <p style="margin:0 0 14px;font-size:.92rem;">Find a Black-owned bookstore near you and keep your book money in our community.</p>
+          <button class="hs-btn-secondary" onclick="showSection('bookstores')">Find a Bookstore</button>
+        </div>
+        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
+          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Independent Black News &amp; Media</div>
+          <p style="margin:0 0 14px;font-size:.92rem;">Find Black-owned news outlets, community newspapers, and independent newsrooms.</p>
+          <button class="hs-btn-secondary" onclick="showSection('blackmedia')">Explore Black Media</button>
+        </div>
+        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
+          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Contact Us</div>
+          <p style="margin:0 0 14px;font-size:.92rem;">Have a question or an idea? Send us a message and we will write back.</p>
+          <button class="hs-btn-secondary" onclick="showSection('contact')">Send a Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ WHO IT'S FOR ═══ -->
+  <div class="hp-section hp-white" id="about-resilience">
     <div class="hp-section-inner hp-two-col">
       <div>
         <div class="hp-label">Who This Guide Is For</div>
@@ -1167,7 +1408,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
 
   <!-- ═══ FIVE QUESTIONS ═══ -->
-  <div class="hp-section hp-tinted">
+  <div class="hp-section hp-greenpale">
     <div class="hp-section-inner">
       <div class="hp-label">Why This Guide</div>
       <h2 class="hp-heading">Five Questions This Guide Answers</h2>
@@ -1177,30 +1418,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <div class="fq-item"><span class="fq-num">03</span><p>How do we organize people and institutions to work together?</p></div>
         <div class="fq-item"><span class="fq-num">04</span><p>How do we turn shared priorities into practical, achievable initiatives?</p></div>
         <div class="fq-item"><span class="fq-num">05</span><p>How do we sustain, measure, and expand our progress through 2035?</p></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ READING & CONTACT ═══ -->
-  <div class="hp-section">
-    <div class="hp-section-inner" style="max-width:900px;">
-      <h2 class="hp-heading" style="text-align:center;">Keep Learning. Stay Connected.</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px;">
-        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
-          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Reading List</div>
-          <p style="margin:0 0 14px;font-size:.92rem;">Books on history, health, money, and education. Each one links to a Black-owned bookstore. You can also suggest a book.</p>
-          <button class="hs-btn-secondary" onclick="showSection('reading')">See the Reading List</button>
-        </div>
-        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
-          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Black-Owned Bookstores</div>
-          <p style="margin:0 0 14px;font-size:.92rem;">Find a Black-owned bookstore near you and keep your book money in our community.</p>
-          <button class="hs-btn-secondary" onclick="showSection('bookstores')">Find a Bookstore</button>
-        </div>
-        <div class="content-block" style="border-left:4px solid var(--gold);padding:20px;">
-          <div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Contact Us</div>
-          <p style="margin:0 0 14px;font-size:.92rem;">Have a question or an idea? Send us a message and we will write back.</p>
-          <button class="hs-btn-secondary" onclick="showSection('contact')">Send a Message</button>
-        </div>
       </div>
     </div>
   </div>
@@ -1216,7 +1433,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
     </div>
   </div>
-
 </div>
 
 <!-- START HERE -->
@@ -1224,13 +1440,13 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Getting Started</div>
     <h2 class="section-title">Start Here: Bring People Together Before You Build</h2>
-    <p class="section-intro">Every successful community initiative begins with conversation, not construction. Before launching a program, business, garden, or clinic - you need to know who your neighbors are, what they actually need, and who is already working on it.</p>
+    <p class="section-intro">Every successful community initiative begins with conversation, not construction. Before launching a program, business, garden, or clinic, you need to know who your neighbors are, what they actually need, and who is already working on it.</p>
   </div>
-  <div class="callout"><p><strong>The most powerful community infrastructure often has no name, no 501(c)(3), and no office.</strong> It is the neighbor who brings food when someone is grieving. The elder who mentors the young man nobody else has time for. The group chat that circulates jobs and resources. The family that quietly covers another family's rent. Recognize these relationships as the foundation - not the gap - before you build anything new.</p></div>
+  <div class="callout"><p><strong>The most powerful community infrastructure often has no name, no 501(c)(3), and no office.</strong> It is the neighbor who brings food when someone is grieving. The elder who mentors the young man nobody else has time for. The group chat that circulates jobs and resources. The family that quietly covers another family's rent. Recognize these relationships as the foundation, not the gap, before you build anything new.</p></div>
   <div class="content-grid">
     <div class="content-block full highlight">
       <div class="block-title">Step 1: Start a Conversation</div>
-      <div class="block-body"><p>You do not need a formal organization, a grant, or a meeting room to begin. You need one conversation - then another.</p><ul>
+      <div class="block-body"><p>You do not need a formal organization, a grant, or a meeting room to begin. You need one conversation, then another.</p><ul>
         <li>Talk to 5-10 people you already know: neighbors, fellow church members, coworkers, parents at school</li>
         <li>Ask: <em>"What do you think is the biggest challenge in our neighborhood right now?"</em></li>
         <li>Listen more than you talk. Write down what you hear.</li>
@@ -1241,22 +1457,22 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="content-block">
       <div class="block-title">How to Hold a Listening Session</div>
       <div class="block-body"><p>An informal gathering of 8-20 residents. Not a town hall, lecture, or recruitment event.</p><ul>
-        <li><strong>Location:</strong> A living room, church hall, library, or community center - accessible and free</li>
+        <li><strong>Location:</strong> A living room, church hall, library, or community center, accessible and free</li>
         <li><strong>Invitation:</strong> Personal invitations work better than flyers</li>
         <li><strong>Format:</strong> Introductions, two to three open questions, everyone speaks, close with "What next?"</li>
         <li><strong>Notes:</strong> Assign someone to capture themes. Share a summary afterward.</li>
-        <li><strong>Follow up:</strong> Within one week - thank everyone, share what you heard, suggest a next step</li>
+        <li><strong>Follow up:</strong> Within one week, thank everyone, share what you heard, and suggest a next step</li>
       </ul></div>
     </div>
     <div class="content-block">
       <div class="block-title">Recognize What Already Exists</div>
-      <div class="block-body"><p>Before proposing anything new, recognize the community infrastructure already present - much of it informal, uncounted, and undervalued.</p><ul>
+      <div class="block-body"><p>Before proposing anything new, recognize the community infrastructure already present, much of it informal, uncounted, and undervalued.</p><ul>
         <li><strong>Relationships:</strong> Extended family networks, kinship ties, chosen family, longtime neighbors</li>
         <li><strong>Informal caregiving:</strong> People checking on elders, sharing childcare, helping with transportation</li>
         <li><strong>Cultural knowledge:</strong> Elders, tradition-keepers, storytellers, community historians</li>
         <li><strong>Mutual aid:</strong> Informal resource sharing, collective giving, neighborhood watch, food sharing</li>
         <li><strong>Gathering places:</strong> Churches, barbershops, beauty salons, parks, corner stores</li>
-        <li><strong>Organizations:</strong> Nonprofits, businesses, schools, clubs - formal but not always better-connected</li>
+        <li><strong>Organizations:</strong> Nonprofits, businesses, schools, and clubs (formal, but not always better connected)</li>
         <li><strong>Communication networks:</strong> Group chats, social media, newsletters, word of mouth</li>
       </ul><p>Connecting what already exists is nearly always more effective than building something new from scratch.</p></div>
     </div>
@@ -1265,7 +1481,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <div class="block-body"><ul>
         <li><strong>Young people:</strong> Hold separate youth conversations or create youth-specific roles</li>
         <li><strong>Older adults:</strong> Consider transportation barriers and meeting times. Home visits matter.</li>
-        <li><strong>Renters:</strong> Often excluded from neighborhood planning - reach them intentionally</li>
+        <li><strong>Renters:</strong> Often excluded from neighborhood planning, so reach them intentionally</li>
         <li><strong>Non-church members:</strong> Reach people through schools, barber shops, laundromats, parks</li>
         <li><strong>People with disabilities:</strong> Ensure accessible venues and multiple formats</li>
         <li><strong>Working families:</strong> Evening/weekend times and brief meetings increase participation</li>
@@ -1273,14 +1489,14 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="content-block">
       <div class="block-title">Form a Working Group</div>
-      <div class="block-body"><p>After your conversations, identify 5-10 people willing to stay involved. This is a starting team - not a board, not a nonprofit, not a permanent structure. It can be informal.</p><ul>
+      <div class="block-body"><p>After your conversations, identify 5-10 people willing to stay involved. This is a starting team, not a board, not a nonprofit, not a permanent structure. It can be informal.</p><ul>
         <li>Aim for diversity: different ages, backgrounds, relationships to the community, and affiliations</li>
-        <li>Include people not attached to any organization - independent voices matter</li>
+        <li>Include people not attached to any organization. Independent voices matter</li>
         <li>Include elders who carry historical knowledge and young people who will inherit the work</li>
-        <li>Decisions made together - rotating facilitation works well in early stages</li>
+        <li>Decisions made together: rotating facilitation works well in early stages</li>
         <li>Agree on how disagreements will be handled before they arise</li>
         <li>Select one achievable initial project based on what was heard</li>
-        <li>A formal structure (nonprofit, LLC, committee) is only needed when handling money, signing contracts, or applying for grants - not before</li>
+        <li>A formal structure (nonprofit, LLC, committee) is only needed when handling money, signing contracts, or applying for grants, not before</li>
       </ul></div>
     </div>
     <div class="content-block">
@@ -1315,7 +1531,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Getting Started</div>
     <h2 class="section-title">The 9-Step Community-Building Framework</h2>
-    <p class="section-intro">This framework applies to every topic in this guide. Whether you are building a community garden, a health ministry, a youth program, or a neighborhood safety network - the process is the same. Learn it once. Use it everywhere.</p>
+    <p class="section-intro">This framework applies to every topic in this guide. Whether you are building a community garden, a health ministry, a youth program, or a neighborhood safety network, the process is the same. Learn it once. Use it everywhere.</p>
   </div>
   <div class="fw-steps">
     <div class="fw-card"><div class="fw-num">01</div><div class="fw-name">LISTEN</div><div class="fw-desc">Understand residents' experiences, concerns, priorities, and aspirations before proposing solutions.</div></div>
@@ -1329,7 +1545,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="fw-card"><div class="fw-num">09</div><div class="fw-name">SHARE</div><div class="fw-desc">Communicate results, recognize contributors, document lessons learned, and invite broader participation.</div></div>
   </div>
   <div class="callout"><p>The most common mistake is skipping from step 1 directly to step 6. Someone has an idea, organizes a project, and wonders why nobody shows up. <strong>Steps 2 through 5 are what make step 6 work.</strong></p></div>
-  <div class="callout" style="margin-top:0;border-left-color:var(--gold-dim);"><p><strong>This framework works because it reflects how Black communities have always organized.</strong> Mutual aid, community feeding, collective child-rearing, neighborhood watch, rotating savings groups - these were not formal programs. They were relationships with shared responsibility at the center. This guide names those practices as legitimate, powerful, and worth building on.</p></div>
+  <div class="callout" style="margin-top:0;border-left-color:var(--gold-dim);"><p><strong>This framework works because it reflects how Black communities have always organized.</strong> Mutual aid, community feeding, collective child-rearing, neighborhood watch, rotating savings groups: these were not formal programs. They were relationships with shared responsibility at the center. This guide names those practices as legitimate, powerful, and worth building on.</p></div>
   <div class="content-grid">
     <div class="content-block">
       <div class="block-title">Key Questions for Each Step</div>
@@ -1349,8 +1565,8 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <div class="block-title">When to Move Slowly</div>
       <div class="block-body"><ul>
         <li>If you cannot name five specific people who will participate, you are not ready to launch</li>
-        <li>If the initiative was designed without the people it is meant to serve, it is a service delivery project - not community ownership</li>
-        <li>If you do not have a plan for when the initial leader steps back, you do not yet have a movement - you have a personality</li>
+        <li>If the initiative was designed without the people it is meant to serve, it is a service delivery project, not community ownership</li>
+        <li>If you do not have a plan for when the initial leader steps back, you do not yet have a movement. You have a personality</li>
         <li>Rebuilding trust after a broken relationship or a failed initiative takes longer than building it the first time. Slow down to protect it.</li>
         <li>A small, successful pilot people believe in is worth more than a large initiative that collapses in year two</li>
         <li><strong>Spending months building relationships before starting a single program is not slow progress. It is the work.</strong></li>
@@ -1364,20 +1580,20 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Getting Started</div>
     <h2 class="section-title">Your First 90 Days</h2>
-    <p class="section-intro">A realistic sequence for moving from your first conversation to your first community initiative. Time frames are adaptable. What matters is completing each phase with genuine community engagement - not rushing to launch.</p>
+    <p class="section-intro">A realistic sequence for moving from your first conversation to your first community initiative. Time frames are adaptable. What matters is completing each phase with genuine community engagement, not rushing to launch.</p>
   </div>
   <div class="rm-phase">
     <div class="rm-label">Days 1 to 30</div>
     <div class="rm-title">Listen and Connect</div>
     <ul>
-      <li>Have individual conversations with 10-20 community members - neighbors, family, church members, people at the barbershop or beauty salon, parents at the school gate</li>
-      <li>Ask about concerns and about what is already working - both matter</li>
+      <li>Have individual conversations with 10-20 community members (neighbors, family, church members, people at the barbershop or beauty salon, parents at the school gate)</li>
+      <li>Ask about concerns and about what is already working. Both matter</li>
       <li>Notice informal networks already in operation: who helps whom, who people call in a crisis, who knows everyone</li>
-      <li>Hold one or two listening sessions (8-20 people each) in comfortable, accessible locations - a living room is fine</li>
+      <li>Hold one or two listening sessions (8-20 people each) in comfortable, accessible locations (a living room is fine)</li>
       <li>Document what you hear: issues mentioned most, resources people already know about, people others keep mentioning</li>
       <li>Identify organizations and informal networks already addressing the most common concerns</li>
       <li>Reach out to two or three trusted connectors or existing efforts to introduce yourself</li>
-      <li>Select one issue for further exploration - do not commit to a project yet</li>
+      <li>Select one issue for further exploration: do not commit to a project yet</li>
     </ul>
   </div>
   <div class="rm-phase">
@@ -1437,9 +1653,9 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section A / Organize &amp; Lead</div>
     <h2 class="section-title">Community Organization &amp; Leadership</h2>
-    <p class="section-intro">Effective community change requires relationships before it requires structure. Formal roles and official titles can come later - first, people need to trust each other enough to make decisions together, share resources, and hold one another accountable with care.</p>
+    <p class="section-intro">Effective community change requires relationships before it requires structure. Formal roles and official titles can come later. First, people need to trust each other enough to make decisions together, share resources, and hold one another accountable with care.</p>
   </div>
-  <div class="callout"><p><strong>There is no single right way to lead.</strong> Black communities have organized through elders providing guidance, through rotating facilitation, through consensus circles, through family and neighborhood coordination, and yes, through formal boards and executive leadership. The model that serves the community is the right one - not the model that satisfies a funder, impresses an institution, or resembles a corporation.</p></div>
+  <div class="callout"><p><strong>There is no single right way to lead.</strong> Black communities have organized through elders providing guidance, through rotating facilitation, through consensus circles, through family and neighborhood coordination, and yes, through formal boards and executive leadership. The model that serves the community is the right one, not the model that satisfies a funder, impresses an institution, or resembles a corporation.</p></div>
   <div class="content-grid">
     <div class="content-block">
       <div class="block-title">Why This Matters</div>
@@ -1450,7 +1666,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <div class="block-body"><ul>
         <li>Longtime residents who understand neighborhood history</li>
         <li>Young people and new residents who bring fresh perspective</li>
-        <li>People directly affected by the issue - not just people who care about it</li>
+        <li>People directly affected by the issue: not just people who care about it</li>
         <li>Representatives of churches, schools, nonprofits, businesses</li>
         <li>People with facilitation, legal, financial, or technical skills</li>
       </ul></div>
@@ -1469,7 +1685,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="content-block">
       <div class="block-title">Leadership Development</div>
       <div class="block-body"><ul>
-        <li>Identify emerging leaders early and give them real responsibilities - not just tasks</li>
+        <li>Identify emerging leaders early and give them real responsibilities, not just tasks</li>
         <li>Create mentoring relationships between experienced and newer leaders</li>
         <li>Rotate facilitation roles so multiple people develop those skills</li>
         <li>Create a written succession plan before it is needed</li>
@@ -1485,14 +1701,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Agree in writing on decision-making, resource sharing, credit, and communication</li>
         <li>Revisit the partnership agreement annually</li>
         <li>No one organization needs to lead everything</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.givinggap.org" target="_blank" rel="noopener">Giving Gap</a><span class="rdesc">Resources and data on philanthropy and giving in Black communities.</span></li>
-        <li><a href="https://wordinblack.com" target="_blank" rel="noopener">Word in Black</a><span class="rdesc">Collaborative of Black news publishers sharing community-focused journalism.</span></li>
-        <li><a href="https://www.blackstarproject.org/" target="_blank" rel="noopener">Black Star Project</a><span class="rdesc">Community-based organization focused on education and quality of life initiatives.</span></li>
       </ul></div>
     </div>
   </div>
@@ -1516,7 +1724,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="content-grid">
     <div class="content-block">
       <div class="block-title">Why This Matters</div>
-      <div class="block-body"><p>When communities circulate dollars among local businesses, it builds local wealth, creates jobs, and strengthens neighborhood institutions. This requires intentional coordination - not just individual consumer choices.</p></div>
+      <div class="block-body"><p>When communities circulate dollars among local businesses, it builds local wealth, creates jobs, and strengthens neighborhood institutions. This requires intentional coordination, not just individual consumer choices.</p></div>
     </div>
     <div class="content-block">
       <div class="block-title">What We Can Build Together</div>
@@ -1534,7 +1742,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Survey your congregation, neighborhood, or network for business owners</li>
         <li>Map existing Black-owned businesses within a defined radius</li>
         <li>Identify skills and services available within the community before hiring outside</li>
-        <li>Use existing communication channels - email lists, church bulletins, neighborhood apps - to promote local businesses</li>
+        <li>Use existing communication channels (email lists, church bulletins, neighborhood apps) to promote local businesses</li>
       </ul></div>
     </div>
     <div class="content-block">
@@ -1547,14 +1755,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Connect business owners with mentors and resources at local SBDCs</li>
         <li>Identify gaps in local services that community businesses could fill</li>
       </ol></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.byblack.us/" target="_blank" rel="noopener">ByBlack (US Black Chambers)</a><span class="rdesc">Directory and certification for Black-owned businesses nationwide.</span></li>
-        <li><a href="https://www.buyblack.org/" target="_blank" rel="noopener">BuyBlack.org</a><span class="rdesc">Marketplace and directory supporting Black-owned businesses.</span></li>
-        <li><a href="https://www.sba.gov/local-assistance/find" target="_blank" rel="noopener">SBA Local Assistance Finder</a><span class="rdesc">Locate your nearest Small Business Development Center for free business counseling. <em>(Verify current availability at sba.gov.)</em></span></li>
-      </ul></div>
     </div>
     <div class="content-block">
       <div class="block-title">Measure Progress</div>
@@ -1589,15 +1789,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="content-block">
       <div class="block-title">Start Small</div>
-      <div class="block-body"><p>A one-hour financial literacy workshop at a church, library, or community center costs almost nothing if facilitated by a volunteer professional. Start with one topic - credit scores, emergency savings, or life insurance basics - before expanding to a full series.</p><p>Partner with a local CDFI or credit union to host, so participants can open accounts or apply for services the same day.</p></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.opportunityfinance.net" target="_blank" rel="noopener">Opportunity Finance Network (CDFIs)</a><span class="rdesc">Find a Community Development Financial Institution offering affordable lending in your area.</span></li>
-        <li><a href="https://www.consumerfinance.gov" target="_blank" rel="noopener">Consumer Financial Protection Bureau</a><span class="rdesc">Free tools, guides, and resources for financial education.</span></li>
-        <li><a href="https://www.givinggap.org" target="_blank" rel="noopener">Giving Gap</a><span class="rdesc">Research and resources on philanthropy and wealth-building in Black communities.</span></li>
-      </ul></div>
+      <div class="block-body"><p>A one-hour financial literacy workshop at a church, library, or community center costs almost nothing if facilitated by a volunteer professional. Start with one topic, credit scores, emergency savings, or life insurance basics, before expanding to a full series.</p><p>Partner with a local CDFI or credit union to host, so participants can open accounts or apply for services the same day.</p></div>
     </div>
     <div class="content-block">
       <div class="block-title">Measure Progress</div>
@@ -1630,14 +1822,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Connections to estate planning resources to prevent heirs property loss</li>
       </ul></div>
     </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.hud.gov/findacounselor" target="_blank" rel="noopener">HUD-Approved Housing Counselors</a><span class="rdesc">Free or low-cost housing counseling for homebuyers, renters, and homeowners facing foreclosure.</span></li>
-        <li><a href="https://groundedsolutions.org" target="_blank" rel="noopener">Grounded Solutions Network</a><span class="rdesc">Resources on community land trusts and shared equity homeownership models.</span></li>
-        <li><a href="https://www.nfha.org" target="_blank" rel="noopener">National Fair Housing Alliance</a><span class="rdesc">Information on fair housing rights and how to file a complaint. <em>(Verify current contact information at nfha.org.)</em></span></li>
-      </ul></div>
-    </div>
   </div>
 </div>
 
@@ -1646,7 +1830,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section C / Essential Needs</div>
     <h2 class="section-title">Food Security &amp; Community Agriculture</h2>
-    <p class="section-intro">Food insecurity affects millions of Americans and is disproportionately experienced in Black communities. Community-based food initiatives - from gardens to co-ops to distribution networks - can increase access, build relationships, and strengthen local food systems.</p>
+    <p class="section-intro">Food insecurity affects millions of Americans and is disproportionately experienced in Black communities. Community-based food initiatives, from gardens to co-ops to distribution networks, can increase access, build relationships, and strengthen local food systems.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -1671,21 +1855,12 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="content-block">
       <div class="block-title">Start Small: A 4-Bed Community Garden</div>
-      <div class="block-body"><p>A four raised-bed garden on a 10x20 foot area at a church or school can feed several families and build community - without a formal nonprofit or significant funding.</p><ul>
+      <div class="block-body"><p>A four raised-bed garden on a 10x20 foot area at a church or school can feed several families and build community, without a formal nonprofit or significant funding.</p><ul>
         <li>Request permission for a small plot from a property owner willing to partner</li>
         <li>Form a five-person care team with clear tasks: watering, weeding, harvesting, communications</li>
         <li>Request seed donations from local garden centers or apply to a seed library</li>
         <li>Share the harvest transparently with participants and with neighbors in need</li>
         <li>Document what you grew, who was fed, and what you learned</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://blackfarmersindex.com/about-bfi" target="_blank" rel="noopener">Black Farmers Index</a><span class="rdesc">Directory and resources supporting Black farmers across the United States.</span></li>
-        <li><a href="https://blackfarmerfund.org/" target="_blank" rel="noopener">Black Farmer Fund</a><span class="rdesc">Funding and technical support for Black farmers in the Northeast and beyond.</span></li>
-        <li><a href="https://www.farmersalmanac.com/" target="_blank" rel="noopener">Farmers' Almanac</a><span class="rdesc">Planting guides, seasonal schedules, and gardening resources for any region.</span></li>
-        <li><a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" rel="noopener">Feeding America Food Bank Locator</a><span class="rdesc">Find your nearest food bank for partnership and food sourcing. <em>(Verify at feedingamerica.org.)</em></span></li>
       </ul></div>
     </div>
     <div class="content-block">
@@ -1701,10 +1876,10 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="content-block">
       <div class="block-title">Build Partnerships</div>
       <div class="block-body"><ul>
-        <li>Local schools - school gardens, nutrition education, student involvement</li>
-        <li>County Cooperative Extension office - free technical assistance, soil testing, master gardener volunteers</li>
-        <li>Local hospitals and health departments - healthy food access and nutrition programs</li>
-        <li>Regional food banks - surplus food, storage equipment, and distribution support</li>
+        <li>Local schools: school gardens, nutrition education, student involvement</li>
+        <li>County Cooperative Extension office: free technical assistance, soil testing, master gardener volunteers</li>
+        <li>Local hospitals and health departments: healthy food access and nutrition programs</li>
+        <li>Regional food banks: surplus food, storage equipment, and distribution support</li>
         <li>Black farmers and urban agriculture programs in your region</li>
       </ul></div>
     </div>
@@ -1728,15 +1903,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>A home repair assistance network connecting skilled volunteers to elderly homeowners</li>
         <li>An emergency rental assistance referral system for residents facing eviction</li>
         <li>A homeownership readiness cohort for renters who want to buy</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.hud.gov/findacounselor" target="_blank" rel="noopener">HUD-Approved Housing Counselors</a><span class="rdesc">Free or low-cost counseling for homebuyers, renters, and people facing foreclosure.</span></li>
-        <li><a href="https://www.lawhelp.org" target="_blank" rel="noopener">LawHelp.org</a><span class="rdesc">Find free and low-cost legal aid organizations in your state for housing issues.</span></li>
-        <li><a href="https://nlihc.org" target="_blank" rel="noopener">National Low Income Housing Coalition</a><span class="rdesc">Policy research and advocacy on affordable housing. Find your state's resources.</span></li>
-        <li><a href="https://www.nfha.org" target="_blank" rel="noopener">National Fair Housing Alliance</a><span class="rdesc">Fair housing rights information and complaint resources.</span></li>
       </ul></div>
     </div>
     <div class="content-block">
@@ -1772,15 +1938,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>A health ministry or wellness team at a church or community organization</li>
         <li>A health insurance enrollment assistance program during open enrollment periods</li>
         <li>A network of community health workers who connect neighbors to care</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.nationalblackhealth.com/" target="_blank" rel="noopener">National Black Health</a><span class="rdesc">Health resources, information, and connections for Black communities.</span></li>
-        <li><a href="https://blackdoctor.com/find-a-doctor/" target="_blank" rel="noopener">BlackDoctor.org - Find a Doctor</a><span class="rdesc">Directory of Black healthcare providers across the United States.</span></li>
-        <li><a href="https://www.findablackdoctor.com/" target="_blank" rel="noopener">Find a Black Doctor</a><span class="rdesc">Provider directory for locating Black physicians by specialty and location.</span></li>
-        <li><a href="https://findahealthcenter.hrsa.gov" target="_blank" rel="noopener">HRSA Health Center Finder</a><span class="rdesc">Find a federally qualified health center near you offering sliding-scale fees regardless of insurance status.</span></li>
       </ul></div>
     </div>
     <div class="content-block">
@@ -1826,27 +1983,18 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </ul></div>
     </div>
     <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.therapy4thepeopledirectory.com" target="_blank" rel="noopener">Therapy for Black People</a><span class="rdesc">Directory of Black therapists and mental health providers. <em>(Verify current availability.)</em></span></li>
-        <li><a href="https://www.mentalhealthfirstaid.org" target="_blank" rel="noopener">Mental Health First Aid USA</a><span class="rdesc">Training programs that teach community members to recognize and respond to mental health crises.</span></li>
-        <li><a href="https://988lifeline.org" target="_blank" rel="noopener">988 Suicide &amp; Crisis Lifeline</a><span class="rdesc">Free, confidential crisis support available 24/7 by calling or texting 988.</span></li>
-        <li><a href="https://www.nami.org" target="_blank" rel="noopener">National Alliance on Mental Illness (NAMI)</a><span class="rdesc">Education, support groups, and advocacy resources for individuals and families.</span></li>
-      </ul></div>
-    </div>
-    <div class="content-block">
       <div class="block-title">Cultural Considerations</div>
       <div class="block-body"><ul>
         <li>Partner with faith leaders to address mental health from a spiritual and holistic perspective, not in opposition to it</li>
-        <li>Avoid language that pathologizes or shames - focus on wellness, strength, and support</li>
+        <li>Avoid language that pathologizes or shames: focus on wellness, strength, and support</li>
         <li>Acknowledge that systemic racism, poverty, and trauma are valid stressors, not personal failures</li>
-        <li>Prioritize Black therapists for referrals when possible - cultural competence matters</li>
+        <li>Prioritize Black therapists for referrals when possible. Cultural competence matters</li>
         <li>Create safe, judgment-free spaces where people can share without risk of gossip or social consequences</li>
       </ul></div>
     </div>
     <div class="content-block">
       <div class="block-title">Start Small</div>
-      <div class="block-body"><p>A one-hour mental health awareness conversation at a regular church or community meeting - with a trained facilitator, no clinical content, just honest discussion - can be transformative and costs nothing.</p><p>Start by normalizing the conversation. Programs can follow once trust is established.</p></div>
+      <div class="block-body"><p>A one-hour mental health awareness conversation at a regular church or community meeting, with a trained facilitator, no clinical content, just honest discussion, can be transformative and costs nothing.</p><p>Start by normalizing the conversation. Programs can follow once trust is established.</p></div>
     </div>
   </div>
 </div>
@@ -1856,7 +2004,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section C / Essential Needs</div>
     <h2 class="section-title">Emergency Preparedness &amp; Mutual Aid</h2>
-    <p class="section-intro">Natural disasters, power outages, and public health emergencies disproportionately affect communities with fewer institutional resources. Community-level preparedness - built on existing relationships - saves lives and accelerates recovery.</p>
+    <p class="section-intro">Natural disasters, power outages, and public health emergencies disproportionately affect communities with fewer institutional resources. Community-level preparedness, built on existing relationships, saves lives and accelerates recovery.</p>
   </div>
   <div class="content-block full suggest-box" style="margin-bottom:24px;">
     <div class="bs-feature">
@@ -1872,18 +2020,10 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <div class="block-title">What We Can Build Together</div>
       <div class="block-body"><ul>
         <li>A neighborhood emergency contact network with current phone numbers and addresses</li>
-        <li>A mutual aid fund for immediate disaster response - even $50 per household builds meaningful reserves</li>
+        <li>A mutual aid fund for immediate disaster response. Even $50 per household builds meaningful reserves</li>
         <li>An emergency supply depot at a church or community center with water, first aid, and shelf-stable food</li>
         <li>A vulnerability map identifying elderly, disabled, and medically dependent neighbors who need extra support</li>
         <li>A community emergency response team (CERT) trained through your local fire department</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.ready.gov" target="_blank" rel="noopener">Ready.gov</a><span class="rdesc">Federal emergency preparedness resources including family and community planning guides.</span></li>
-        <li><a href="https://www.fema.gov/emergency-managers/individuals-communities/community-emergency-response-teams" target="_blank" rel="noopener">FEMA Community Emergency Response Teams (CERT)</a><span class="rdesc">Free training for community members in basic disaster response skills.</span></li>
-        <li><a href="https://mutualaidhub.org" target="_blank" rel="noopener">Mutual Aid Hub</a><span class="rdesc">Resources for starting and running community mutual aid networks.</span></li>
       </ul></div>
     </div>
     <div class="content-block">
@@ -1919,19 +2059,12 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>A violence interruption program in partnership with trained community mediators</li>
         <li>Safe spaces and mentorship programs for young people at highest risk</li>
         <li>Community dialogue events to address conflicts before they escalate</li>
-        <li>Coordination with local police on community concerns - while maintaining independent community accountability</li>
+        <li>Coordination with local police on community concerns, while maintaining independent community accountability</li>
       </ul></div>
     </div>
     <div class="content-block">
       <div class="block-title">Prevention Over Response</div>
       <div class="block-body"><p>Research consistently shows that investments in education, economic opportunity, mental health, housing stability, and youth programs reduce community violence more sustainably than enforcement-only approaches.</p><p>Community safety work is most effective when it addresses root causes alongside immediate concerns. A safe community is one where people know each other, where young people have opportunities, and where those in crisis can get help.</p></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://cvg.org" target="_blank" rel="noopener">Cure Violence Global</a><span class="rdesc">Evidence-based violence interruption programs and training resources. <em>(Verify current programs.)</em></span></li>
-        <li><a href="https://www.communityjusticeexchange.org" target="_blank" rel="noopener">Community Justice Exchange</a><span class="rdesc">Resources on community-based safety approaches and alternatives to incarceration.</span></li>
-      </ul></div>
     </div>
     <div class="content-block">
       <div class="block-title">Start Small: Know Your Neighbors</div>
@@ -1945,7 +2078,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section D / Education &amp; Future</div>
     <h2 class="section-title">Education &amp; Academic Support</h2>
-    <p class="section-intro">Community-based educational support - tutoring, mentoring, college preparation, and family engagement - complements what schools can provide and helps close opportunity gaps that school systems alone cannot address.</p>
+    <p class="section-intro">Community-based educational support (tutoring, mentoring, college preparation, and family engagement) complements what schools can provide and helps close opportunity gaps that school systems alone cannot address.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -1960,16 +2093,8 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </ul></div>
     </div>
     <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.blackteacherproject.org/" target="_blank" rel="noopener">Black Teacher Project</a><span class="rdesc">Supporting and retaining Black teachers in urban schools - professional development and community building.</span></li>
-        <li><a href="https://www.blackstarproject.org/" target="_blank" rel="noopener">Black Star Project</a><span class="rdesc">Educational equity and youth development programs for Black and Latino communities.</span></li>
-        <li><a href="https://www.unitednegrocollegefund.org" target="_blank" rel="noopener">United Negro College Fund (UNCF)</a><span class="rdesc">Scholarship opportunities and support for students attending HBCUs and other institutions.</span></li>
-      </ul></div>
-    </div>
-    <div class="content-block">
       <div class="block-title">Start Small: A Tutoring Circle</div>
-      <div class="block-body"><p>Three to five volunteer tutors meeting with students every Saturday at a library or church for two hours. That is a tutoring program. It requires scheduling, consent forms, and consistent volunteers - not a grant or a nonprofit.</p><p>Once it is running consistently, document outcomes and use them to apply for small grants to expand.</p></div>
+      <div class="block-body"><p>Three to five volunteer tutors meeting with students every Saturday at a library or church for two hours. That is a tutoring program. It requires scheduling, consent forms, and consistent volunteers, not a grant or a nonprofit.</p><p>Once it is running consistently, document outcomes and use them to apply for small grants to expand.</p></div>
     </div>
     <div class="content-block">
       <div class="block-title">Who Needs to Be at the Table</div>
@@ -1978,7 +2103,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>College students and recent graduates willing to tutor or mentor</li>
         <li>Parents and guardians who can identify what students need</li>
         <li>School principals and administrators for coordination and referrals</li>
-        <li>Youth themselves - ask what they need and what they want to do</li>
+        <li>Youth themselves: ask what they need and what they want to do</li>
       </ul></div>
     </div>
   </div>
@@ -1989,7 +2114,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section D / Education &amp; Future</div>
     <h2 class="section-title">Technology, Digital Literacy &amp; AI</h2>
-    <p class="section-intro">Digital access and literacy are now fundamental to economic participation, educational success, and civic engagement. Community organizations can help bridge the digital divide while ensuring Black communities are positioned to benefit from - not just be affected by - emerging technologies including artificial intelligence.</p>
+    <p class="section-intro">Digital access and literacy are now fundamental to economic participation, educational success, and civic engagement. Community organizations can help bridge the digital divide while ensuring Black communities are positioned to benefit from, not just be affected by, emerging technologies including artificial intelligence.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -2004,19 +2129,11 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="content-block">
       <div class="block-title">AI and Your Community</div>
-      <div class="block-body"><p>Artificial intelligence tools are increasingly present in hiring, lending, healthcare, criminal justice, and housing - areas that directly affect Black communities. Understanding how these systems work, where bias may occur, and how to advocate for fair AI is becoming an essential civic literacy skill.</p><p>Community conversations about AI do not require technical expertise. They require asking questions: <em>Who built this system? Who benefits? What happens when it makes a mistake?</em></p></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.affordableconnectivity.gov" target="_blank" rel="noopener">Affordable Connectivity Program</a><span class="rdesc">Federal program for qualifying households to reduce internet costs. <em>Verify current availability at FCC.gov.</em></span></li>
-        <li><a href="https://digitalundivided.com" target="_blank" rel="noopener">digitalundivided</a><span class="rdesc">Supporting Black and Latina women tech entrepreneurs.</span></li>
-        <li><a href="https://www.code.org" target="_blank" rel="noopener">Code.org</a><span class="rdesc">Free coding education resources for youth and adults.</span></li>
-      </ul></div>
+      <div class="block-body"><p>Artificial intelligence tools are increasingly present in hiring, lending, healthcare, criminal justice, and housing, areas that directly affect Black communities. Understanding how these systems work, where bias may occur, and how to advocate for fair AI is becoming an essential civic literacy skill.</p><p>Community conversations about AI do not require technical expertise. They require asking questions: <em>Who built this system? Who benefits? What happens when it makes a mistake?</em></p></div>
     </div>
     <div class="content-block">
       <div class="block-title">Start Small</div>
-      <div class="block-body"><p>A smartphone basics workshop at your local library - taught by a tech-savvy teenager for seniors in the congregation - requires only scheduling, a location, and two volunteers. It costs nothing and builds intergenerational connection alongside digital skills.</p></div>
+      <div class="block-body"><p>A smartphone basics workshop at your local library, taught by a tech-savvy teenager for seniors in the congregation, requires only scheduling, a location, and two volunteers. It costs nothing and builds intergenerational connection alongside digital skills.</p></div>
     </div>
   </div>
 </div>
@@ -2026,7 +2143,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section D / Education &amp; Future</div>
     <h2 class="section-title">Careers, Workforce Development &amp; Future Opportunities</h2>
-    <p class="section-intro">Community-based workforce development - mentorship, job readiness, credential support, and employer connections - helps residents access careers that build wealth and stability, particularly in growing industries.</p>
+    <p class="section-intro">Community-based workforce development (mentorship, job readiness, credential support, and employer connections) helps residents access careers that build wealth and stability, particularly in growing industries.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -2050,15 +2167,8 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </ul><p class="ws-note">Note: wage and employment projections change. Verify current data at bls.gov before sharing.</p></div>
     </div>
     <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.careeronestop.org" target="_blank" rel="noopener">CareerOneStop</a><span class="rdesc">Department of Labor career exploration, training finder, and job search tools.</span></li>
-        <li><a href="https://www.apprenticeship.gov" target="_blank" rel="noopener">Apprenticeship.gov</a><span class="rdesc">Find registered apprenticeship programs in skilled trades and other industries.</span></li>
-      </ul></div>
-    </div>
-    <div class="content-block">
       <div class="block-title">Start Small: A Professional Panel</div>
-      <div class="block-body"><p>Invite three to five Black professionals in different fields to speak briefly about their career paths at a community meeting or youth event. No funding required - just scheduling and a room.</p><p>The connections made at these events often lead to internships, job referrals, and mentoring relationships that no program can manufacture.</p></div>
+      <div class="block-body"><p>Invite three to five Black professionals in different fields to speak briefly about their career paths at a community meeting or youth event. No funding required, just scheduling and a room.</p><p>The connections made at these events often lead to internships, job referrals, and mentoring relationships that no program can manufacture.</p></div>
     </div>
   </div>
 </div>
@@ -2078,12 +2188,12 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <table class="dtbl">
           <thead><tr><th>Credential</th><th>Training</th><th>Role</th></tr></thead>
           <tbody>
-            <tr><td>CNA</td><td>4-12 weeks</td><td>Certified Nursing Assistant - entry-level patient care</td></tr>
-            <tr><td>LPN/LVN</td><td>12-18 months</td><td>Licensed Practical/Vocational Nurse - direct patient care</td></tr>
-            <tr><td>ADN/RN</td><td>2 years</td><td>Associate Degree Nurse - full registered nurse scope</td></tr>
-            <tr><td>BSN/RN</td><td>4 years (or bridge)</td><td>Bachelor's-prepared RN - required for many hospitals</td></tr>
-            <tr><td>MSN/NP</td><td>2-3 years post-RN</td><td>Nurse Practitioner - diagnose and prescribe independently in many states</td></tr>
-            <tr><td>DNP/CRNA</td><td>3 years post-MSN</td><td>Nurse Anesthetist - highest nursing earning potential</td></tr>
+            <tr><td>CNA</td><td>4-12 weeks</td><td>Certified Nursing Assistant: entry-level patient care</td></tr>
+            <tr><td>LPN/LVN</td><td>12-18 months</td><td>Licensed Practical/Vocational Nurse: direct patient care</td></tr>
+            <tr><td>ADN/RN</td><td>2 years</td><td>Associate Degree Nurse: full registered nurse scope</td></tr>
+            <tr><td>BSN/RN</td><td>4 years (or bridge)</td><td>Bachelor's-prepared RN: required for many hospitals</td></tr>
+            <tr><td>MSN/NP</td><td>2-3 years post-RN</td><td>Nurse Practitioner: diagnose and prescribe independently in many states</td></tr>
+            <tr><td>DNP/CRNA</td><td>3 years post-MSN</td><td>Nurse Anesthetist: highest nursing earning potential</td></tr>
           </tbody>
         </table>
         <p class="ws-note">Training duration and costs vary by program and state. Verify current program requirements and tuition before advising individuals.</p>
@@ -2099,14 +2209,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Recognize and celebrate community members who complete healthcare credentials</li>
       </ul></div>
     </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.nationalblackhealth.com/" target="_blank" rel="noopener">National Black Health</a><span class="rdesc">Health equity information and resources supporting Black health professionals and communities.</span></li>
-        <li><a href="https://www.noadn.org" target="_blank" rel="noopener">National Organization for Associate Degree Nursing</a><span class="rdesc">Information on ADN programs as an entry pathway to registered nursing.</span></li>
-        <li><a href="https://www.hrsa.gov/nursing" target="_blank" rel="noopener">HRSA Nursing Workforce</a><span class="rdesc">Federal funding and scholarship programs for nursing students with service commitments.</span></li>
-      </ul></div>
-    </div>
   </div>
 </div>
 
@@ -2115,7 +2217,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section D / Education &amp; Future</div>
     <h2 class="section-title">Youth Development &amp; Intergenerational Leadership</h2>
-    <p class="section-intro">Young people are not just the future of the community - they are current members who have insights, energy, and legitimate stakes in community decisions. Effective youth development creates real opportunities for leadership, not just programming.</p>
+    <p class="section-intro">Young people are not just the future of the community. They are current members who have insights, energy, and legitimate stakes in community decisions. Effective youth development creates real opportunities for leadership, not just programming.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -2123,7 +2225,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <div class="block-body"><ul>
         <li>A youth council with real decision-making authority in community initiatives</li>
         <li>A summer internship or apprenticeship program with local businesses and organizations</li>
-        <li>A youth entrepreneurship incubator - even an after-school program teaching basic business skills</li>
+        <li>A youth entrepreneurship incubator: even an after-school program teaching basic business skills</li>
         <li>A storytelling or journalism program where young people document community history and current events</li>
         <li>An intergenerational mentoring program pairing youth with elders and professionals</li>
       </ul></div>
@@ -2136,14 +2238,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Pay young people for their labor when your organization has funding to do so</li>
         <li>Hold separate youth listening sessions so they are not overshadowed by adults</li>
         <li>Create a culture where young people can disagree with adults without consequence</li>
-        <li>Connect youth to networks, mentors, and opportunities - not just programs</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.blackstarproject.org/" target="_blank" rel="noopener">Black Star Project</a><span class="rdesc">Youth development and educational equity programs in Black and Latino communities.</span></li>
-        <li><a href="https://www.bgca.org" target="_blank" rel="noopener">Boys &amp; Girls Clubs of America</a><span class="rdesc">Find local after-school and youth development programs near you.</span></li>
+        <li>Connect youth to networks, mentors, and opportunities, not just programs</li>
       </ul></div>
     </div>
   </div>
@@ -2154,7 +2249,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section A / Organize &amp; Lead</div>
     <h2 class="section-title">Civic Participation &amp; Advocacy</h2>
-    <p class="section-intro">Civic engagement - voting, attending public meetings, contacting elected officials, and running for office - is how communities shape the policies and investments that affect their daily lives. These are rights and responsibilities, not just options.</p>
+    <p class="section-intro">Civic engagement (voting, attending public meetings, contacting elected officials, and running for office) is how communities shape the policies and investments that affect their daily lives. These are rights and responsibilities, not just options.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -2169,15 +2264,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="content-block">
       <div class="block-title">Local Government Matters Most</div>
-      <div class="block-body"><p>Local elections - school board, city council, sheriff, district attorney, county commission - have the most direct impact on daily community life and are often decided by very small margins. Yet local elections typically have the lowest Black voter turnout.</p><p>Understanding who makes decisions about schools, policing, zoning, parks, and public health in your area is the starting point for effective advocacy.</p></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.vote.org" target="_blank" rel="noopener">Vote.org</a><span class="rdesc">Voter registration, absentee ballot requests, and polling place lookup for all 50 states.</span></li>
-        <li><a href="https://www.ncbcp.org" target="_blank" rel="noopener">National Coalition on Black Civic Participation</a><span class="rdesc">Voter engagement and civic participation resources focused on Black communities.</span></li>
-        <li><a href="https://wordinblack.com" target="_blank" rel="noopener">Word in Black</a><span class="rdesc">News and analysis from Black media organizations covering civic and policy issues.</span></li>
-      </ul></div>
+      <div class="block-body"><p>Local elections (school board, city council, sheriff, district attorney, county commission) have the most direct impact on daily community life and are often decided by very small margins. Yet local elections typically have the lowest Black voter turnout.</p><p>Understanding who makes decisions about schools, policing, zoning, parks, and public health in your area is the starting point for effective advocacy.</p></div>
     </div>
     <div class="content-block">
       <div class="block-title">Start Small: Know Your Officials</div>
@@ -2191,7 +2278,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section A / Organize &amp; Lead</div>
     <h2 class="section-title">Legal Education &amp; Access to Justice</h2>
-    <p class="section-intro">Legal challenges - eviction, discrimination, wage theft, family law, criminal records - disproportionately affect Black communities. Community organizations can help by improving legal literacy, connecting residents with qualified legal aid, and building pathways to licensed attorneys.</p>
+    <p class="section-intro">Legal challenges (eviction, discrimination, wage theft, family law, criminal records) disproportionately affect Black communities. Community organizations can help by improving legal literacy, connecting residents with qualified legal aid, and building pathways to licensed attorneys.</p>
   </div>
   <div class="callout"><p><strong>Important:</strong> This section provides general legal education information, not legal advice. Laws vary by state and situation. Anyone facing a legal matter should consult a licensed attorney. Many legal aid organizations offer free consultations for qualifying individuals.</p></div>
   <div class="content-grid">
@@ -2200,17 +2287,9 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <div class="block-body"><ul>
         <li>A legal education workshop series covering common issues: tenant rights, employment rights, small claims court, wills</li>
         <li>A trusted referral list of Black attorneys and legal aid organizations in your area</li>
-        <li>A legal aid clinic day at a church or community center - free consultations from pro bono attorneys</li>
+        <li>A legal aid clinic day at a church or community center, free consultations from pro bono attorneys</li>
         <li>An expungement clinic for eligible community members with qualifying records</li>
         <li>A "know your rights" resource for interactions with law enforcement</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.lawhelp.org" target="_blank" rel="noopener">LawHelp.org</a><span class="rdesc">Find free and low-cost legal aid organizations in your state.</span></li>
-        <li><a href="https://www.lsc.gov/find-legal-aid" target="_blank" rel="noopener">Legal Services Corporation</a><span class="rdesc">Federally funded legal aid for qualifying low-income individuals nationwide.</span></li>
-        <li><a href="https://www.nba.net" target="_blank" rel="noopener">National Bar Association</a><span class="rdesc">The nation's oldest and largest organization of primarily Black attorneys. Lawyer referral resources.</span></li>
       </ul></div>
     </div>
   </div>
@@ -2221,24 +2300,17 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section A / Organize &amp; Lead</div>
     <h2 class="section-title">Community Information Networks &amp; Media Literacy</h2>
-    <p class="section-intro">How communities communicate shapes what they know, what they believe, and what they do. Building trusted information networks - and helping residents evaluate what they read and share - is foundational to effective community organizing.</p>
+    <p class="section-intro">How communities communicate shapes what they know, what they believe, and what they do. Building trusted information networks, and helping residents evaluate what they read and share, is foundational to effective community organizing.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
       <div class="block-title">What We Can Build Together</div>
       <div class="block-body"><ul>
-        <li>A community newsletter - even a one-page monthly email or text message - sharing verified local information</li>
+        <li>A community newsletter, even a one-page monthly email or text message, sharing verified local information</li>
         <li>A community resource directory updated regularly and shared widely</li>
         <li>A media literacy workshop teaching residents how to evaluate sources and identify misinformation</li>
         <li>A social media strategy for amplifying community news and initiatives</li>
         <li>Partnerships with local Black-owned media outlets</li>
-      </ul></div>
-    </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://wordinblack.com" target="_blank" rel="noopener">Word in Black</a><span class="rdesc">Collaborative of 10 Black-owned newspapers providing news and resources for Black communities.</span></li>
-        <li><a href="https://www.nlpa.us" target="_blank" rel="noopener">National Newspaper Publishers Association (NNPA/Black Press)</a><span class="rdesc">Network of over 200 Black-owned media outlets serving Black communities nationwide.</span></li>
       </ul></div>
     </div>
   </div>
@@ -2264,7 +2336,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="content-block">
       <div class="block-title">Addressing Family Stress</div>
-      <div class="block-body"><p>Economic stress, housing instability, systemic racism, and intergenerational trauma place significant pressure on Black families. Community support does not replace professional counseling or systemic change - but it can help by:</p><ul>
+      <div class="block-body"><p>Economic stress, housing instability, systemic racism, and intergenerational trauma place significant pressure on Black families. Community support does not replace professional counseling or systemic change, but it can help by:</p><ul>
         <li>Reducing isolation through connection and mutual support</li>
         <li>Connecting families to resources before crises become emergencies</li>
         <li>Creating space for honest conversations about family challenges without judgment</li>
@@ -2292,14 +2364,6 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Connections to community health workers who support disease management</li>
       </ul></div>
     </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.nationalblackhealth.com/" target="_blank" rel="noopener">National Black Health</a><span class="rdesc">Health resources and information specific to Black communities.</span></li>
-        <li><a href="https://blackdoctor.com/find-a-doctor/" target="_blank" rel="noopener">BlackDoctor.org</a><span class="rdesc">Health information and provider directory for Black patients.</span></li>
-        <li><a href="https://www.cdc.gov/diabetes/prevention" target="_blank" rel="noopener">CDC National Diabetes Prevention Program</a><span class="rdesc">Evidence-based lifestyle change programs available through community organizations and health centers.</span></li>
-      </ul></div>
-    </div>
   </div>
 </div>
 
@@ -2308,7 +2372,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section E / Family &amp; Wellness</div>
     <h2 class="section-title">Essential Protections: Insurance &amp; Financial Safety Nets</h2>
-    <p class="section-intro">Life insurance, health insurance, disability coverage, and estate planning are essential protections that many families lack. Community organizations can help by providing education and connecting residents with trusted professionals - not by selling products.</p>
+    <p class="section-intro">Life insurance, health insurance, disability coverage, and estate planning are essential protections that many families lack. Community organizations can help by providing education and connecting residents with trusted professionals, not by selling products.</p>
   </div>
   <div class="callout"><p><strong>Disclaimer:</strong> This section is for educational purposes only. It is not financial or insurance advice. Residents should consult a licensed insurance professional and/or financial advisor for personalized guidance. Be cautious of anyone who profits from the products they recommend without a fiduciary duty to you.</p></div>
   <div class="content-grid">
@@ -2334,7 +2398,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   <div class="section-header">
     <div class="section-tag">Section F / Institutions &amp; Partners</div>
     <h2 class="section-title">Faith Communities &amp; Institutional Partners</h2>
-    <p class="section-intro">Faith communities have historically been anchors of Black community life - and they are one of many sources of strength. The barber shop, the beauty salon, the corner store, the family reunion, the neighborhood cookout: these spaces have always been where community is built. Institutions are partners in that work, not the origin of it.</p>
+    <p class="section-intro">Faith communities have historically been anchors of Black community life, and they are one of many sources of strength. The barber shop, the beauty salon, the corner store, the family reunion, the neighborhood cookout: these spaces have always been where community is built. Institutions are partners in that work, not the origin of it.</p>
   </div>
   <div class="content-grid">
     <div class="content-block">
@@ -2355,7 +2419,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Community programs should not assume all community members are or want to be church members</li>
         <li>Financial contributions and facility use should be documented in a simple written agreement</li>
         <li>Decision-making authority over community programs should be shared with the broader community, not only the host institution's leadership</li>
-        <li>Multiple faith communities should be invited to participate - not just the largest or most prominent</li>
+        <li>Multiple faith communities should be invited to participate, not just the largest or most prominent</li>
       </ul></div>
     </div>
     <div class="content-block">
@@ -2368,12 +2432,152 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li><strong>Foundations and corporate partners:</strong> Funding, in-kind support, pro bono services</li>
       </ul></div>
     </div>
-    <div class="content-block">
-      <div class="block-title">Resources</div>
-      <div class="block-body"><ul class="res-links">
-        <li><a href="https://www.givinggap.org" target="_blank" rel="noopener">Giving Gap</a><span class="rdesc">Research and resources on giving, philanthropy, and resource development in Black communities.</span></li>
-        <li><a href="https://www.councilofnonprofits.org" target="_blank" rel="noopener">National Council of Nonprofits</a><span class="rdesc">Management resources, policy updates, and nonprofit best practices.</span></li>
+  </div>
+  <div class="callout" style="border-left-color:var(--gold);"><p><strong>Go deeper:</strong> Learn how community spaces, institutions, and ownership help a community last in <button type="button" class="inline-link" onclick="showSection('infrastructure')">Community Infrastructure &amp; Institution Building</button>.</p></div>
+</div>
+
+<!-- INDEPENDENT BLACK NEWS & MEDIA -->
+<div class="section" id="blackmedia">
+  <div class="section-header">
+    <div class="section-tag">Section F / Institutions &amp; Partners</div>
+    <h2 class="section-title">Independent Black News &amp; Media</h2>
+    <p class="section-intro">Discover independent journalism, Black-owned publications, community newspapers, digital newsrooms, and multimedia platforms covering the issues that affect Black communities.</p>
+  </div>
+  <div class="callout" style="border-left-color:var(--gold);"><p><strong>Independent Black media is community infrastructure.</strong> It records local history, keeps the public informed, questions institutions, and preserves stories that might otherwise get little attention.</p></div>
+  <div class="bm-featured">
+    <div>
+      <div class="bm-feat-label">Featured</div>
+      <h3 class="bm-feat-title">Black Star Network</h3>
+      <p class="bm-feat-text">Roland Martin Unfiltered and independent Black news programming.</p>
+    </div>
+    <a class="hs-btn-primary" href="https://blackstarnetwork.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Black Star Network (opens in a new tab)" style="text-decoration:none;">Visit Black Star Network &#8599;</a>
+  </div>
+  <div class="bm-filter-title">Explore by media type</div>
+  <div class="bm-chips" id="bm-chips" role="group" aria-label="Filter by media type"></div>
+  <div class="bm-count" id="bm-count" aria-live="polite"></div>
+  <div class="bm-grid" id="bm-grid"></div>
+</div>
+
+<!-- COMMUNITY INFRASTRUCTURE & INSTITUTION BUILDING -->
+<div class="section" id="infrastructure">
+  <div class="section-header">
+    <div class="section-tag">Section F / Institutions &amp; Partners</div>
+    <h2 class="section-title">Community Infrastructure &amp; Institution Building</h2>
+    <p class="section-intro">Strong communities are held up by the places, institutions, and assets people can count on year after year. A church hall, a clinic, a school, a bank that lends locally, a block of Black-owned businesses, a reliable internet connection: these are the foundation that everything else in this guide stands on. This section looks at why these assets matter, how they make a community resilient, and how to keep them strong for the next generation.</p>
+  </div>
+  <div class="callout" style="border-left-color:var(--gold);"><p><strong>Lasting communities are built on lasting assets.</strong> Programs come and go. Places, institutions, and community-owned assets stay, and they carry a community's trust, memory, and wealth from one generation to the next. The focus here is on those assets and on what helps them last. It is not about how to run an organization.</p></div>
+  <div class="content-grid">
+    <div class="content-block full">
+      <div class="block-title">Why These Assets Matter</div>
+      <div class="block-body"><ul>
+        <li><strong>They give people a place to come together.</strong> Trust grows where neighbors see each other often.</li>
+        <li><strong>They keep resources close to home.</strong> Dollars, jobs, and decisions stay in the community instead of leaving it.</li>
+        <li><strong>They carry memory and identity.</strong> Buildings and institutions hold the stories, traditions, and pride of a community.</li>
+        <li><strong>They help in hard times.</strong> When a storm, a layoff, or an illness hits, people turn first to the places and institutions they already know.</li>
+        <li><strong>They outlast any one person or program.</strong> A strong institution can serve children and grandchildren who are not born yet.</li>
       </ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">1. Community Spaces &amp; Facilities</div>
+      <div class="block-body">
+        <p>A community needs places to meet, learn, celebrate, and organize. Many of the best ones already exist.</p>
+        <ul>
+          <li>Church halls, fellowship rooms, and community centers</li>
+          <li>Libraries, school buildings, and recreation centers</li>
+          <li>Cultural centers, museums, theaters, and historic sites</li>
+          <li>Business districts, markets, barber shops, and beauty salons that double as gathering places</li>
+          <li>Parks, community gardens, and outdoor gathering spaces</li>
+        </ul>
+        <p><strong>Why it matters:</strong> A space the community can use freely makes everything else easier. Meetings happen, children have somewhere safe to go, and neighbors meet people they would not otherwise know.</p>
+        <p><strong>Example:</strong> Between about 1913 and 1932, Black communities across the South helped build nearly 5,000 Rosenwald schools. Black families raised more money for these schools than the fund that supported them, and many of the buildings now serve as community centers and cultural centers.</p>
+      </div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">2. Community Institutions</div>
+      <div class="block-body">
+        <p>Institutions are established organizations that serve a community over many years. They are examples of what lasting community strength looks like.</p>
+        <ul>
+          <li><strong>Schools and HBCUs:</strong> Education, research, and a path to careers</li>
+          <li><strong>Faith institutions:</strong> Spiritual life, care, meeting space, and trusted leadership</li>
+          <li><strong>Healthcare facilities:</strong> Clinics, community health centers, and hospitals that serve the neighborhood</li>
+          <li><strong>Financial institutions:</strong> Black-owned banks, credit unions, and community lenders that keep capital local</li>
+          <li><strong>Cultural organizations:</strong> Museums, theaters, arts groups, and Black-owned newspapers and media</li>
+          <li><strong>Nonprofit organizations:</strong> Long-serving youth, family, housing, and neighborhood groups that many families rely on</li>
+          <li><strong>Mutual aid and fraternal groups:</strong> Societies, lodges, and clubs that have supported members for generations</li>
+        </ul>
+        <p><strong>Why it matters:</strong> Institutions give a community stability. They hold trust, expertise, and relationships that a single event or project cannot.</p>
+      </div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">3. Institutional Sustainability</div>
+      <div class="block-body">
+        <p>Many institutions that once anchored a neighborhood have faded. Seeing why helps a community protect the ones it still has.</p>
+        <p><strong>Common reasons institutions weaken:</strong></p>
+        <ul>
+          <li>Depending on one building, one leader, or one source of support</li>
+          <li>Repairs put off until the building is unsafe</li>
+          <li>Young people and newcomers not being invited in</li>
+          <li>Knowledge and history that live only in a few people's heads</li>
+          <li>The neighborhood around the institution changing while the institution stays the same</li>
+        </ul>
+        <p><strong>What helps them last:</strong></p>
+        <ul>
+          <li>Support that comes from many people, not just a few</li>
+          <li>Regular care for buildings and grounds</li>
+          <li>Young people given real roles beside elders</li>
+          <li>Stories, records, and know-how written down and shared</li>
+          <li>Partnerships with schools, hospitals, businesses, and neighboring institutions</li>
+          <li>Willingness to meet today's needs while keeping the mission</li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">4. Community Ownership &amp; Asset Development</div>
+      <div class="block-body">
+        <p>Owning land, buildings, and businesses means a community decides how they are used and keeps the benefits. Ownership is how a community builds wealth that can be passed on.</p>
+        <p><strong>Ownership models that have worked:</strong></p>
+        <ul>
+          <li><strong>Community land trusts:</strong> Land is held for the community while homes and buildings on it stay affordable for the long term. These trusts have been around since the late 1960s, and hundreds now operate across the country.</li>
+          <li><strong>Cooperatives:</strong> Members share ownership of a grocery store, housing, a farm, or a business and share in its success.</li>
+          <li><strong>Black-owned banks and credit unions:</strong> Neighbors pool their savings so that money can be lent back into the community.</li>
+          <li><strong>Black-owned business districts:</strong> Clusters of local shops and services that keep dollars circulating and give a neighborhood its character.</li>
+          <li><strong>Community-owned buildings:</strong> A church, center, or storefront owned outright by the people who use it, so it cannot be sold out from under them.</li>
+          <li><strong>Historic preservation:</strong> Protecting Black historic sites keeps both the buildings and the stories they hold.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">5. Essential Community Infrastructure</div>
+      <div class="block-body">
+        <p>Infrastructure is the basic systems a community runs on. When these are missing or in poor shape, everything else is harder.</p>
+        <ul>
+          <li><strong>Housing:</strong> Safe, affordable homes that people can stay in</li>
+          <li><strong>Food systems:</strong> Grocery stores, markets, gardens, and food distribution close to where people live</li>
+          <li><strong>Health access:</strong> Clinics, pharmacies, and transportation to care</li>
+          <li><strong>Internet and technology:</strong> Reliable, affordable broadband and devices</li>
+          <li><strong>Water, power, and streets:</strong> Clean water, steady electricity, safe roads, sidewalks, and public transit</li>
+          <li><strong>Safe gathering places:</strong> Buildings that can serve as shelters or supply hubs in an emergency</li>
+          <li><strong>Parks and green space:</strong> Places to play, rest, and be outdoors</li>
+        </ul>
+        <p>See also:
+          <button type="button" class="inline-link" onclick="showSection('housing')">Housing</button>,
+          <button type="button" class="inline-link" onclick="showSection('food')">Food Security</button>,
+          <button type="button" class="inline-link" onclick="showSection('emergency')">Emergency Preparedness</button>, and
+          <button type="button" class="inline-link" onclick="showSection('technology')">Technology &amp; AI</button>.</p>
+      </div>
+    </div>
+    <div class="content-block full">
+      <div class="block-title">Passing It On Across Generations</div>
+      <div class="block-body">
+        <p>Every lasting institution was built by people who knew they would not see all of its benefits. Our elders built schools, churches, banks, and businesses for people they would never meet. Keeping that work going is a shared responsibility.</p>
+        <ul>
+          <li>Record oral histories and collect photos and documents from older members</li>
+          <li>Name and protect the places that matter, including historic buildings and landmarks</li>
+          <li>Bring young people into community institutions as members, helpers, and eventually leaders</li>
+          <li>Support local institutions with your time, your money, and your business, including <button type="button" class="inline-link" onclick="showSection('blackmedia')">independent Black media</button> that records community history</li>
+          <li>Ask each year: what do we own, what is in good shape, and what needs care?</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -2399,7 +2603,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="content-block">
       <div class="block-title">Organizational Sustainability</div>
       <div class="block-body"><ul>
-        <li>Diversify funding: grants, individual donors, earned income, in-kind support - no single source should exceed 30-40% of revenue</li>
+        <li>Diversify funding: grants, individual donors, earned income, and in-kind support. No single source should exceed 30-40% of revenue</li>
         <li>Build a reserve fund covering three to six months of operating expenses</li>
         <li>Document programs, contacts, and processes so knowledge is not lost when leaders change</li>
         <li>Conduct an annual review of programs: which are working, which should change, which should stop</li>
@@ -2425,7 +2629,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
   <div class="ws-card-grid">
     <div class="ws-card">
-      <div class="ws-card-cat">Assessment</div>
+      <div class="ws-card-cat">Engage</div>
       <div class="ws-card-num">Worksheet 1</div>
       <h3 class="ws-card-title">Listening Session Planner</h3>
       <p class="ws-card-desc">Prepare for a listening session: date, invitees, opening questions, facilitators, materials, and follow-up.</p>
@@ -2436,7 +2640,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
     </div>
     <div class="ws-card">
-      <div class="ws-card-cat">Assessment</div>
+      <div class="ws-card-cat">Assess</div>
       <div class="ws-card-num">Worksheet 2</div>
       <h3 class="ws-card-title">Community Needs &amp; Assets Assessment</h3>
       <p class="ws-card-desc">Name top needs, map people, networks, organizations and gathering places, then choose a first priority.</p>
@@ -2447,7 +2651,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
     </div>
     <div class="ws-card">
-      <div class="ws-card-cat">Leadership</div>
+      <div class="ws-card-cat">Organize</div>
       <div class="ws-card-num">Worksheet 3</div>
       <h3 class="ws-card-title">Team Roles &amp; Responsibilities</h3>
       <p class="ws-card-desc">Assign clear roles at your first working group meeting and agree how decisions get made.</p>
@@ -2458,7 +2662,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
     </div>
     <div class="ws-card">
-      <div class="ws-card-cat">Strategy</div>
+      <div class="ws-card-cat">Plan</div>
       <div class="ws-card-num">Worksheet 4</div>
       <h3 class="ws-card-title">Project Plan</h3>
       <p class="ws-card-desc">A simple plan for any initiative: goal, launch date, who is served, tasks and owners, budget, and measures.</p>
@@ -2469,7 +2673,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
     </div>
     <div class="ws-card">
-      <div class="ws-card-cat">Partnerships</div>
+      <div class="ws-card-cat">Partner</div>
       <div class="ws-card-num">Worksheet 5</div>
       <h3 class="ws-card-title">Partnership Outreach Tracker</h3>
       <p class="ws-card-desc">Track every partner organization you contact, the response, and the next step.</p>
@@ -2480,7 +2684,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
     </div>
     <div class="ws-card">
-      <div class="ws-card-cat">Implementation</div>
+      <div class="ws-card-cat">Implement</div>
       <div class="ws-card-num">Worksheet 6</div>
       <h3 class="ws-card-title">90-Day Action Checklist</h3>
       <p class="ws-card-desc">A checklist for Days 1-30, 31-60, and 61-90 to review at each monthly meeting.</p>
@@ -2491,7 +2695,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       </div>
     </div>
     <div class="ws-card">
-      <div class="ws-card-cat">Evaluation</div>
+      <div class="ws-card-cat">Evaluate</div>
       <div class="ws-card-num">Worksheet 7</div>
       <h3 class="ws-card-title">Annual Community Progress Review</h3>
       <p class="ws-card-desc">Review a full year of programs, people reached, partnerships, relationships, lessons, and next priorities.</p>
@@ -3149,7 +3353,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li>Community Leadership &amp; Collective Action</li>
         <li>Land Ownership &amp; Entrepreneurship</li>
         <li>Faith, Spirituality &amp; Community Care</li>
-        <li>Community Infrastructure &amp; Institution Building (coming soon): nonprofit development, governance, cooperatives, urban planning, housing, food systems, and neighborhood revitalization</li>
+        <li>Community Infrastructure &amp; Institution Building: community spaces, institutions, ownership models, and essential infrastructure</li>
       </ul>
       <p style="margin-top:12px;font-style:italic;color:var(--text-muted);">This reading list is a living document. It will grow as members of the Black community continue to contribute, build, and share knowledge that supports our collective mission through 2035.</p>
     </div>
@@ -3255,6 +3459,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 </main>
 
 <footer class="site-footer">
+  <div class="footer-closing"><p>Our strength is in our people. Our future is in our hands. Our legacy is what we build together.</p><button type="button" onclick="showSection('starthere')">Start Here</button></div>
   <div class="footer-inner">
     <div class="footer-brand">
       <div class="footer-logo"><img src="logo.png" alt="Resilience 2035"></div>
@@ -3287,6 +3492,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
         <li><button onclick="showSection('reading')">Reading List</button></li>
         <li><button onclick="showSection('directory')">Resource Directory</button></li>
         <li><button onclick="showSection('bookstores')">Black-Owned Bookstores</button></li>
+        <li><button onclick="showSection('blackmedia')">Independent Black News &amp; Media</button></li>
         <li><button onclick="showSection('contact')">Contact Us</button></li>
         <li><a href="https://resilience2035.netlify.app/" target="_blank" rel="noopener">resilience2035.netlify.app</a></li>
       </ul>
@@ -3330,6 +3536,8 @@ const SECTION_META = {
   health2:      { label: 'Health & Wellness', parent: 'E. Family & Wellness' },
   protections:  { label: 'Protections', parent: 'E. Family & Wellness' },
   institutions: { label: 'Institutions & Partners', parent: 'F. Institutions & Partners' },
+  infrastructure: { label: 'Infrastructure & Institution Building', parent: 'F. Institutions & Partners' },
+  blackmedia: { label: 'Independent Black News & Media', parent: 'F. Institutions & Partners' },
   policy:       { label: 'Policy Advocacy', parent: 'F. Institutions & Partners' },
   tools:        { label: 'Tools & Worksheets', parent: null },
   reading:      { label: 'Reading List', parent: null },
@@ -3412,6 +3620,92 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeAll();
 });
 
+
+// ======= Reading experience =======
+function goHome(anchor){
+  showSection('overview');
+  setTimeout(function(){var el=document.getElementById(anchor);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},450);
+}
+(function(){
+  var bar=document.getElementById('read-progress');
+  function upd(){
+    if(!bar)return;
+    var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?Math.min(100,Math.max(0,h.scrollTop/max*100)):0)+'%';
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+  // table of contents + back-to-top for long sections
+  var skip={overview:1,starthere:1,reading:1,bookstores:1,directory:1,contact:1};
+  document.querySelectorAll('.section').forEach(function(sec){
+    if(skip[sec.id])return;
+    var titles=sec.querySelectorAll('.content-block > .block-title');
+    var long=titles.length>=4||sec.id==='tools';
+    if(titles.length>=4){
+      var ol=document.createElement('ol');
+      titles.forEach(function(bt,i){
+        var blk=bt.parentElement;
+        if(!blk.id)blk.id=sec.id+'-part-'+(i+1);
+        var li=document.createElement('li');var a=document.createElement('a');
+        a.textContent=bt.textContent.trim();a.href='#'+blk.id;
+        a.addEventListener('click',function(ev){ev.preventDefault();blk.scrollIntoView({behavior:'smooth',block:'start'});});
+        li.appendChild(a);ol.appendChild(li);
+      });
+      var nav=document.createElement('nav');nav.className='toc';nav.setAttribute('aria-label','On this page');
+      var tt=document.createElement('div');tt.className='toc-title';tt.textContent='On this page';
+      nav.appendChild(tt);nav.appendChild(ol);
+      var hdr=sec.querySelector('.section-header');
+      if(hdr&&hdr.nextSibling)hdr.parentNode.insertBefore(nav,hdr.nextSibling);else sec.insertBefore(nav,sec.firstChild);
+    }
+    if(long){
+      var d=document.createElement('div');d.className='end-top';
+      var b=document.createElement('button');b.type='button';b.textContent='Back to top \u2191';
+      b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+      d.appendChild(b);sec.appendChild(d);
+    }
+  });
+})();
+
+
+// ======= Independent Black News & Media =======
+// [name, types, coverage, location, url, ownership label]. Every entry has a link; an entry with an empty url is not shown.
+const BLACKMEDIA = [["Black Star Network","national,tv","Roland Martin Unfiltered and independent Black news programming: politics, policy, interviews and current affairs.","National (streaming)","https://blackstarnetwork.com/","Black-owned"],["BlackPressUSA","national,digital","National news from the Black Press, the news website of the National Newspaper Publishers Association.","National","https://blackpressusa.com/",""],["Black Agenda Report","national,digital","Politics, policy, economics and international affairs.","National","https://www.blackagendareport.com/",""],["Atlanta Black Star","national,digital","National news, politics, culture and social issues.","National","https://atlantablackstar.com/",""],["The Black Wall Street Times","national,digital,regional","Politics, economics, culture and community.","Tulsa, Oklahoma","https://theblackwallsttimes.com/",""],["Black Enterprise","national","Business, entrepreneurship, finance and wealth.","National","https://www.blackenterprise.com","Black-owned"],["PushBlack","digital,podcast","Digital storytelling and Black history.","National","https://www.pushblack.us/",""],["Watch The Yard","digital,podcast","HBCU and Black college culture.","National","https://www.watchtheyard.com/",""],["Baltimore Beat","digital,regional","Community reporting, accountability and culture.","Baltimore, Maryland","https://baltimorebeat.com/","Self-described Black-led and Black-controlled"],["The TRiiBE","digital,regional","Black Chicago news and culture.","Chicago, Illinois","https://thetriibe.com/",""],["Mississippi Free Press","digital,regional","Mississippi politics, justice and public affairs.","Mississippi","https://www.mississippifreepress.org/",""],["Black Voice News","digital,regional","California community, politics, health and education.","California","https://blackvoicenews.com/","Black-owned"],["The New York Amsterdam News","press,regional","Black community newspaper covering New York news, politics and culture.","New York","https://amsterdamnews.com/",""],["The Washington Informer","press,regional","Black community newspaper covering Washington, D.C. news, politics and culture.","Washington, D.C.","https://www.washingtoninformer.com/",""],["AFRO-American Newspapers","press,regional","Black community newspapers covering Maryland and the region.","Maryland","https://afro.com/",""],["The Philadelphia Tribune","press,regional","Black community newspaper covering Philadelphia news, politics and culture.","Pennsylvania","https://www.phillytrib.com/",""],["Chicago Defender","press,regional","Historic Black newspaper covering Chicago and beyond.","Illinois","https://chicagodefender.com/",""],["Michigan Chronicle","press,regional","Black community newspaper covering Detroit and Michigan.","Michigan","https://michiganchronicle.com/",""],["The Atlanta Voice","press,regional","Black community newspaper covering Atlanta news, politics and culture.","Georgia","https://theatlantavoice.com/",""],["The Miami Times","press,regional","Black community newspaper covering Miami and South Florida.","Florida","https://www.miamitimesonline.com/",""],["The Houston Defender","press,regional","Black community newspaper and media group serving Houston.","Texas","https://defendernetwork.com/",""],["The St. Louis American","press,regional","Black community newspaper covering St. Louis news, politics and culture.","Missouri","https://www.stlamerican.com/",""],["The New Pittsburgh Courier","press,regional","Black community newspaper covering Pittsburgh news, politics and culture.","Pennsylvania","https://newpittsburghcourier.com/",""],["The Seattle Medium","press,regional","Black community newspaper covering Seattle and the Pacific Northwest.","Washington","https://seattlemedium.com/",""],["The Tri-State Defender","press,regional","Black community newspaper covering Memphis and the Mid-South.","Tennessee","https://tri-statedefender.com/",""],["The Los Angeles Sentinel","press,regional","Black community newspaper serving Los Angeles.","California","https://lasentinel.net/",""],["The Birmingham Times","press,regional","Black community newspaper covering Birmingham and Alabama.","Alabama","https://www.birminghamtimes.com/",""],["The Indianapolis Recorder","press,regional","Black community newspaper covering Indianapolis and Indiana.","Indiana","https://indianapolisrecorder.com/",""],["Sacramento Observer","press,regional","Black community newspaper covering Sacramento and Northern California.","California","https://sacobserver.com/","Black-owned"],["Richmond Free Press","press,regional","Black community newspaper covering Richmond and Virginia.","Virginia","https://richmondfreepress.com/",""],["San Francisco Bay View","press,regional","Black community newspaper covering the San Francisco Bay Area.","California","https://sfbayview.com/",""],["Savannah Tribune","press,regional","Black community newspaper covering Savannah and coastal Georgia.","Georgia","https://www.savannahtribune.com/",""],["Minnesota Spokesman-Recorder","press,regional","Black community newspaper covering Minneapolis, St. Paul and Minnesota.","Minnesota","https://spokesman-recorder.com/","Black-owned"],["Tennessee Tribune","press,regional","Black community newspaper covering Nashville and Tennessee.","Tennessee","https://tntribune.com/",""],["WURD Radio","radio","Black talk radio.","Philadelphia, Pennsylvania","https://wurdradio.com/",""],["KAZI 88.7 FM","radio","Community radio.","Austin, Texas","https://kazifm.org/",""],["African Diaspora News Channel","tv","Video news and interviews.","National and international","https://africandiasporanewschannel.com/",""],["Black Media Map","directory","Interactive map of nearly 300 media outlets across the country that primarily serve Black communities. From the Center for Community Media at CUNY.","Nationwide","https://ccmnewmarkj.github.io/bmmap",""],["CUNY Black Media Initiative","directory","The Center for Community Media's Black Media Initiative: the Black Media Directory, research, and support for Black media outlets.","Nationwide","https://www.journalism.cuny.edu/centers/center-community-media/black-media-initiative/",""],["Independent Black-Owned Newspapers","directory","A state-by-state list of independent Black-owned newspapers, most of them members of the NNPA.","Nationwide","https://aalbc.com/newspapers/",""],["California Black Media","directory,regional","State news and a network of Black media outlets serving California.","California","https://cablackmedia.org/","Black-owned"],["California Black Media Outlets","directory,regional","A list of the Black media outlets in the California Black Media network.","California","https://cablackmedia.org/media-outlets/",""],["National Community Media Alliance","directory","Find African American community newspapers and media organizations.","Nationwide","https://www.ncmalliance.com/associations",""],["African American Newspapers Research Guide","directory","A research guide to African American newspapers from the University of Florida Libraries.","Nationwide","https://guides.uflib.ufl.edu/aas/newspapers",""],["TUEPAC Press Wire","directory","A press wire with news and updates from the Black press.","Nationwide","https://tuepac.com/press-wire",""]];
+(function(){
+  var TYPES=[['all','All'],['national','National News Organizations'],['digital','Independent Digital Newsrooms'],['press','Black Newspapers & The Black Press'],['tv','Radio & Television'],['podcast','Podcasts & Multimedia'],['regional','State and Regional Black Media'],['directory','Directories']];
+  function isRT(o){return o[1].indexOf('tv')>-1||o[1].indexOf('radio')>-1;}
+  var grid=document.getElementById('bm-grid'),chips=document.getElementById('bm-chips'),count=document.getElementById('bm-count');
+  if(!grid||!chips)return;
+  var shown=BLACKMEDIA.filter(function(o){return o[4];});
+  var cur='all';
+  function match(o,k){
+    if(k==='all')return true;
+    if(k==='tv')return isRT(o);
+    return o[1].split(',').indexOf(k)>-1;
+  }
+  function render(){
+    grid.textContent='';
+    var list=shown.filter(function(o){return match(o,cur);});
+    list.forEach(function(o){
+      var c=document.createElement('div');c.className='bm-card';
+      var h=document.createElement('h3');h.className='bm-name';h.textContent=o[0];c.appendChild(h);
+      var m=document.createElement('div');m.className='bm-meta';m.textContent=o[3]+(o[5]?' \u00B7 '+o[5]:'');c.appendChild(m);
+      var p=document.createElement('p');p.className='bm-cov';p.textContent=o[2];c.appendChild(p);
+      var a=document.createElement('a');a.href=o[4];a.target='_blank';a.rel='noopener noreferrer';a.className='bm-link';a.textContent='Visit website \u2197';a.setAttribute('aria-label','Visit '+o[0]+' (opens in a new tab)');c.appendChild(a);
+      grid.appendChild(c);
+    });
+    count.textContent=list.length?'Showing '+list.length+(list.length===1?' outlet':' outlets'):'No outlets in this group yet.';
+    chips.querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-k')===cur;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);});
+  }
+  TYPES.forEach(function(t){
+    if(t[0]!=='all'&&!shown.some(function(o){return match(o,t[0]);}))return;
+    var b=document.createElement('button');b.type='button';b.className='bm-chip';b.setAttribute('data-k',t[0]);b.textContent=t[1];
+    b.addEventListener('click',function(){cur=t[0];render();});
+    chips.appendChild(b);
+  });
+  render();
+})();
+
 // ======= SEARCH =======
 const searchIndex = [
   { id:'overview', title:'Overview', keys:'overview introduction guide purpose' },
@@ -3439,6 +3733,8 @@ const searchIndex = [
   { id:'family', title:'Family & Relationships', keys:'family parenting children fatherhood kinship marriage support relationships' },
   { id:'health2', title:'Health & Wellness', keys:'health wellness chronic disease diabetes hypertension fitness nutrition exercise' },
   { id:'protections', title:'Essential Protections', keys:'insurance life health disability wills estate advance directive protection' },
+  { id:'blackmedia', title:'Independent Black News & Media', keys:'black media news newspapers black press journalism radio television podcasts newsroom independent publications NNPA Black Star Network Roland Martin Capital B' },
+  { id:'infrastructure', title:'Community Infrastructure & Institution Building', keys:'infrastructure institutions facilities spaces buildings community center ownership land trust cooperative bank credit union broadband housing sustainability legacy generations preservation' },
   { id:'institutions', title:'Faith & Institutions', keys:'faith church institutions partners nonprofits HBCU hospitals schools' },
   { id:'policy', title:'Policy & Preparedness', keys:'policy advocacy sustainability funding government budget long term' },
   { id:'tools', title:'Tools & Worksheets', keys:'tools worksheets planning template checklist project listening assessment budget' },
@@ -3507,6 +3803,41 @@ const DIRECTORY = {
    "National Association of Black Healthcare Providers",
    "Provider directory from the National Association of Black Healthcare Providers.",
    "https://blackhealthcareprovidersassociation.com/provider-directory"
+  ],
+  "nabc": [
+   "National Association of Black Counselors",
+   "Find a Black counselor through the National Association of Black Counselors.",
+   "https://nabcounselors.org/Find-A-Counselor"
+  ],
+  "tfbg": [
+   "Therapy for Black Girls",
+   "Provider directory of Black women therapists from Therapy for Black Girls.",
+   "https://providers.therapyforblackgirls.com/"
+  ],
+  "bhtherapy": [
+   "Black Mental Health Providers",
+   "Search for Black therapists and mental health providers.",
+   "https://www.blackhealth.org/providers/therapy"
+  ],
+  "sbomed": [
+   "Support Black Owned: Medical Services",
+   "Black-owned medical practices, dental offices, optometrists, pediatric practices, chiropractic clinics, pharmacies and home healthcare.",
+   "https://www.supportblackowned.com/medical-services"
+  ],
+  "rolodexmed": [
+   "The Black Rolodex: Medical and Urgent Care",
+   "Black-owned primary care, urgent care, pediatric practices and specialists. Verification status varies by listing.",
+   "https://www.theblackrolodex.com/places/tags/medical-and-urgent-care/"
+  ],
+  "wababiz": [
+   "We Are Black America: Business Directory",
+   "National Black business directory with health, medical, fitness and wellness categories.",
+   "https://www.weareblackamerica.com/directory"
+  ],
+  "blackdentists": [
+   "Black Owned Dental Practices",
+   "Directory of Black-owned dental practices.",
+   "https://blackowneddentalpractices.com/practices/"
   ],
   "nbh": [
    "National Black Health",
@@ -3607,12 +3938,20 @@ const DIRECTORY = {
    ""
   ],
   [
+   "clinics",
+   "Black Health Clinics",
+   [
+    "sbomed",
+    "rolodexmed",
+    "wababiz"
+   ],
+   ""
+  ],
+  [
    "dentists",
    "Black Dentists",
    [
-    "blackhealth",
-    "blackdoctors",
-    "nabhp"
+    "blackdentists"
    ],
    ""
   ],
@@ -3696,9 +4035,9 @@ const DIRECTORY = {
    "mental",
    "Black Mental Health Providers",
    [
-    "blackhealth",
-    "blackdoctors",
-    "nabhp"
+    "nabc",
+    "tfbg",
+    "bhtherapy"
    ],
    ""
   ]

@@ -923,6 +923,12 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 
 /* homepage: closing banner sits flush on the footer, no duplicate closing line */
 body:has(#overview.active) .site-main{padding-bottom:0}
+/* wide screens: homepage color bands run edge to edge, content stays centered */
+@media(min-width:1281px){
+  body:has(#overview.active) .site-main{max-width:none;padding-left:0;padding-right:0}
+  #overview > *{margin-left:0 !important;margin-right:0 !important}
+  #overview > :not(.hero-photo){padding-left:calc((100% - 1280px)/2 + 24px) !important;padding-right:calc((100% - 1280px)/2 + 24px) !important}
+}
 body:has(#overview.active) .footer-closing{display:none}
 body:has(#overview.active) .site-footer{margin-top:0}
 .hp-cta-section .hs-btn-primary{background:var(--gold);border-color:var(--gold);color:#1A1612}
@@ -1321,9 +1327,10 @@ body:has(#overview.active) .hp-section.hp-cta-section{margin-bottom:0}
       <h2 class="hp-heading">Support Black-Owned and Black-Led</h2>
       <p class="hp-intro">Looking for a Black lawyer, doctor, farmer, or bank? Pick a category and we will point you to trusted directories.</p>
       <div class="chip-row">
+        <button class="chip" onclick="openDirectory('travel')">Travel Safety</button>
         <button class="chip" onclick="openDirectory('lawyers')">Lawyers</button>
         <button class="chip" onclick="openDirectory('doctors')">Doctors</button>
-        <button class="chip" onclick="openDirectory('banks')">Banks & Credit Unions</button>
+        <button class="chip" onclick="openDirectory('banks')">Banks</button>
         <button class="chip" onclick="openDirectory('farmers')">Farmers</button>
         <button class="chip" onclick="openDirectory('grocery')">Grocery Stores</button>
         <button class="chip" onclick="openDirectory('hotels')">Hotels</button>
@@ -2431,6 +2438,43 @@ body:has(#overview.active) .hp-section.hp-cta-section{margin-bottom:0}
         <li><strong>CDFIs and credit unions:</strong> Affordable capital, financial education, business development</li>
         <li><strong>Foundations and corporate partners:</strong> Funding, in-kind support, pro bono services</li>
       </ul></div>
+    </div>
+  </div>
+  <div class="section-header" style="margin-top:36px;">
+    <h3 class="section-title" style="font-size:1.5rem;">Black-Led Institutions and Networks to Know</h3>
+  </div>
+  <div class="content-grid">
+    <div class="content-block">
+      <div class="block-title">Historically Black Colleges and Universities</div>
+      <div class="block-body"><ul><li>Howard University</li><li>Spelman College</li><li>Morehouse College</li><li>Tuskegee University</li><li>Florida A&amp;M University</li><li>North Carolina A&amp;T State University</li><li>Hampton University</li><li>Tennessee State University</li><li>Prairie View A&amp;M University</li><li>Jackson State University</li></ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">Black-Owned and Black-Led Banks</div>
+      <div class="block-body"><ul><li>OneUnited Bank</li><li>Liberty Bank and Trust</li><li>First Independence Bank</li><li>Citizens Trust Bank</li><li>Carver Federal Savings Bank</li><li>Optus Bank</li><li>Industrial Bank</li></ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">Black-Led CDFIs and Community Development Finance</div>
+      <div class="block-body"><ul><li>Hope Enterprise Corporation</li><li>Harbor Bankshares Corporation</li><li>African American Alliance of CDFI CEOs, a national network of Black-led community development financial institutions</li></ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">Black-Led Foundations and Funds</div>
+      <div class="block-body"><ul><li>Black Belt Community Foundation, Selma, Alabama</li><li>Black Community Fund, Kansas City, Missouri</li><li>Black Collective Foundation MN, Minneapolis, Minnesota</li><li>Black Future Co-op Fund, Seattle, Washington</li><li>Black Empowerment Fund, Los Angeles, California</li><li>Black Feminist Fund, National</li><li>Black Freedom Fund, Oakland, California</li><li>Black Legacy Fund, Grand Rapids, Michigan</li><li>African American Community Fund, Dayton, Ohio</li><li>AYA Foundation, Denver, Colorado</li><li>POISE Foundation, Pittsburgh, Pennsylvania</li><li>1803 Fund, Portland, Oregon</li></ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">Health Associations and Institutes</div>
+      <div class="block-body"><ul><li>Black Women's Health Imperative</li><li>National Medical Association</li><li>National Black Nurses Association</li><li>National Association of Black Social Workers</li><li>Black Mental Health Alliance</li><li>Association of Black Psychologists</li><li>Satcher Health Leadership Institute</li></ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">Chambers and Business Institutions</div>
+      <div class="block-body"><ul><li>National Black Chamber of Commerce</li><li>U.S. Black Chambers, Inc.</li><li>National Association of Black Accountants</li><li>National Black MBA Association</li><li>National Minority Supplier Development Council</li></ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">National Organizations and Networks</div>
+      <div class="block-body"><ul><li>National Urban League</li><li>NAACP</li><li>National Action Network</li><li>Congressional Black Caucus Foundation</li><li>National Coalition on Black Civic Participation</li></ul></div>
+    </div>
+    <div class="content-block">
+      <div class="block-title">National Directories for Finding More</div>
+      <div class="block-body"><p><a class="hs-btn-secondary" href="https://uncf.org/ICB" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;margin:4px 8px 4px 0;" aria-label="UNCF Institute for Capacity Building (opens in a new tab)">UNCF Institute for Capacity Building</a><a class="hs-btn-secondary" href="https://aaacdfi.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;margin:4px 8px 4px 0;" aria-label="African American Alliance of CDFI CEOs (opens in a new tab)">African American Alliance of CDFI CEOs</a><a class="hs-btn-secondary" href="https://nnbff.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;margin:4px 8px 4px 0;" aria-label="National Network of Black Foundations and Funds (opens in a new tab)">National Network of Black Foundations and Funds</a><a class="hs-btn-secondary" href="https://operationhope.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;margin:4px 8px 4px 0;" aria-label="Operation HOPE (opens in a new tab)">Operation HOPE</a><a class="hs-btn-secondary" href="https://www.aahpfdn.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;margin:4px 8px 4px 0;" aria-label="African American Heritage Preservation Foundation (opens in a new tab)">African American Heritage Preservation Foundation</a></p></div>
     </div>
   </div>
   <div class="callout" style="border-left-color:var(--gold);"><p><strong>Go deeper:</strong> Learn how community spaces, institutions, and ownership help a community last in <button type="button" class="inline-link" onclick="showSection('infrastructure')">Community Infrastructure &amp; Institution Building</button>.</p></div>
@@ -3735,10 +3779,10 @@ const searchIndex = [
   { id:'protections', title:'Essential Protections', keys:'insurance life health disability wills estate advance directive protection' },
   { id:'blackmedia', title:'Independent Black News & Media', keys:'black media news newspapers black press journalism radio television podcasts newsroom independent publications NNPA Black Star Network Roland Martin Capital B' },
   { id:'infrastructure', title:'Community Infrastructure & Institution Building', keys:'infrastructure institutions facilities spaces buildings community center ownership land trust cooperative bank credit union broadband housing sustainability legacy generations preservation' },
-  { id:'institutions', title:'Faith & Institutions', keys:'faith church institutions partners nonprofits HBCU hospitals schools' },
+  { id:'institutions', title:'Faith & Institutions', keys:'faith church institutions partners nonprofits HBCU hospitals schools HBCU banks CDFI foundations black chambers national organizations NAACP Urban League UNCF' },
   { id:'policy', title:'Policy & Preparedness', keys:'policy advocacy sustainability funding government budget long term' },
   { id:'tools', title:'Tools & Worksheets', keys:'tools worksheets planning template checklist project listening assessment budget' },
-  { id:'directory', title:'National Black Resource Directory', keys:'directory lawyers doctors dentists grocery banks credit unions malls hotels HBCU colleges construction contractors clinics mental health providers find black owned' },
+  { id:'directory', title:'National Black Resource Directory', keys:'directory lawyers doctors dentists grocery banks travel sundown towns malls hotels HBCU colleges construction contractors clinics mental health providers find black owned' },
   { id:'bookstores', title:'Black-Owned Bookstores', keys:'bookstores bookstore black owned buy books shop local independent directory find near me 44th 3rd' },
   { id:'contact', title:'Contact Us', keys:'contact email message question reach get in touch feedback' },
   { id:'reading', title:'Reading List & Thought Leaders', keys:'reading books scholars thought leaders health mental economics education family kunjufu anderson walker books memoir history antiracist baldwin coates wilkerson obama kendi stevenson' }
@@ -3819,11 +3863,6 @@ const DIRECTORY = {
    "Search for Black therapists and mental health providers.",
    "https://www.blackhealth.org/providers/therapy"
   ],
-  "sbomed": [
-   "Support Black Owned: Medical Services",
-   "Black-owned medical practices, dental offices, optometrists, pediatric practices, chiropractic clinics, pharmacies and home healthcare.",
-   "https://www.supportblackowned.com/medical-services"
-  ],
   "rolodexmed": [
    "The Black Rolodex: Medical and Urgent Care",
    "Black-owned primary care, urgent care, pediatric practices and specialists. Verification status varies by listing.",
@@ -3854,6 +3893,16 @@ const DIRECTORY = {
    "Business directory of Black-owned businesses.",
    "https://www.weareblackamerica.com/directory"
   ],
+  "bankblack": [
+   "BankBlackUSA",
+   "Lists and interactive maps of Black-owned financial institutions, plus research tools.",
+   "https://bankblackusa.org/tools-resources/"
+  ],
+  "nerdbanks": [
+   "NerdWallet: Black-Owned Banks",
+   "Nationwide list organized by state. It mixes Black-owned and Black-led institutions, so check each entry.",
+   "https://www.nerdwallet.com/banking/learn/black-owned-banks-and-credit-unions"
+  ],
   "fdic": [
    "FDIC Minority Depository Institutions",
    "Federal list of minority-owned and minority-led banks.",
@@ -3861,13 +3910,43 @@ const DIRECTORY = {
   ],
   "occ": [
    "OCC African American-Owned Institutions",
-   "Federal list of African American-owned banks.",
+   "Federal list of African American-owned banks: Carver Federal Savings Bank (New York, NY), City First Bank (Washington, DC), Commonwealth National Bank (Mobile, AL), GN Bank (Chicago, IL), Grand Bank for Savings (Hattiesburg, MS), Unity National Bank (Houston, TX) and Warsaw Federal Savings & Loan (Cincinnati, OH).",
    "https://www.comptrollerofthecurrency.gov/topics/consumers-and-communities/external-strategic/locations-list-view-minority.html?category=aao"
   ],
   "ncua": [
    "NCUA Minority Depository Institutions",
    "Federal list of minority credit unions.",
    "https://ncua.gov/support-services/credit-union-resources-expansion/minority-depository-institutions/list-mdis"
+  ],
+  "sundown": [
+   "Sundown Towns Database: State Map",
+   "State-by-state map of a historical registry of sundown towns, communities that deliberately kept out Black residents. From the History and Social Justice project at Tougaloo College.",
+   "https://justice.tougaloo.edu/sundown-towns/using-the-sundown-towns-database/state-map/"
+  ],
+  "blkb2b": [
+   "BLKB2B: Black-Owned Business Directory",
+   "Construction, industrial services, home repair and skilled trades, including plumbers, electricians, HVAC contractors, roofers, carpenters and general contractors.",
+   "https://www.blkb2b.com/app/index.html?view=list"
+  ],
+  "brccon": [
+   "Black Revolutionary Collective: Construction Directory",
+   "State-organized directory of Black-owned construction companies, including residential builders, commercial contractors, architects and construction firms.",
+   "https://www.blackrevolutionarycollective.com/construction"
+  ],
+  "buyblack": [
+   "BuyBlack.org: Home Services and Construction",
+   "Trade categories including electrical, plumbing, roofing, concrete, carpentry, home building, remodeling, HVAC and general contracting.",
+   "https://www.buyblack.org/categories"
+  ],
+  "rolodexcon": [
+   "The Black Rolodex: General Contractors and Renovations",
+   "Business profiles with service areas and Black-ownership verification labels.",
+   "https://www.theblackrolodex.com/guides/general-contractors-and-renovations/"
+  ],
+  "byblack": [
+   "ByBlack Directory",
+   "National directory of businesses certified as at least 51% Black-owned and operated, including contractors.",
+   "https://byblack.us/"
   ],
   "blackgatee": [
    "Black Gatee Business Directory",
@@ -3917,6 +3996,16 @@ const DIRECTORY = {
  },
  "cats": [
   [
+   "shop",
+   "General Black Business Directories",
+   [
+    "blackgatee",
+    "waba",
+    "sba"
+   ],
+   "Use these for any kind of business. The other categories point to more specific directories."
+  ],
+  [
    "lawyers",
    "Black Lawyers & Law Firms",
    [
@@ -3941,9 +4030,9 @@ const DIRECTORY = {
    "clinics",
    "Black Health Clinics",
    [
-    "sbomed",
     "rolodexmed",
-    "wababiz"
+    "wababiz",
+    "hrsa"
    ],
    ""
   ],
@@ -3960,8 +4049,7 @@ const DIRECTORY = {
    "Black Grocery Stores",
    [
     "groceries",
-    "bfi",
-    "waba"
+    "bfi"
    ],
    ""
   ],
@@ -3975,20 +4063,18 @@ const DIRECTORY = {
   ],
   [
    "banks",
-   "Black Banks & Credit Unions",
+   "Black-Owned Banks",
    [
-    "fdic",
+    "bankblack",
     "occ",
-    "ncua"
+    "nerdbanks"
    ],
-   "Note: Minority Depository Institution status does not automatically mean Black-owned."
+   ""
   ],
   [
    "malls",
    "Black Malls, Shopping Centers & Marketplaces",
    [
-    "blackgatee",
-    "waba",
     "twelve"
    ],
    ""
@@ -3997,8 +4083,7 @@ const DIRECTORY = {
    "hotels",
    "Black Hotels & Hospitality",
    [
-    "hotel",
-    "waba"
+    "hotel"
    ],
    ""
   ],
@@ -4016,20 +4101,13 @@ const DIRECTORY = {
    "construction",
    "Black Construction Companies & Contractors",
    [
-    "blackgatee",
-    "waba",
-    "sba"
+    "blkb2b",
+    "brccon",
+    "buyblack",
+    "rolodexcon",
+    "byblack"
    ],
-   ""
-  ],
-  [
-   "clinics",
-   "Black Health Clinics",
-   [
-    "blackhealth",
-    "hrsa"
-   ],
-   ""
+   "Directory listings are starting points, not proof of ownership or licensing. Before you hire, check each contractor's license, insurance and references with the licensing authority in your state. Check the trade you need: general and residential builders, commercial building, electrical, plumbing, mechanical and HVAC, roofing, and concrete and masonry."
   ],
   [
    "mental",
@@ -4040,6 +4118,14 @@ const DIRECTORY = {
     "bhtherapy"
    ],
    ""
+  ],
+  [
+   "travel",
+   "Travel: Sundown Towns Database",
+   [
+    "sundown"
+   ],
+   "The registry is incomplete and some listings are unconfirmed. Use it as one planning tool, check local news and recent traveler reports, and consider traveling with others or sharing your route."
   ]
  ]
 };

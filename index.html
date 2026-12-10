@@ -116,6 +116,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
   padding: 0 24px; flex-wrap: wrap;
 }
 .nav-item { position: relative; }
+.nav-solos { display: flex; }
 .nav-top-btn {
   background: transparent; border: none;
   color: var(--nav-text);
@@ -479,6 +480,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
   .site-nav .nav-inner { display: none; flex-direction: column; padding: 0; }
   .site-nav .nav-inner.mobile-open { display: flex; }
   .nav-item { width: 100%; }
+  .nav-solos { display: block; }
   .nav-top-btn { width: 100%; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,.07); }
   .nav-top-btn:hover, .nav-top-btn.menu-open { border-bottom-color: rgba(255,255,255,.07); }
   .nav-dropdown { position: static; border: none; border-top: none; box-shadow: none;
@@ -792,6 +794,11 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
 .chip{font:inherit;cursor:pointer;background:var(--white);border:1px solid var(--border-dark);border-radius:999px;padding:9px 16px;color:var(--text-dark);font-size:.88rem;font-weight:600}
 .chip:hover{background:var(--green-pale);border-color:var(--green)}
+.hp-section.hp-gold,.hp-section.hp-greenpale{margin:0 -24px;padding:64px 24px;border-bottom:none}
+.hp-section.hp-gold{background:var(--gold-pale);border-top:4px solid var(--gold)}
+.hp-section.hp-greenpale{background:var(--green-pale);border-top:4px solid var(--green)}
+.hp-section.hp-tinted{border-top:4px solid var(--border-dark);border-bottom:none}
+.qf-band{background:var(--gold-pale);margin:0 -24px;padding:40px 24px 44px;border-bottom:4px solid var(--gold)}
 .suggest-box{border-left:4px solid var(--gold)}
 .hp-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
 .req{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted)}
@@ -888,10 +895,10 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="nav-item">
       <button class="nav-top-btn solo" onclick="showSection('tools');closeAll()">Tools &amp; Worksheets</button>
     </div>
-    <div class="nav-item">
+    <div class="nav-item nav-solos">
       <button class="nav-top-btn solo" onclick="showSection('reading');closeAll()">Reading List</button>
       <button class="nav-top-btn solo" onclick="showSection('directory');closeAll()">Directory</button>
-      <button class="nav-top-btn solo" onclick="showSection('bookstores');closeAll()">Black-Owned Bookstores</button>
+      <button class="nav-top-btn solo" onclick="showSection('bookstores');closeAll()">Bookstores</button>
       <button class="nav-top-btn solo" onclick="showSection('contact');closeAll()">Contact</button>
     </div>
   </div>
@@ -925,20 +932,20 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
 
   <!-- ═══ QUICK FIND ═══ -->
-  <div class="qf-wrap">
+  <div class="qf-wrap qf-band">
     <div class="qf-title">Where do you want to start?</div>
     <div class="qf-grid">
-      <button class="qf-tile" onclick="showSection('starthere')"><span class="qf-ico">🧭</span>Start Here<span class="qf-sub">New to the guide</span></button>
-      <button class="qf-tile" onclick="showSection('directory')"><span class="qf-ico">📒</span>Resource Directory<span class="qf-sub">Find Black professionals</span></button>
-      <button class="qf-tile" onclick="openDirectory('farmers')"><span class="qf-ico">🌾</span>Black Farmers<span class="qf-sub">Buy from growers</span></button>
-      <a class="qf-tile" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get Prepared: free worksheets at Build Your Ark (opens in a new tab)"><span class="qf-ico">🛟</span>Get Prepared<span class="qf-sub">Free worksheets ↗</span></a>
+      <button class="qf-tile" onclick="showSection('starthere')"><span class="qf-ico">🧭</span>Start Here<span class="qf-sub">Begin with the basics</span></button>
+      <button class="qf-tile" onclick="showSection('framework')"><span class="qf-ico">🪜</span>The 9 Steps<span class="qf-sub">How to build together</span></button>
       <button class="qf-tile" onclick="showSection('tools')"><span class="qf-ico">🧰</span>Planning Tools<span class="qf-sub">Printable worksheets</span></button>
+      <button class="qf-tile" onclick="showSection('directory')"><span class="qf-ico">📒</span>Resource Directory<span class="qf-sub">Find Black professionals</span></button>
       <button class="qf-tile" onclick="showSection('reading')"><span class="qf-ico">📚</span>Reading List<span class="qf-sub">Books and authors</span></button>
+      <a class="qf-tile" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get Prepared: free worksheets (opens in a new tab)"><span class="qf-ico">🛟</span>Get Prepared<span class="qf-sub">Free worksheets ↗</span></a>
     </div>
   </div>
 
   <!-- ═══ OUR COMMUNITY section ═══ -->
-  <div class="hp-section hp-community">
+  <div class="hp-section hp-community hp-greenpale">
     <div class="hp-section-inner">
       <div class="hp-label">Our Vision</div>
       <h2 class="hp-heading">Our Community. Our Connections. Our Future.</h2>
@@ -1019,7 +1026,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="hp-section-inner" style="text-align:center;max-width:720px;">
       <div class="hp-label">Be Ready</div>
       <h2 class="hp-heading">Prepared Families Make Strong Communities</h2>
-      <p>Getting ready before an emergency protects your family and helps your neighbors. Build Your Ark is a separate website with free preparedness worksheets to help you get started.</p>
+      <p>Getting ready before an emergency protects your family and helps your neighbors.</p>
       <a class="ark-btn" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Get free preparedness worksheets at Build Your Ark (opens in a new tab)">Get Free Worksheets ↗</a>
     </div>
   </div>
@@ -1056,7 +1063,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
 
   <!-- ═══ 90-DAY ROADMAP preview ═══ -->
-  <div class="hp-section hp-tinted">
+  <div class="hp-section hp-gold">
     <div class="hp-section-inner">
       <div class="hp-label">Get Moving</div>
       <h2 class="hp-heading">Your First 90 Days</h2>
@@ -1106,7 +1113,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
 
   <!-- ═══ DIRECTORY SPOTLIGHT ═══ -->
-  <div class="hp-section hp-tinted">
+  <div class="hp-section hp-greenpale">
     <div class="hp-section-inner">
       <div class="hp-label">Find Our People</div>
       <h2 class="hp-heading">Support Black-Owned and Black-Led</h2>
@@ -1127,7 +1134,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
 
   <!-- ═══ WHO IT'S FOR ═══ -->
-  <div class="hp-section">
+  <div class="hp-section hp-gold">
     <div class="hp-section-inner hp-two-col">
       <div>
         <div class="hp-label">Who This Guide Is For</div>
@@ -1296,6 +1303,10 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <div><div class="act-col-title">Weeks 2-3</div><ul class="act-list"><li>Hold the listening session</li><li>Share a summary within one week</li><li>Identify 5 people for a working group</li></ul></div>
       <div><div class="act-col-title">Week 4</div><ul class="act-list"><li>Hold first working group meeting</li><li>Map existing community assets</li><li>Select one achievable first project</li></ul></div>
     </div>
+  </div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:32px 0 8px;">
+    <button class="hs-btn-primary" onclick="showSection('framework')">Next: The 9-Step Framework →</button>
+    <button class="hs-btn-secondary" onclick="showSection('tools')">Get the Listening Session Worksheets</button>
   </div>
 </div>
 
@@ -1851,7 +1862,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     <div class="bs-feature">
       <div style="flex:1;min-width:220px;">
         <div class="bs-name">Get your household ready</div>
-        <div class="bs-meta">Free preparedness worksheets from Build Your Ark, a separate website.</div>
+        <div class="bs-meta">Free preparedness worksheets.</div>
       </div>
       <a class="hs-btn-primary" href="https://buildyourark.netlify.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" aria-label="Get free worksheets at Build Your Ark (opens in a new tab)">Get Free Worksheets ↗</a>
     </div>

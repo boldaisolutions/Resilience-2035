@@ -766,6 +766,11 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
 .bs-meta{font-size:.85rem;color:var(--text-muted);margin-bottom:6px}
 .bs-card a{color:var(--green);font-size:.85rem;font-weight:600}
 .bs-feature{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:22px}
+.dr-cat{text-align:left;font:inherit;cursor:pointer;background:var(--white);border:1px solid var(--border,#e3ddd0);border-left:4px solid var(--gold);border-radius:8px;padding:16px;color:var(--text-dark);font-weight:600;min-height:72px}
+.dr-cat:hover,.dr-cat[aria-expanded="true"]{background:var(--green-pale)}
+.dr-item{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:3px solid var(--gold);padding:8px 0 8px 16px;margin-bottom:12px}
+.dr-item .bs-name{margin-bottom:2px}
 .suggest-box{border-left:4px solid var(--gold)}
 .hp-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
 .req{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted)}
@@ -864,6 +869,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
     </div>
     <div class="nav-item">
       <button class="nav-top-btn solo" onclick="showSection('reading');closeAll()">Reading List</button>
+      <button class="nav-top-btn solo" onclick="showSection('directory');closeAll()">Directory</button>
       <button class="nav-top-btn solo" onclick="showSection('bookstores');closeAll()">Black-Owned Bookstores</button>
       <button class="nav-top-btn solo" onclick="showSection('contact');closeAll()">Contact</button>
     </div>
@@ -3144,6 +3150,23 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
   </div>
 </div>
 
+<!-- RESOURCE DIRECTORY -->
+<div class="section" id="directory">
+  <div class="section-header">
+    <div class="section-tag">Resources</div>
+    <h2 class="section-title">National Black Resource Directory</h2>
+    <p class="section-intro">A starting place to find Black professionals, businesses, and institutions. Pick a category to see directories run by other organizations. Each link opens in a new tab. We do not run these directories, so please check each listing yourself.</p>
+  </div>
+  <div class="dr-grid" id="dr-grid"></div>
+  <div class="content-block full" id="dr-panel" hidden>
+    <div class="block-body">
+      <h3 id="dr-title" tabindex="-1" style="margin:0 0 14px;color:var(--text-dark);"></h3>
+      <div id="dr-items"></div>
+      <p id="dr-note" style="font-size:.88rem;color:var(--text-muted);margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
 </main>
 
 <footer class="site-footer">
@@ -3177,6 +3200,7 @@ a.ws-dl{text-decoration:none;display:inline-block;padding:9px 18px;font-size:.84
       <ul>
         <li><button onclick="showSection('tools')">Tools &amp; Worksheets</button></li>
         <li><button onclick="showSection('reading')">Reading List</button></li>
+        <li><button onclick="showSection('directory')">Resource Directory</button></li>
         <li><button onclick="showSection('bookstores')">Black-Owned Bookstores</button></li>
         <li><button onclick="showSection('contact')">Contact Us</button></li>
         <li><a href="https://resilience2035.netlify.app/" target="_blank" rel="noopener">resilience2035.netlify.app</a></li>
@@ -3224,6 +3248,7 @@ const SECTION_META = {
   policy:       { label: 'Policy Advocacy', parent: 'F. Institutions & Partners' },
   tools:        { label: 'Tools & Worksheets', parent: null },
   reading:      { label: 'Reading List', parent: null },
+  directory:    { label: 'Resource Directory', parent: null },
   bookstores:   { label: 'Black-Owned Bookstores', parent: null },
   contact:      { label: 'Contact Us', parent: null },
 };
@@ -3332,6 +3357,7 @@ const searchIndex = [
   { id:'institutions', title:'Faith & Institutions', keys:'faith church institutions partners nonprofits HBCU hospitals schools' },
   { id:'policy', title:'Policy & Preparedness', keys:'policy advocacy sustainability funding government budget long term' },
   { id:'tools', title:'Tools & Worksheets', keys:'tools worksheets planning template checklist project listening assessment budget' },
+  { id:'directory', title:'National Black Resource Directory', keys:'directory lawyers doctors dentists grocery banks credit unions malls hotels HBCU colleges construction contractors clinics mental health providers find black owned' },
   { id:'bookstores', title:'Black-Owned Bookstores', keys:'bookstores bookstore black owned buy books shop local independent directory find near me 44th 3rd' },
   { id:'contact', title:'Contact Us', keys:'contact email message question reach get in touch feedback' },
   { id:'reading', title:'Reading List & Thought Leaders', keys:'reading books scholars thought leaders health mental economics education family kunjufu anderson walker books memoir history antiracist baldwin coates wilkerson obama kendi stevenson' }
@@ -3361,6 +3387,253 @@ const BOOKSTORES = [["113 Books & Info Shop","Whitesburg, TN","TN","Store","http
     cnt.textContent=n+' of '+BOOKSTORES.length+' bookstores shown';
   }
   q.addEventListener('input',render);sel.addEventListener('change',render);render();
+})();
+
+
+// ======= RESOURCE DIRECTORY (edit this block to add or change links) =======
+const DIRECTORY = {
+ "dirs": {
+  "blacklawyers": [
+   "Black Lawyers Directory",
+   "Search for Black lawyers in a community directory.",
+   "https://blacklawyers.com/community?utm_source=chatgpt.com"
+  ],
+  "nbl": [
+   "National Black Lawyers",
+   "Member directory of National Black Lawyers.",
+   "https://nbltop100.org/member-directory/?utm_source=chatgpt.com"
+  ],
+  "blacklawyerdir": [
+   "Black Lawyer Directory",
+   "Online directory of Black lawyers.",
+   "https://blacklawyerdirectory.com/?utm_source=chatgpt.com"
+  ],
+  "blackhealth": [
+   "Black Health Provider Directory",
+   "Search for Black healthcare providers.",
+   "https://www.blackhealth.org/providers/?utm_source=chatgpt.com"
+  ],
+  "blackdoctors": [
+   "Black Doctors",
+   "Find Black doctors and other health professionals.",
+   "https://blackdoctors.com/?utm_source=chatgpt.com"
+  ],
+  "nabhp": [
+   "National Association of Black Healthcare Providers",
+   "Provider directory from the National Association of Black Healthcare Providers.",
+   "https://blackhealthcareprovidersassociation.com/provider-directory?utm_source=chatgpt.com"
+  ],
+  "nbh": [
+   "National Black Health",
+   "Black health resources and listings.",
+   "https://www.nationalblackhealth.com/?utm_source=chatgpt.com"
+  ],
+  "groceries": [
+   "Black Groceries",
+   "Find Black-owned grocery stores.",
+   "https://blackgroceries.com/?utm_source=chatgpt.com"
+  ],
+  "waba": [
+   "We Are Black America (WABA)",
+   "Business directory of Black-owned businesses.",
+   "https://www.weareblackamerica.com/directory?utm_source=chatgpt.com"
+  ],
+  "fdic": [
+   "FDIC Minority Depository Institutions",
+   "Federal list of minority-owned and minority-led banks.",
+   "https://www.fdic.gov/regulations/resources/minority/mdi.html?utm_source=chatgpt.com"
+  ],
+  "occ": [
+   "OCC African American-Owned Institutions",
+   "Federal list of African American-owned banks.",
+   "https://www.comptrollerofthecurrency.gov/topics/consumers-and-communities/external-strategic/locations-list-view-minority.html?category=aao&utm_source=chatgpt.com"
+  ],
+  "ncua": [
+   "NCUA Minority Depository Institutions",
+   "Federal list of minority credit unions.",
+   "https://ncua.gov/support-services/credit-union-resources-expansion/minority-depository-institutions/list-mdis?utm_source=chatgpt.com"
+  ],
+  "blackgatee": [
+   "Black Gatee Business Directory",
+   "Directory of Black-owned businesses.",
+   "https://www.blackgatee.com/directory?utm_source=chatgpt.com"
+  ],
+  "twelve": [
+   "Black Business & Regional Directory Resources",
+   "Black business and regional directory listings.",
+   "https://twelvetribesintl.org/bb-master-directory/?utm_source=chatgpt.com"
+  ],
+  "hotel": [
+   "Black Hotel Guide",
+   "Guide to Black-owned hotels and places to stay.",
+   "https://blackhotelguide.com/?utm_source=chatgpt.com"
+  ],
+  "hbcuconnect": [
+   "HBCUConnect: HBCU Directory",
+   "Directory of Historically Black Colleges and Universities.",
+   "https://ads.hbcuconnect.com/colleges/?utm_source=chatgpt.com"
+  ],
+  "eddesig": [
+   "U.S. Department of Education: HBCU Designations",
+   "Official Department of Education information on HBCU designations.",
+   "https://www.ed.gov/grants-and-programs/grants-higher-education/eligibility-designations-higher-education-programs?utm_source=chatgpt.com"
+  ],
+  "whihbcu": [
+   "White House Initiative on HBCUs",
+   "Federal initiative supporting Historically Black Colleges and Universities.",
+   "https://www.ed.gov/about/initiatives/white-house-initiative-historically-black-colleges-and-universities?utm_source=chatgpt.com"
+  ],
+  "sba": [
+   "SBA Small Business Search",
+   "U.S. Small Business Administration search for small businesses.",
+   "https://dsbs.sba.gov/search/dsp_dsbs.cfm?utm_source=chatgpt.com"
+  ],
+  "hrsa": [
+   "HRSA Find a Health Center",
+   "Federal tool to find health centers near you.",
+   "https://findahealthcenter.hrsa.gov/?utm_source=chatgpt.com"
+  ]
+ },
+ "cats": [
+  [
+   "lawyers",
+   "Black Lawyers & Law Firms",
+   [
+    "blacklawyers",
+    "nbl",
+    "blacklawyerdir"
+   ],
+   ""
+  ],
+  [
+   "doctors",
+   "Black Doctors & Healthcare Professionals",
+   [
+    "blackhealth",
+    "blackdoctors",
+    "nabhp",
+    "nbh"
+   ],
+   ""
+  ],
+  [
+   "dentists",
+   "Black Dentists",
+   [
+    "blackhealth",
+    "blackdoctors",
+    "nabhp"
+   ],
+   ""
+  ],
+  [
+   "grocery",
+   "Black Grocery Stores",
+   [
+    "groceries",
+    "waba"
+   ],
+   ""
+  ],
+  [
+   "banks",
+   "Black Banks & Credit Unions",
+   [
+    "fdic",
+    "occ",
+    "ncua"
+   ],
+   "Note: Minority Depository Institution status does not automatically mean Black-owned."
+  ],
+  [
+   "malls",
+   "Black Malls, Shopping Centers & Marketplaces",
+   [
+    "blackgatee",
+    "waba",
+    "twelve"
+   ],
+   ""
+  ],
+  [
+   "hotels",
+   "Black Hotels & Hospitality",
+   [
+    "hotel",
+    "waba"
+   ],
+   ""
+  ],
+  [
+   "hbcu",
+   "Historically Black Colleges & Universities",
+   [
+    "hbcuconnect",
+    "eddesig",
+    "whihbcu"
+   ],
+   ""
+  ],
+  [
+   "construction",
+   "Black Construction Companies & Contractors",
+   [
+    "blackgatee",
+    "waba",
+    "sba"
+   ],
+   ""
+  ],
+  [
+   "clinics",
+   "Black Health Clinics",
+   [
+    "blackhealth",
+    "hrsa"
+   ],
+   ""
+  ],
+  [
+   "mental",
+   "Black Mental Health Providers",
+   [
+    "blackhealth",
+    "blackdoctors",
+    "nabhp"
+   ],
+   ""
+  ]
+ ]
+};
+(function(){
+  var grid=document.getElementById('dr-grid'),panel=document.getElementById('dr-panel');
+  if(!grid||!panel) return;
+  var title=document.getElementById('dr-title'),items=document.getElementById('dr-items'),note=document.getElementById('dr-note');
+  var btns=[];
+  DIRECTORY.cats.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='dr-cat';b.textContent=c[1];b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-expanded','false');});
+      b.setAttribute('aria-expanded','true');
+      title.textContent=c[1];items.textContent='';
+      c[2].forEach(function(id){
+        var d=DIRECTORY.dirs[id];if(!d) return;
+        var row=document.createElement('div');row.className='dr-item';
+        var t=document.createElement('div');
+        var n=document.createElement('div');n.className='bs-name';n.textContent=d[0];
+        var m=document.createElement('div');m.className='bs-meta';m.textContent=d[1];
+        t.appendChild(n);t.appendChild(m);
+        var a=document.createElement('a');a.className='hs-btn-primary';a.href=d[2];a.target='_blank';a.rel='noopener noreferrer';
+        a.style.textDecoration='none';a.textContent='Visit Directory';a.setAttribute('aria-label','Visit Directory: '+d[0]+' (opens in a new tab)');
+        row.appendChild(t);row.appendChild(a);items.appendChild(row);
+      });
+      note.textContent=c[3]||'';
+      panel.hidden=false;
+      if(panel.scrollIntoView) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+      title.focus();
+    });
+    btns.push(b);grid.appendChild(b);
+  });
 })();
 
 const sinput = document.getElementById('search-input');
